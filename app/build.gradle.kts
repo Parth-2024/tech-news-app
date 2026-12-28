@@ -23,6 +23,8 @@ android {
     }
     buildTypes {
         release {
+            // Test key for now. The app needs its own key before it is shared widely.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

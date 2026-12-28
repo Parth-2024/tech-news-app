@@ -4,28 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.lifecycleScope
-import com.parth.technews.data.NewsRepository
+import androidx.activity.viewModels
+import com.parth.technews.ui.Action
+import com.parth.technews.ui.MainScreen
+import com.parth.technews.ui.MainViewModel
+import com.parth.technews.ui.NewsTheme
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
-import kotlinx.coroutines.launch
 
-/** Temporary: proves the data arrives. The real screens replace this once the look is chosen. */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    @Inject lateinit var news: NewsRepository
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        lifecycleScope.launch { news.refresh() }
-        setContent {
-            val guide = news.guide.collectAsStateWithLifecycle(null).value
-            Text("Model fields: ${guide?.fields?.size ?: 0}", Modifier.safeDrawingPadding())
-        }
+        setContent { NewsTheme { MainScreen(viewModel) } }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        viewModel.onAction(Action.Refresh(byUser = false))
     }
 }

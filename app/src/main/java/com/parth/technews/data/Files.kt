@@ -51,4 +51,5 @@ data class AiModel(
     @SerialName("plans_url") val plansUrl: String? = null,
     /** Null means nobody has checked. Never show that as "paid". */
     @SerialName("free_plan") val freePlan: Boolean? = null,
+    @SerialName("plans_checked") val plansChecked: String? = null,
 )

@@ -19,6 +19,7 @@ class NewsRepository @Inject constructor(
     private val settings: Settings,
 ) {
     val guide: Flow<ModelGuide?> = dao.guide().map { it?.let(::readGuide) }
+    val hasEdition: Flow<Boolean> = dao.editions().map { it.isNotEmpty() }
     val saved: Flow<List<Story>> = dao.saved().map { rows -> rows.map { it.story.toStory() } }
 
     /** The edition to show at the moment [now] emits. Null until one has been downloaded and its time has come. */

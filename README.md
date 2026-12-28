@@ -9,3 +9,6 @@ An Android app with one short tech news edition each morning and a weekly guide 
 Run the tests with `python -m pytest tests`. `python -m pipeline.news` needs a free `GEMINI_API_KEY`.
 
 Model rankings come from the [Arena leaderboard dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0).
+
+## Building the app
+Needs JDK 17 or newer and Android SDK 36. Run `./gradlew :app:testDebugUnitTest :app:assembleRelease`. The release build is signed with the local test key for now.

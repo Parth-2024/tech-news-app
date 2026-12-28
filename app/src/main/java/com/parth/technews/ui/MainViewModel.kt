@@ -1,0 +1,126 @@
+package com.parth.technews.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.parth.technews.data.Edition
+import com.parth.technews.data.ModelGuide
+import com.parth.technews.data.NewsRepository
+import com.parth.technews.data.Settings
+import com.parth.technews.data.Story
+import com.parth.technews.work.MorningAlarm
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import javax.inject.Inject
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class MainState(
+    val loaded: Boolean = false,
+    /** A refresh the reader asked for is running. */
+    val refreshing: Boolean = false,
+    /** The last download failed. */
+    val failed: Boolean = false,
+    val edition: Edition? = null,
+    /** Today's edition is due but isn't on the phone. */
+    val late: Boolean = false,
+    /** An edition is on the phone but its time hasn't come. */
+    val waiting: Boolean = false,
+    val saved: List<Story> = emptyList(),
+    val guide: ModelGuide? = null,
+    val time: LocalTime = LocalTime.of(7, 0),
+    val timeChosen: Boolean = true,
+) {
+    val savedIds: Set<String> = saved.mapTo(HashSet()) { it.id }
+}
+
+sealed interface Action {
+    /** [byUser] says whether a failure is worth a message. */
+    data class Refresh(val byUser: Boolean) : Action
+    data class Save(val story: Story) : Action
+    data class Unsave(val story: Story) : Action
+    data class SetTime(val time: LocalTime) : Action
+    data class Shown(val edition: Edition) : Action
+    data object AlarmAccessChanged : Action
+}
+
+@HiltViewModel
+class MainViewModel @Inject constructor(
+    private val news: NewsRepository,
+    private val settings: Settings,
+    private val alarm: MorningAlarm,
+) : ViewModel() {
+    private data class Work(val running: Boolean = false, val byUser: Boolean = false, val failed: Boolean = false, val finishedAt: Long = 0)
+
+    private val work = MutableStateFlow(Work())
+    private val failures = Channel<Unit>(Channel.CONFLATED)
+
+    /** One item each time a refresh the reader asked for fails. */
+    val refreshFailed = failures.receiveAsFlow()
+
+    // Ticks on the minute, so an edition appears by itself while the app is open.
+    private val clock = flow {
+        while (true) {
+            val now = ZonedDateTime.now()
+            emit(now)
+            delay(60_000L - (now.second * 1000L + now.nano / 1_000_000L))
+        }
+    }
+
+    private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
+    private val choices = combine(settings.revealTime, settings.timeChosen) { time, chosen -> time to chosen }
+
+    val state = combine(page, news.saved, news.guide, choices, work) { (edition, hasAny, now), saved, guide, (time, chosen), work ->
+        MainState(
+            loaded = true,
+            refreshing = work.running && work.byUser,
+            failed = work.failed,
+            edition = edition,
+            late = edition != null && now.toLocalTime() >= time && LocalDate.parse(edition.edition) < now.toLocalDate(),
+            waiting = edition == null && hasAny,
+            saved = saved,
+            guide = guide,
+            time = time,
+            timeChosen = chosen,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainState())
+
+    fun onAction(action: Action) {
+        when (action) {
+            is Action.Refresh -> refresh(action.byUser)
+            is Action.Save -> viewModelScope.launch { news.save(action.story, System.currentTimeMillis()) }
+            is Action.Unsave -> viewModelScope.launch { news.unsave(action.story.id) }
+            is Action.SetTime -> viewModelScope.launch {
+                settings.setRevealTime(action.time)
+                alarm.set()
+            }
+            is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
+            Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }
+        }
+    }
+
+    private fun refresh(byUser: Boolean) {
+        val last = work.value
+        val fresh = !last.failed && System.currentTimeMillis() - last.finishedAt < 15 * 60_000
+        if (last.running) {
+            if (byUser) work.value = last.copy(byUser = true)
+            return
+        }
+        if (!byUser && fresh) return
+        work.value = last.copy(running = true, byUser = byUser)
+        viewModelScope.launch {
+            val ok = news.refresh()
+            val asked = work.value.byUser
+            work.value = Work(failed = !ok, finishedAt = System.currentTimeMillis())
+            if (!ok && asked) failures.send(Unit)
+        }
+    }
+}

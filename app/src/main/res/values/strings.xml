@@ -6,4 +6,69 @@
         <item quantity="one">Your edition is ready: %d story</item>
         <item quantity="other">Your edition is ready: %d stories</item>
     </plurals>
+
+    <string name="tab_news">News</string>
+    <string name="tab_models">AI Models</string>
+    <string name="saved">Saved</string>
+    <string name="back">Back</string>
+    <string name="morning_time">Morning edition time</string>
+
+    <plurals name="edition_line">
+        <item quantity="one">%2$s, %1$d story</item>
+        <item quantity="other">%2$s, %1$d stories</item>
+    </plurals>
+    <string name="why">Why it matters: %s</string>
+    <string name="source_topic">%1$s, %2$s</string>
+    <string name="open_story">Read at %s</string>
+    <string name="save_story">Save story</string>
+    <string name="unsave_story">Remove from saved</string>
+    <string name="end_of_edition">That\'s the whole edition. The next one arrives at %s.</string>
+    <string name="old_edition">Today\'s edition isn\'t here yet, so this is the latest one. Pull down to check again.</string>
+    <string name="first_title">Your first edition is on its way</string>
+    <string name="first_waiting">It appears at %s. After that, a new one arrives every morning.</string>
+    <string name="morning_change">Change the time</string>
+    <string name="none_title">No news here yet</string>
+    <string name="none_body">The latest edition couldn\'t be downloaded. Check your connection and try again.</string>
+    <string name="try_again">Try again</string>
+    <string name="couldnt_refresh">Couldn\'t check for new stories. Check your connection.</string>
+    <string name="couldnt_open">No app on this phone can open that link.</string>
+    <string name="welcome_title">When do you want the news?</string>
+    <string name="welcome_body">A new edition is made each night and shown at the time you choose. It\'s set to %s.</string>
+    <string name="keep_time">Keep %s</string>
+    <string name="change_time">Change</string>
+
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_body">Tap the bookmark on a story to keep it here. Saved stories work offline.</string>
+    <string name="removed">Story removed</string>
+    <string name="undo">Undo</string>
+
+    <string name="top_for">Top for %s</string>
+    <string name="rank_name">%1$d. %2$s</string>
+    <string name="cost_free_plan">%1$s. %2$s has a free plan with limits</string>
+    <string name="cost_open">%s. Open model, free to run yourself</string>
+    <string name="cost_unknown">%s. Cost not checked</string>
+    <string name="open_title">Best open model</string>
+    <string name="open_rank">%1$s. Ranked %2$d overall</string>
+    <string name="open_body">You can download it and run it yourself without paying the maker. That usually needs a powerful computer, and some licences limit business use.</string>
+    <string name="ranking_from">Ranking by %1$s, %2$s. Licence: %3$s.</string>
+    <string name="see_ranking">See the full ranking</string>
+    <string name="models_none_title">No rankings here yet</string>
+    <string name="models_none_body">The list couldn\'t be downloaded. Check your connection and try again.</string>
+    <string name="detail_maker">Made by %s</string>
+    <string name="detail_licence">Licence: %s</string>
+    <string name="detail_free_plan">%1$s has a free plan, checked on %2$s. Free plans have limits and may not include this exact model.</string>
+    <string name="detail_unknown">The cost of this one hasn\'t been checked yet. Look at the maker\'s site for prices.</string>
+    <string name="open_app">Open %s</string>
+    <string name="see_plans">Compare free and paid plans</string>
+
+    <string name="time_label">Show the news at</string>
+    <string name="notify_title">Notification</string>
+    <string name="notify_on">You\'ll be told when the edition is ready.</string>
+    <string name="notify_off">Off. The news still appears in the app.</string>
+    <string name="exact_title">On-time delivery</string>
+    <string name="exact_on">The notification comes at the time you chose.</string>
+    <string name="exact_off">It can come up to about an hour late unless you allow alarms.</string>
+    <string name="allow">Allow</string>
+    <string name="set_time">Set time</string>
+    <string name="cancel">Cancel</string>
 </resources>

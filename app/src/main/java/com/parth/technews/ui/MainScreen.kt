@@ -1,0 +1,183 @@
+package com.parth.technews.ui
+
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.parth.technews.R
+import kotlinx.coroutines.launch
+
+private enum class Tab(@StringRes val label: Int, @StringRes val title: Int, @DrawableRes val icon: Int) {
+    News(R.string.tab_news, R.string.app_name, R.drawable.ic_news),
+    Models(R.string.tab_models, R.string.tab_models, R.drawable.ic_models),
+}
+
+@Composable
+fun MainScreen(viewModel: MainViewModel) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val refreshFailed = stringResource(R.string.couldnt_refresh)
+    LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
+    LaunchedEffect(state.edition?.edition) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
+    MainScreenContent(state, snackbar, viewModel::onAction)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onAction: (Action) -> Unit) {
+    var tab by rememberSaveable { mutableStateOf(Tab.News) }
+    var savedOpen by rememberSaveable { mutableStateOf(false) }
+    var timeOpen by rememberSaveable { mutableStateOf(false) }
+    var fieldId by rememberSaveable { mutableStateOf<String?>(null) }
+    val newsList = rememberLazyListState()
+    val wide = LocalConfiguration.current.screenWidthDp >= 600
+    val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
+    val uris = LocalUriHandler.current
+    val openLink: (String) -> Unit = { url ->
+        try {
+            if (url.startsWith("https://")) uris.openUri(url)
+        } catch (_: IllegalArgumentException) {
+            scope.launch { snackbar.showSnackbar(resources.getString(R.string.couldnt_open)) }
+        } catch (_: ActivityNotFoundException) {
+            scope.launch { snackbar.showSnackbar(resources.getString(R.string.couldnt_open)) }
+        }
+    }
+
+    BackHandler(savedOpen || tab == Tab.Models) { if (savedOpen) savedOpen = false else tab = Tab.News }
+    val select: (Tab) -> Unit = {
+        if (it == tab && it == Tab.News && !savedOpen) scope.launch { newsList.animateScrollToItem(0) }
+        savedOpen = false
+        tab = it
+    }
+
+    Row(Modifier.fillMaxSize()) {
+        if (wide) {
+            NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                Tab.entries.forEach {
+                    NavigationRailItem(
+                        selected = it == tab && !savedOpen, onClick = { select(it) },
+                        icon = { Icon(painterResource(it.icon), null) }, label = { Text(stringResource(it.label)) },
+                    )
+                }
+            }
+        }
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(if (savedOpen) R.string.saved else tab.title), Modifier.semantics { heading() }) },
+                    navigationIcon = {
+                        if (savedOpen) IconButton({ savedOpen = false }) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                    },
+                    actions = {
+                        if (!savedOpen) {
+                            IconButton({ timeOpen = true }) { Icon(painterResource(R.drawable.ic_clock), stringResource(R.string.morning_time)) }
+                            IconButton({ savedOpen = true }) { Icon(painterResource(R.drawable.ic_bookmark), stringResource(R.string.saved)) }
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
+                )
+            },
+            bottomBar = {
+                if (!wide && !savedOpen) {
+                    NavigationBar {
+                        Tab.entries.forEach {
+                            NavigationBarItem(
+                                selected = it == tab, onClick = { select(it) },
+                                icon = { Icon(painterResource(it.icon), null) }, label = { Text(stringResource(it.label)) },
+                            )
+                        }
+                    }
+                }
+            },
+            snackbarHost = { SnackbarHost(snackbar) },
+        ) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+                when {
+                    savedOpen -> SavedScreen(state, openLink) { story ->
+                        onAction(Action.Unsave(story))
+                        scope.launch {
+                            snackbar.currentSnackbarData?.dismiss()
+                            val result = snackbar.showSnackbar(resources.getString(R.string.removed), resources.getString(R.string.undo))
+                            if (result == SnackbarResult.ActionPerformed) onAction(Action.Save(story))
+                        }
+                    }
+                    !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                        when (tab) {
+                            Tab.News -> NewsScreen(state, newsList, openLink, { timeOpen = true }, onAction)
+                            Tab.Models -> ModelsScreen(state, fieldId, { fieldId = it }, openLink, onAction)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
+}
+
+/** Keeps lines readable on tablets. */
+val Modifier.readable: Modifier get() = widthIn(max = 640.dp).fillMaxWidth()
+
+/** A full-page message. It scrolls so pull to refresh works and large text fits. */
+@Composable
+fun BoxScope.Message(@StringRes title: Int, body: String, button: String? = null, onClick: () -> Unit = {}) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp),
+        Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        Text(body, Modifier.widthIn(max = 420.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        if (button != null) Button(onClick, Modifier.padding(top = 12.dp)) { Text(button) }
+    }
+}

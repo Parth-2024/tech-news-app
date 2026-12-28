@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.map
 class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     /** When the morning edition appears. 7:00 until the reader changes it. */
     val revealTime: Flow<LocalTime> = store.data.map { LocalTime.ofSecondOfDay((it[MINUTE] ?: DEFAULT_MINUTE) * 60L) }
+    /** False until the reader has picked or confirmed a time. */
+    val timeChosen: Flow<Boolean> = store.data.map { MINUTE in it }
     val lastShown: Flow<LocalDate?> = store.data.map { it[LAST_SHOWN]?.let(LocalDate::parse) }
 
     suspend fun setRevealTime(time: LocalTime) {
