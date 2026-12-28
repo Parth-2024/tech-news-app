@@ -1,0 +1,14 @@
+{
+  "openai": {"maker": "OpenAI", "app": "ChatGPT", "app_url": "https://chatgpt.com", "plans_url": "https://chatgpt.com/pricing", "free_plan": true, "plans_checked": "2026-12-29"},
+  "anthropic": {"maker": "Anthropic", "app": "Claude", "app_url": "https://claude.ai", "plans_url": "https://claude.com/pricing", "free_plan": true, "plans_checked": "2026-12-29"},
+  "google": {"maker": "Google", "app": "Gemini", "app_url": "https://gemini.google.com", "plans_url": "https://support.google.com/gemini/answer/16275805", "free_plan": true, "plans_checked": "2026-12-29"},
+  "bytedance": {"maker": "ByteDance", "app": "Dreamina", "app_url": "https://dreamina.capcut.com", "plans_url": "https://dreamina.capcut.com/ai-video/free-ai-video-generator-usable-clips-guide-2026", "free_plan": true, "plans_checked": "2026-12-29"},
+  "meta": {"maker": "Meta"},
+  "alibaba": {"maker": "Alibaba"},
+  "amazon": {"maker": "Amazon"},
+  "deepseek": {"maker": "DeepSeek"},
+  "diffbot": {"maker": "Diffbot"},
+  "minimax": {"maker": "MiniMax"},
+  "moonshot": {"maker": "Moonshot AI"},
+  "xiaomi": {"maker": "Xiaomi"}
+}

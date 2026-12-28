@@ -1,0 +1,22 @@
+[
+  {"source": "TechCrunch", "url": "https://techcrunch.com/feed/"},
+  {"source": "The Verge", "url": "https://www.theverge.com/rss/index.xml"},
+  {"source": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+  {"source": "Wired", "url": "https://www.wired.com/feed/rss"},
+  {"source": "Engadget", "url": "https://www.engadget.com/rss.xml"},
+  {"source": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/"},
+  {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"},
+  {"source": "The Guardian", "url": "https://www.theguardian.com/uk/technology/rss"},
+  {"source": "The Register", "url": "https://www.theregister.com/headlines.atom"},
+  {"source": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss"},
+  {"source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/"},
+  {"source": "9to5Google", "url": "https://9to5google.com/feed/"},
+  {"source": "MacRumors", "url": "https://www.macrumors.com/macrumors.xml"},
+  {"source": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+  {"source": "Google", "url": "https://blog.google/technology/ai/rss/"},
+  {"source": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
+  {"source": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
+  {"source": "GitHub", "url": "https://github.blog/feed/"},
+  {"source": "The Indian Express", "url": "https://indianexpress.com/section/technology/feed/"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/technology"}
+]

@@ -1,0 +1,42 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+android
+
+## Stack
+delegated: native Kotlin with Jetpack Compose, because Parth asked for an Android app and chose Compose skills.
+
+## Users
+Parth and friends first, installed directly. Later, anyone. They open the app in the morning to catch up on important tech news, and now and then to check which AI model to use for a task.
+
+## Product Purpose
+Every night an AI reads tech news sources and picks what matters. The app shows that edition at the time the reader chose. It also keeps a list of the top AI models per task, with paid and free options, and lets readers save stories.
+
+## Positioning
+One finite morning edition at the reader's own time, not an endless feed, plus an AI model guide that updates itself.
+
+## Capabilities and Constraints
+- Two tabs: News and AI Models. Saved opens from an icon in the top bar.
+- 10 to 15 stories per edition, each with a short summary and a link to its source.
+- AI Models refresh weekly and show a "last checked" date.
+- The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.
+- Saved stories stay on the phone and work offline.
+- Inferred: summaries are original wording. Article text and photos are not copied.
+- Undecided: the app's final name. "Tech News" is the working name.
+
+## Evidence on Hand
+- Live feeds from major tech publications.
+- Model rankings from the Arena leaderboard dataset (CC BY 4.0, credit required).
+- No logo, testimonials or usage numbers exist. Do not invent them.
+
+## Product Principles
+- Every story and every ranking links to where it came from.
+- An edition has an end.
+- The reader sets the time.
+- Say plainly when something is old, missing or could not be checked.
+
+## Accessibility & Inclusion
+Inferred: TalkBack labels, 48 dp touch targets, readable at large font sizes, light and dark themes.
