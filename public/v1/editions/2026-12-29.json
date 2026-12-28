@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "edition": "2026-12-29",
+ "generated_at": "2026-12-28T20:24:41+00:00",
+ "stories": [
+  {
+   "id": "cff45173d541",
+   "headline": "Trump declines to sign AI chip export bill but will let it pass",
+   "summary": "President Donald Trump said on Sunday he will not sign a bill restricting China's access to advanced AI chips, though he plans to allow it to become law. In a Truth Social post, he called the legislation misguided and warned it would seriously damage relations with China.",
+   "why": "New limits on advanced AI chip exports could reshape global chip trade and intensify tech tensions between the U.S. and China.",
+   "topic": "Policy",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+   "published_at": "2026-12-28T15:13:10+00:00"
+  },
+  {
+   "id": "163abb019cb6",
+   "headline": "Singapore charges Megaspeed in Nvidia AI chip smuggling probe",
+   "summary": "Singapore has brought charges against tech firm Megaspeed, which is under U.S. investigation for allegedly helping smuggle advanced Nvidia AI chips to China. The case follows heightened scrutiny after revelations involving Nvidia CEO Jensen Huang and a former Megaspeed executive, Alice Huang.",
+   "why": "Criminal charges in a major chip-smuggling investigation highlight growing enforcement pressure around advanced AI hardware.",
+   "topic": "Policy",
+   "source": "The Guardian",
+   "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+   "published_at": "2026-12-28T14:35:19+00:00"
+  },
+  {
+   "id": "b26b5e8a587a",
+   "headline": "WhatsApp begins rolling out quantum-resistant chat encryption",
+   "summary": "WhatsApp is adding a new layer of quantum-resistant encryption to help protect private messages against future cyber threats. The rollout starts with individual chats on mobile and WhatsApp Web, with additional features expected in 2027.",
+   "why": "Stronger encryption helps safeguard everyday messaging apps against evolving security risks down the line.",
+   "topic": "Security",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
+   "published_at": "2026-12-27T13:20:13+00:00"
+  },
+  {
+   "id": "d4219c9c6918",
+   "headline": "Anthropic disables Claude Desktop scanner after privacy backlash",
+   "summary": "Anthropic has turned off a device-fingerprinting feature in Claude Desktop for Windows and macOS following privacy backlash. The change came after a researcher discovered a data-collection module named Umber Finch.",
+   "why": "It shows how much hidden data desktop AI apps can gather and how quickly public scrutiny can force reversals.",
+   "topic": "AI",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+   "published_at": "2026-12-28T15:23:54+00:00"
+  },
+  {
+   "id": "38569d1f2dc8",
+   "headline": "Vodafone UK breach may expose banking details for under 25,000",
+   "summary": "Vodafone confirmed a data breach impacting fewer than 25,000 customers in the UK. The incident may have exposed personal details, bank account information, and partial payment card data.",
+   "why": "Affected customers face heightened fraud risks when financial and personal details are potentially exposed.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "published_at": "2026-12-27T16:40:59+00:00"
+  },
+  {
+   "id": "d4272dc551eb",
+   "headline": "Springer Nature sites stay offline for days after cyberattack",
+   "summary": "Nature, BioMed Central, and other Springer Nature websites have been down for three days following a cyberattack detected on December 24, according to Bleeping Computer. On Friday, the publisher said on LinkedIn that it proactively suspended some systems while investigating the incident.",
+   "why": "Outages at a major scientific publisher disrupt access to research platforms and show how far cyberattacks can reach.",
+   "topic": "Security",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+   "published_at": "2026-12-28T15:46:39+00:00"
+  },
+  {
+   "id": "88d1867898fb",
+   "headline": "HaloPSA tells self-hosted users to go offline amid zero-day attacks",
+   "summary": "HaloPSA is urging self-hosted customers to take their systems offline as hackers actively exploit a critical vulnerability in unpatched instances. The attacks began after exploit code for the platform, used by IT service providers, became public.",
+   "why": "Compromises at IT service providers can create ripple effects for the businesses whose systems they manage.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+   "published_at": "2026-12-28T19:59:35+00:00"
+  },
+  {
+   "id": "253a7835f2b9",
+   "headline": "Mistral AI discloses breach and urges users to rotate credentials",
+   "summary": "Paris-based AI company Mistral AI has notified customers of a security breach and asked users to rotate their credentials. The warning follows an incident in early November in which attackers gained access to customers' Vibe sandboxes.",
+   "why": "Users of compromised developer or AI platforms need to act quickly to prevent unauthorized access to their accounts.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "published_at": "2026-12-28T15:45:22+00:00"
+  },
+  {
+   "id": "5677e413727c",
+   "headline": "Google adds guardrails to keep Gemini from weakening cryptography",
+   "summary": "Google says it is introducing safeguards to stop its Gemini AI models from being used to weaken cryptography.",
+   "why": "Restrictions like these show how AI developers try to balance model capabilities against cybersecurity risks.",
+   "topic": "AI",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+   "published_at": "2026-12-27T19:32:22+00:00"
+  },
+  {
+   "id": "0201c2421500",
+   "headline": "Chinese tech firms adopt 'No Claude' license to block Anthropic",
+   "summary": "Ant Group's AI arm and other Chinese tech firms are blocking Anthropic from using their models and code under a 'No Claude' license. The pushback followed Anthropic's announcement that its upcoming Claude Opus model will restrict users from researching pretraining, while its own internal models remain exempt.",
+   "why": "Retaliatory licensing rules could deepen divides in open AI research and slow sharing across the industry.",
+   "topic": "AI",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/tech-news/no-claude-licence-hits-anthropic-ant-group-s-ai-arm-chinese-tech-firms-block-us-lab-from-models-and-code-11798452785839.html",
+   "published_at": "2026-12-28T10:41:02+00:00"
+  },
+  {
+   "id": "e2acf7cf30ab",
+   "headline": "Gmail will drop two external email features in January 2027",
+   "summary": "Google plans to discontinue two Gmail features in January 2027 that let users receive and organize messages from other email providers. One of them, 'Check mail from other accounts,' automatically imports outside email into Gmail on the web; after removal, messages will remain in their original inbox.",
+   "why": "People who rely on Gmail to pull in outside email accounts will need to adjust how they check their messages.",
+   "topic": "Software",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/",
+   "published_at": "2026-12-27T22:00:12+00:00"
+  },
+  {
+   "id": "8acc890e49f2",
+   "headline": "Microsoft to turn off Exchange Online basic auth by default in 2027",
+   "summary": "Microsoft has warned customers that it will begin disabling SMTP basic authentication by default in Exchange Online starting in late January 2027.",
+   "why": "Organizations still relying on older email authentication methods will need to update their setups to avoid disruptions.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+   "published_at": "2026-12-28T14:39:18+00:00"
+  },
+  {
+   "id": "01d18729d093",
+   "headline": "Elon Musk unveils Grok 4.8 upgrade and starts 3.6T model training",
+   "summary": "Elon Musk announced that Grok 4.8 will use a 1.8-trillion-parameter looped AI model after outperforming an earlier version in internal tests, with a beta expected shortly after Christmas. He also said training has started on a larger 3.6-trillion-parameter model, expected to take about 20 days.",
+   "why": "Larger next-generation models signal continued heavy competition among leading AI labs to boost performance.",
+   "topic": "AI",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/elon-musk-reveals-grok-4-8-upgrade-and-new-3-6t-ai-model-says-training-will-take-around-20-days-11798381880699.html",
+   "published_at": "2026-12-27T15:11:12+00:00"
+  },
+  {
+   "id": "98682ffb4aea",
+   "headline": "Walmart adds Google Pay and Apple Pay support to its mobile apps",
+   "summary": "After adopting NFC tap-to-pay in its stores this year following years of holding out, Walmart is now adding Google Pay to its Android app and Apple Pay to its iPhone app.",
+   "why": "Shoppers now have faster, more familiar checkout options when buying through Walmart's mobile apps.",
+   "topic": "Business",
+   "source": "9to5Google",
+   "url": "https://9to5google.com/2026/12/27/walmart-adds-google-pay-in-apps-following-tap-to-pay-rollout-in-stores/",
+   "published_at": "2026-12-27T12:00:00+00:00"
+  },
+  {
+   "id": "478137af3b7a",
+   "headline": "China humanoid robot output projected to top 100,000 units in 2026",
+   "summary": "A report says China produced over 40,000 humanoid robots in the first half of 2026 and is on track to surpass 100,000 units for the year. Chinese manufacturers are projected to account for more than 90% of global shipments as the country pushes industry standards and practical industrial uses.",
+   "why": "Rapidly scaling production shows how quickly humanoid robotics is shifting toward industrial deployment.",
+   "topic": "Business",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/tech-news/china-produced-over-40-000-humanoid-robots-in-first-half-of-2026-output-on-track-to-more-than-100-000-this-year-report-11798441681982.html",
+   "published_at": "2026-12-28T07:19:58+00:00"
+  }
+ ]
+}
