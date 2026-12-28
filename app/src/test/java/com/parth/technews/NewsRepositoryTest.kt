@@ -1,0 +1,109 @@
+package com.parth.technews
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
+import com.parth.technews.data.Downloads
+import com.parth.technews.data.EditionRow
+import com.parth.technews.data.GuideRow
+import com.parth.technews.data.NewsDao
+import com.parth.technews.data.NewsRepository
+import com.parth.technews.data.SavedRow
+import com.parth.technews.data.Settings
+import java.io.IOException
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class NewsRepositoryTest {
+    private val guideText = javaClass.getResource("/models.json")!!.readText()
+    private val files = mutableMapOf("news.json" to news("2026-12-29"), "models.json" to guideText)
+    private val morning = ZonedDateTime.parse("2026-12-29T08:00:00+05:30[Asia/Kolkata]")
+
+    private fun news(date: String, url: String = "https://a.com/1") = """{"schema":1,"edition":"$date","extra":true,"stories":[
+        {"id":"1","headline":"H","summary":"S","why":"W","topic":"AI","source":"A","url":"$url","published_at":"2026-12-28T10:00:00+00:00"},
+        {"id":"2","headline":"H","summary":"S","why":"W","topic":"AI","source":"A","url":"javascript:alert(1)","published_at":"x"}]}"""
+
+    private fun settings() = Settings(MemoryStore())
+
+    private fun repository(settings: Settings = settings()) =
+        NewsRepository(FakeDao(), Downloads { files[it] ?: throw IOException("offline") }, settings)
+
+    @Test fun `the job's real guide can be read`() = runTest {
+        val news = repository()
+        assertTrue(news.refresh())
+        val guide = news.guide.first()!!
+        assertEquals(8, guide.fields.size)
+        assertTrue(guide.fields.all { it.top.size == 3 })
+    }
+
+    @Test fun `only https stories are kept`() = runTest {
+        val news = repository().apply { refresh() }
+        assertEquals(listOf("1"), news.editionAt(morning)!!.stories.map { it.id })
+    }
+
+    @Test fun `offline keeps the last edition`() = runTest {
+        val news = repository().apply { refresh() }
+        files.clear()
+        assertFalse(news.refresh())
+        assertEquals("2026-12-29", news.editionAt(morning.plusDays(1))!!.edition)
+    }
+
+    @Test fun `a broken file changes nothing and the other file still arrives`() = runTest {
+        for (bad in listOf("<html>", "{}", news("not a date"), news("2026-12-29", "http://a.com"))) {
+            files["news.json"] = bad
+            val news = NewsRepository(FakeDao(), Downloads { files.getValue(it) }, settings())
+            assertFalse(news.refresh())
+            assertNull(news.editionAt(morning))
+            assertNotNull(news.guide.first())
+        }
+    }
+
+    @Test fun `a later time does not hide an edition that was shown`() = runTest {
+        val settings = settings()
+        val news = repository(settings).apply { refresh() }
+        news.markShown(news.editionAt(morning)!!)
+        settings.setRevealTime(LocalTime.of(21, 0))
+        assertNotNull(news.editionAt(morning))
+        assertEquals(LocalTime.of(21, 0), settings.revealTime.first())
+    }
+
+    @Test fun `saved stories stay after their edition is gone`() = runTest {
+        val news = repository().apply { refresh() }
+        val story = news.editionAt(morning)!!.stories.first()
+        news.save(story, 1)
+        assertEquals(listOf(story), news.saved.first())
+        news.unsave(story.id)
+        assertTrue(news.saved.first().isEmpty())
+    }
+}
+
+private class FakeDao : NewsDao {
+    private val editions = MutableStateFlow(emptyMap<String, EditionRow>())
+    private val guide = MutableStateFlow<String?>(null)
+    private val saved = MutableStateFlow(emptyMap<String, SavedRow>())
+    override fun editions() = editions.map { all -> all.values.sortedByDescending { it.date } }
+    override suspend fun putEdition(row: EditionRow) = editions.update { it + (row.date to row) }
+    override suspend fun dropOldEditions() = Unit
+    override fun guide() = guide
+    override suspend fun putGuide(row: GuideRow) { guide.value = row.json }
+    override fun saved() = saved.map { all -> all.values.sortedByDescending { it.savedAt } }
+    override suspend fun save(row: SavedRow) = saved.update { it + (row.story.id to row) }
+    override suspend fun unsave(id: String) = saved.update { it - id }
+}
+
+/** DataStore's real file can't be replaced on Windows while a test holds it. */
+private class MemoryStore : DataStore<Preferences> {
+    override val data = MutableStateFlow(emptyPreferences())
+    override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) = transform(data.value).also { data.value = it }
+}

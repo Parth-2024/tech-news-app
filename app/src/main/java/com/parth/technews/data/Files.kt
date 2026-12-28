@@ -1,0 +1,54 @@
+package com.parth.technews.data
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/** The files the nightly job publishes. Unknown fields are ignored so the job can add some later. */
+val FileJson = Json { ignoreUnknownKeys = true }
+
+@Serializable
+data class Edition(val schema: Int, val edition: String, val stories: List<Story>)
+
+@Serializable
+data class Story(
+    val id: String,
+    val headline: String,
+    val summary: String,
+    val why: String,
+    val topic: String,
+    val source: String,
+    val url: String,
+    @SerialName("published_at") val publishedAt: String,
+)
+
+@Serializable
+data class ModelGuide(val schema: Int, @SerialName("checked_at") val checkedAt: String, val credit: Credit, val fields: List<ModelField>)
+
+@Serializable
+data class Credit(val name: String, val license: String, val url: String)
+
+@Serializable
+data class ModelField(
+    val id: String,
+    val name: String,
+    val about: String,
+    @SerialName("ranking_date") val rankingDate: String,
+    @SerialName("source_url") val sourceUrl: String,
+    val top: List<AiModel>,
+    @SerialName("best_open") val bestOpen: AiModel? = null,
+)
+
+@Serializable
+data class AiModel(
+    val name: String,
+    val rank: Int,
+    val license: String,
+    val open: Boolean,
+    val maker: String,
+    val app: String? = null,
+    @SerialName("app_url") val appUrl: String? = null,
+    @SerialName("plans_url") val plansUrl: String? = null,
+    /** Null means nobody has checked. Never show that as "paid". */
+    @SerialName("free_plan") val freePlan: Boolean? = null,
+)

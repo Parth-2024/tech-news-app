@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tech News</string>
+    <string name="channel_name">Morning edition</string>
+    <plurals name="edition_ready">
+        <item quantity="one">Your edition is ready: %d story</item>
+        <item quantity="other">Your edition is ready: %d stories</item>
+    </plurals>
+</resources>

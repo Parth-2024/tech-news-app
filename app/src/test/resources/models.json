@@ -1,0 +1,412 @@
+{
+ "schema": 1,
+ "checked_at": "2026-12-28T20:12:37+00:00",
+ "credit": {
+  "name": "Arena leaderboard dataset",
+  "license": "CC BY 4.0",
+  "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+ },
+ "fields": [
+  {
+   "id": "daily",
+   "name": "Daily use",
+   "about": "Everyday questions, writing and advice",
+   "ranking_date": "2026-12-24",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "GPT-6.3 Astra",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Gemini 4 Carbon",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Google",
+     "app": "Gemini",
+     "app_url": "https://gemini.google.com",
+     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Gemini 4 Argon",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Google",
+     "app": "Gemini",
+     "app_url": "https://gemini.google.com",
+     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "MiMo-V2.6-Pro",
+    "rank": 15,
+    "license": "MIT",
+    "open": true,
+    "maker": "Xiaomi"
+   }
+  },
+  {
+   "id": "coding",
+   "name": "Coding",
+   "about": "Building web apps from a description",
+   "ranking_date": "2026-12-23",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "GPT-6.3 Astra",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Claude Opus 5.6",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Claude Opus 5.5",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "DeepSeek-V4.1-Flash",
+    "rank": 20,
+    "license": "MIT",
+    "open": true,
+    "maker": "DeepSeek"
+   }
+  },
+  {
+   "id": "projects",
+   "name": "Building projects",
+   "about": "Longer jobs where the AI works through many steps",
+   "ranking_date": "2026-12-23",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "Claude Fable 5.2",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "GPT-6.3 Astra",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Claude Opus 5.5",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "Kimi K3.1 Pro",
+    "rank": 29,
+    "license": "Kimi K3.1 Pro License",
+    "open": true,
+    "maker": "Moonshot AI"
+   }
+  },
+  {
+   "id": "research",
+   "name": "Web research",
+   "about": "Answers that need a web search",
+   "ranking_date": "2026-11-19",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "Amazon-Web-Search-Agent",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Amazon"
+    },
+    {
+     "name": "Qwen3.8-Max",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Alibaba"
+    },
+    {
+     "name": "GPT-5.6 Sol",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "Diffbot-Small-XL",
+    "rank": 44,
+    "license": "Apache 2.0",
+    "open": true,
+    "maker": "Diffbot"
+   }
+  },
+  {
+   "id": "documents",
+   "name": "Documents",
+   "about": "Questions about files you upload",
+   "ranking_date": "2026-12-23",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "GPT-6.3 Astra",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Claude Fable 5.1",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Claude Opus 5",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "Kimi K3",
+    "rank": 16,
+    "license": "Kimi K3 license",
+    "open": true,
+    "maker": "Moonshot AI"
+   }
+  },
+  {
+   "id": "image",
+   "name": "Creating images",
+   "about": "Pictures from a description",
+   "ranking_date": "2026-12-16",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "GPT-Image-2.5 Sunburst",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "GPT-Image-2.6 Sunburst",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "GPT-Image-2.5 Flare",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "Qwen-Image-2.1",
+    "rank": 25,
+    "license": "qwen-research",
+    "open": true,
+    "maker": "Alibaba"
+   }
+  },
+  {
+   "id": "image_edit",
+   "name": "Editing images",
+   "about": "Changing a picture you already have",
+   "ranking_date": "2026-12-16",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "GPT-Image-2.5 Sunburst",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "GPT-Image-2.5 Flare",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "GPT-Image-2.6 Sunburst",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "Qwen-Image-2.1",
+    "rank": 25,
+    "license": "qwen-research",
+    "open": true,
+    "maker": "Alibaba"
+   }
+  },
+  {
+   "id": "video",
+   "name": "Creating video",
+   "about": "Video clips from a description",
+   "ranking_date": "2026-12-22",
+   "source_url": "https://arena.ai/leaderboard",
+   "top": [
+    {
+     "name": "Muse Video 2",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Meta"
+    },
+    {
+     "name": "Dreamina Seedance 2.6",
+     "rank": 2,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "ByteDance",
+     "app": "Dreamina",
+     "app_url": "https://dreamina.capcut.com",
+     "plans_url": "https://dreamina.capcut.com/ai-video/free-ai-video-generator-usable-clips-guide-2026",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Gemini Omni 1.2 Flash",
+     "rank": 3,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Google",
+     "app": "Gemini",
+     "app_url": "https://gemini.google.com",
+     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    }
+   ],
+   "best_open": {
+    "name": "MiniMax H3",
+    "rank": 14,
+    "license": "minimax-h3-community-license-agreement",
+    "open": true,
+    "maker": "MiniMax"
+   }
+  }
+ ]
+}
