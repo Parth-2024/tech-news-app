@@ -6,6 +6,10 @@ on:
     - cron: "47 20 * * *"
     - cron: "47 22 * * *"
   workflow_dispatch:
+  # Try a change to the job straight away.
+  push:
+    branches: [main]
+    paths: ["pipeline/**", ".github/workflows/nightly.yml"]
 
 permissions:
   contents: write
