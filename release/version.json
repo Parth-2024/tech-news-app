@@ -1,5 +1,5 @@
 {
-  "version_code": 6,
-  "version_name": "0.5.0",
-  "notes": "Prices and free picks in AI Models, and a notice when a new version is ready."
+  "version_code": 7,
+  "version_name": "0.6.0",
+  "notes": "Each category in AI Models now has a Paid tab and a Free tab."
 }
