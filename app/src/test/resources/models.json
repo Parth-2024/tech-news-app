@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "checked_at": "2026-12-29T04:20:24+00:00",
- "makers": "bed1503b7b9e",
+ "checked_at": "2026-12-29T04:25:26+00:00",
+ "makers": "0d136ab0c5b3",
  "credit": {
   "name": "Arena leaderboard dataset",
   "license": "CC BY 4.0",
@@ -42,7 +42,7 @@
      "free_plan": true,
      "plans_checked": "2026-12-29",
      "access": "paid",
-     "cost": "Google AI Ultra, ₹6,500 a month",
+     "cost": "AI Ultra plan, ₹6,500 a month",
      "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."
     },
     {
@@ -57,7 +57,7 @@
      "free_plan": true,
      "plans_checked": "2026-12-29",
      "access": "paid",
-     "cost": "Google AI Pro, ₹1,950 a month",
+     "cost": "AI Pro plan, ₹1,950 a month",
      "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."
     }
    ],
@@ -622,7 +622,7 @@
      "free_plan": true,
      "plans_checked": "2026-12-29",
      "access": "paid",
-     "cost": "Google AI Plus, ₹399 a month",
+     "cost": "AI Plus plan, ₹399 a month",
      "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."
     }
    ],

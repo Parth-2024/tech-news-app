@@ -12,3 +12,6 @@ Model rankings come from the [Arena leaderboard dataset](https://huggingface.co/
 
 ## Building the app
 Needs JDK 17 or newer and Android SDK 36. Run `./gradlew :app:testDebugUnitTest :app:assembleRelease`. The release build is signed with the key in `tech-news-signing` in your home folder, which is never committed. Without that folder the release APK is unsigned.
+
+## Releasing a version
+Raise `versionCode` and `versionName`, build the release, copy the signed APK to `release/tech-news.apk`, and describe the change in `release/version.json`. Pushing them publishes the download, and then tells the installed apps about it.

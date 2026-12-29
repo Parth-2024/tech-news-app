@@ -31,6 +31,10 @@ Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. 
 ## Components
 News tab: a row of filter chips stays above the list: All, then the topics in that edition. Each new edition starts on All, and the row is hidden when there is only one topic.
 
+AI Models tab: for each use, the top three with what each costs, then "Best for free", then the best open model. Tapping a model opens a sheet with the cost, who it is for, and the date it was checked.
+
+Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.
+
 Story card: the publisher's photo, the headline, then a row with the topic, share and the bookmark. Without a photo, the rest stays the same. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and share and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.
 
 ## Do's and Don'ts

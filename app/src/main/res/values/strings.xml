@@ -57,7 +57,7 @@
     <string name="cost_open">%s. Open model, free to run yourself</string>
     <string name="cost_unknown">%s. Price not confirmed</string>
     <string name="cost_line">%1$s. %2$s</string>
-    <string name="free_title">Best free picks</string>
+    <string name="free_title">Best for free</string>
     <string name="free_line">%1$s. Ranked %2$d overall</string>
     <string name="open_title">Best open model</string>
     <string name="open_rank">%1$s. Ranked %2$d overall</string>

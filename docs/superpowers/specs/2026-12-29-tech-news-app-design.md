@@ -42,6 +42,10 @@ It runs at 02:17 India time, with a second try at 04:17 that does nothing if the
 - Only a photo's address is published. Phones load it from the publisher, with credit. Saving a story keeps its photo on that phone.
 - BBC News and The Guardian were removed as sources, because their robots.txt files refuse AI use.
 
+- Costs come from `pipeline/makers.json`, checked by hand on each company's own price page. Each rule names the models it covers. A model without a rule shows "Price not confirmed", so a new model never gets an old price. Changing the file rebuilds the guide the next time the job runs.
+- "Best for free" is the best ranked model that an app's free plan is known to include, for up to two apps.
+- The app reads `public/v1/app.json` and offers a newer version. It only opens links to this repository's releases, and Android only installs an update signed with the same key.
+
 ## App
 - Kotlin, Compose, Material 3, MVVM, Hilt, Room, DataStore, WorkManager. Minimum Android 8 (API 26).
 - Overnight work downloads the edition. The app reveals it once the chosen time has passed, worked out from the clock, so opening the app is always right even when an alarm is late.

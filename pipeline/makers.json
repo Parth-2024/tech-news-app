@@ -8,10 +8,10 @@
     {"match": "Claude Opus ", "access": "paid", "cost": "Claude Pro, $20 a month", "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."},
     {"match": "Claude Fable ", "access": "paid", "cost": "Claude Max, $100 a month", "cost_note": "Claude's free plan doesn't include Fable models. Max does. Pro, at $20 a month, can use them for an extra charge."}]},
   "google": {"maker": "Google", "app": "Gemini", "app_url": "https://gemini.google.com", "plans_url": "https://one.google.com/about/google-ai-plans/", "free_plan": true, "plans_checked": "2026-12-29", "models": [
-    {"match": "Gemini 4 Carbon$", "access": "paid", "cost": "Google AI Ultra, ₹6,500 a month", "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."},
-    {"match": "Gemini 4 (Neon|Argon)$", "access": "paid", "cost": "Google AI Pro, ₹1,950 a month", "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."},
-    {"match": "Gemini Helium$", "access": "paid", "cost": "Google AI Plus, ₹399 a month", "cost_note": "The free Gemini app doesn't include this model. Plus is the cheapest plan that does."},
-    {"match": "Gemini Omni .*Flash$|Gemini Omni Flash$", "access": "paid", "cost": "Google AI Plus, ₹399 a month", "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."},
+    {"match": "Gemini 4 Carbon$", "access": "paid", "cost": "AI Ultra plan, ₹6,500 a month", "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."},
+    {"match": "Gemini 4 (Neon|Argon)$", "access": "paid", "cost": "AI Pro plan, ₹1,950 a month", "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."},
+    {"match": "Gemini Helium$", "access": "paid", "cost": "AI Plus plan, ₹399 a month", "cost_note": "The free Gemini app doesn't include this model. Plus is the cheapest plan that does."},
+    {"match": "Gemini Omni .*Flash$|Gemini Omni Flash$", "access": "paid", "cost": "AI Plus plan, ₹399 a month", "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."},
     {"match": "Gemini Nano Banana 3$", "access": "free", "cost": "Free in Gemini", "cost_note": "Gemini makes images with this model without a paid plan, with limits."}]},
   "bytedance": {"maker": "ByteDance", "app": "Dreamina", "app_url": "https://dreamina.capcut.com", "plans_url": "https://dreamina.capcut.com/pricing/dreamina-price", "free_plan": true, "plans_checked": "2026-12-29", "models": [
     {"match": "Dreamina Seedance |Seedream ", "cost": "Dreamina, from $15 a month", "cost_note": "Dreamina gives free daily credits, but doesn't promise they cover this model. $15 is its US price."}]},
