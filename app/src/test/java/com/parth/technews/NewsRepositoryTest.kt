@@ -13,6 +13,7 @@ import com.parth.technews.data.SavedRow
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Source
 import com.parth.technews.data.Story
+import com.parth.technews.data.unconfirmed
 import java.io.IOException
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -49,7 +50,11 @@ class NewsRepositoryTest {
         val guide = news.guide.first()!!
         assertEquals(8, guide.fields.size)
         assertTrue(guide.fields.all { it.top.size == 3 && (it.free.isNotEmpty() || it.noFree != null) })
-        assertTrue(guide.fields.flatMap { it.top + it.free }.all { it.cost != null && it.costNote != null })
+        for (field in guide.fields) {
+            assertTrue(field.id, field.paid.isNotEmpty() && field.paid.all { it.access == "paid" } && field.free.all { it.access == "free" })
+            assertTrue(field.id, (field.paid + field.free + field.unconfirmed).map { it.name }.containsAll(field.top.map { it.name }))
+        }
+        assertTrue(guide.fields.flatMap { it.top + it.paid + it.free }.all { it.cost != null && it.costNote != null })
     }
 
     @Test fun `a newer version is offered only from the app's own releases`() = runTest {

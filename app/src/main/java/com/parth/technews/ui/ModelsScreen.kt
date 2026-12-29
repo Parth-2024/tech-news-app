@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -24,15 +25,19 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SecondaryTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -40,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.parth.technews.R
 import com.parth.technews.data.AiModel
+import com.parth.technews.data.unconfirmed
 
 @Composable
 fun BoxScope.ModelsScreen(
@@ -56,6 +62,7 @@ fun BoxScope.ModelsScreen(
         return
     }
     val field = guide.fields.find { it.id == fieldId } ?: guide.fields.first()
+    var free by rememberSaveable { mutableStateOf(false) }
     var detail by remember { mutableStateOf<AiModel?>(null) }
     val card = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLowest)
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
@@ -72,37 +79,27 @@ fun BoxScope.ModelsScreen(
             }
         }
         item {
-            Card(Modifier.padding(horizontal = 16.dp).readable(), MaterialTheme.shapes.large, card, CardDefaults.cardElevation(1.dp)) {
-                Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
-                    Text(stringResource(R.string.top_for, field.name.lowercase()), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                    Text(field.about, style = MaterialTheme.typography.bodyMedium, color = quiet)
-                }
-                field.top.forEachIndexed { index, model ->
-                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                    Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { detail = model }.padding(16.dp, 12.dp)) {
-                        Text(stringResource(R.string.rank_name, model.rank, model.name), style = MaterialTheme.typography.titleMedium)
-                        Text(costLine(model), style = MaterialTheme.typography.bodyMedium, color = quiet)
-                    }
-                }
+            SecondaryTabRow(if (free) 1 else 0, Modifier.readable(), containerColor = Color.Transparent) {
+                Tab(!free, { free = false }, text = { Text(stringResource(R.string.tab_paid)) }, unselectedContentColor = quiet)
+                Tab(free, { free = true }, text = { Text(stringResource(R.string.tab_free)) }, unselectedContentColor = quiet)
             }
         }
-        if (field.free.isNotEmpty() || field.noFree != null) item {
-            Card(Modifier.padding(horizontal = 16.dp).readable(), MaterialTheme.shapes.large, card, CardDefaults.cardElevation(1.dp)) {
-                Text(
-                    stringResource(R.string.free_title), Modifier.padding(16.dp, 16.dp, 16.dp, if (field.free.isEmpty()) 4.dp else 8.dp).semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                if (field.free.isEmpty()) Text(field.noFree.orEmpty(), Modifier.padding(16.dp, 0.dp, 16.dp, 16.dp), style = MaterialTheme.typography.bodyMedium)
-                field.free.forEachIndexed { index, model ->
-                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                    Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { detail = model }.padding(16.dp, 12.dp)) {
-                        Text(model.name, style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.free_line, model.cost.orEmpty(), model.rank), style = MaterialTheme.typography.bodyMedium, color = quiet)
-                    }
-                }
-            }
+        item {
+            val name = field.name.lowercase()
+            val models = if (free) field.free else field.paid
+            ModelList(
+                stringResource(if (free) R.string.free_for else R.string.paid_for, name), models,
+                when {
+                    models.isNotEmpty() -> field.about
+                    free && field.noFree != null -> field.noFree
+                    else -> stringResource(if (free) R.string.free_none else R.string.paid_none)
+                },
+            ) { detail = it }
         }
-        field.bestOpen?.let { model ->
+        if (!free && field.unconfirmed.isNotEmpty()) item {
+            ModelList(stringResource(R.string.unconfirmed_title), field.unconfirmed, stringResource(R.string.unconfirmed_body)) { detail = it }
+        }
+        if (free) field.bestOpen?.let { model ->
             item {
                 Card({ detail = model }, Modifier.padding(horizontal = 16.dp).readable(), shape = MaterialTheme.shapes.large, colors = card, elevation = CardDefaults.cardElevation(1.dp)) {
                     Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
@@ -125,6 +122,30 @@ fun BoxScope.ModelsScreen(
         }
     }
     detail?.let { ModelSheet(it, openLink) { detail = null } }
+}
+
+@Composable
+private fun ModelList(title: String, models: List<AiModel>, body: String, open: (AiModel) -> Unit) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Card(
+        Modifier.padding(horizontal = 16.dp).readable(), MaterialTheme.shapes.large,
+        CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLowest), CardDefaults.cardElevation(1.dp),
+    ) {
+        Column(Modifier.padding(16.dp, 16.dp, 16.dp, if (models.isEmpty()) 16.dp else 8.dp)) {
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = quiet)
+        }
+        models.forEachIndexed { index, model ->
+            if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+            Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { open(model) }.padding(16.dp, 12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(model.name, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.rank, model.rank), Modifier.alignByBaseline(), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                }
+                Text(costLine(model), style = MaterialTheme.typography.bodyMedium, color = quiet)
+            }
+        }
+    }
 }
 
 @Composable

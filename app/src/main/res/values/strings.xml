@@ -51,14 +51,19 @@
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_body">Tap the bookmark on a story to keep it here. Saved stories work offline.</string>
 
-    <string name="top_for">Top for %s</string>
-    <string name="rank_name">%1$d. %2$s</string>
+    <string name="tab_paid">Paid</string>
+    <string name="tab_free">Free</string>
+    <string name="paid_for">Paid models for %s</string>
+    <string name="free_for">Free models for %s</string>
+    <string name="paid_none">No ranked model here is confirmed as paid.</string>
+    <string name="free_none">No ranked model here is confirmed as free.</string>
+    <string name="unconfirmed_title">Cost not confirmed</string>
+    <string name="unconfirmed_body">These rank in the top three, but we couldn\'t find out what they cost.</string>
+    <string name="rank">Rank %d</string>
     <string name="cost_free_plan">%1$s. %2$s has a free plan with limits</string>
     <string name="cost_open">%s. Open model, free to run yourself</string>
     <string name="cost_unknown">%s. Price not confirmed</string>
     <string name="cost_line">%1$s. %2$s</string>
-    <string name="free_title">Best for free</string>
-    <string name="free_line">%1$s. Ranked %2$d overall</string>
     <string name="open_title">Best open model</string>
     <string name="open_rank">%1$s. Ranked %2$d overall</string>
     <string name="open_body">You can download it and run it yourself without paying the maker. That usually needs a powerful computer, and some licences limit business use.</string>

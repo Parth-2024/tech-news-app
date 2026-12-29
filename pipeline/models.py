@@ -68,13 +68,9 @@ def with_maker(model: dict, makers: dict) -> dict:
     return {**model, "open": model["license"] != "Proprietary", **maker, **{k: v for k, v in rule.items() if k != "match"}}
 
 
-def free_picks(models: list[dict], count: int = 2) -> list[dict]:
-    """The best ranked models that an app's free plan is known to include, one for each app."""
-    found = {}
-    for model in models:
-        if model.get("access") == "free":
-            found.setdefault(model["app"], model)
-    return list(found.values())[:count]
+def with_access(models: list[dict], access: str, count: int = 5) -> list[dict]:
+    """The best ranked models whose checked rule says "paid" or "free". Unchecked models are in neither list."""
+    return [m for m in models if m.get("access") == access][:count]
 
 
 def digest(makers: dict) -> str:
@@ -87,6 +83,7 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
         rows = get(board, '"rank"<=120')
         ranked = distinct(rows, len(rows))
         top = ranked[:3]
+        costed = [with_maker(dict(m), makers) for m in ranked]
         if len(top) < 3:
             raise SystemExit(f"{board}: only {len(top)} models; keeping the last guide")
         open_rows = get(board, "\"license\"<>'Proprietary'")
@@ -99,8 +96,9 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
             "id": field_id, "name": name, "about": about,
             "ranking_date": max(r["leaderboard_publish_date"] for r in rows),
             "source_url": "https://arena.ai/leaderboard",
-            "top": [with_maker(dict(m), makers) for m in top],
-            "free": free_picks([with_maker(dict(m), makers) for m in ranked]),
+            "top": costed[:3],
+            "paid": with_access(costed, "paid"),
+            "free": with_access(costed, "free"),
             "no_free": NO_FREE.get(field_id),
             "best_open": with_maker(best[0], makers) if best else None})
     return {"schema": 1, "checked_at": now.isoformat(timespec="seconds"), "makers": digest(makers), "credit": CREDIT, "fields": fields}

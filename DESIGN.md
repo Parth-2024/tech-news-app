@@ -31,7 +31,7 @@ Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. 
 ## Components
 News tab: a row of filter chips stays above the list: All, then the topics in that edition. Each new edition starts on All, and the row is hidden when there is only one topic.
 
-AI Models tab: for each use, the top three with what each costs, then "Best for free", then the best open model. Tapping a model opens a sheet with the cost, who it is for, and the date it was checked.
+AI Models tab: for each use, a Paid tab and a Free tab. Each lists up to five models with the cost and overall rank. The choice of tab stays when the use changes. Top three models with no confirmed cost get their own card at the end of Paid. The best open model is at the end of Free. Tapping a model opens a sheet with the cost, who it is for, and the date it was checked.
 
 Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.
 

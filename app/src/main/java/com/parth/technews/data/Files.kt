@@ -46,6 +46,8 @@ data class ModelField(
     @SerialName("source_url") val sourceUrl: String,
     val top: List<AiModel>,
     @SerialName("best_open") val bestOpen: AiModel? = null,
+    /** The best ranked models known to cost money, or sold in paid plans with free use not promised. */
+    val paid: List<AiModel> = emptyList(),
     /** The best ranked models known to be in an app's free plan. */
     val free: List<AiModel> = emptyList(),
     /** Said when [free] is empty. */
@@ -65,10 +67,16 @@ data class AiModel(
     /** Null means nobody has checked. Never show that as "paid". */
     @SerialName("free_plan") val freePlan: Boolean? = null,
     @SerialName("plans_checked") val plansChecked: String? = null,
+    /** "paid" or "free". Null when that isn't confirmed. */
+    val access: String? = null,
     /** What using this model costs, such as "ChatGPT Plus, ₹1,999 a month". Null when nobody has checked. */
     val cost: String? = null,
     @SerialName("cost_note") val costNote: String? = null,
 )
+
+/** Models in the top three that are in neither list, so the best ranked ones never vanish. */
+val ModelField.unconfirmed: List<AiModel>
+    get() = top.filter { model -> (paid + free).none { it.name == model.name } }
 
 /** The newest version of this app. [url] is where to download it. */
 @Serializable
