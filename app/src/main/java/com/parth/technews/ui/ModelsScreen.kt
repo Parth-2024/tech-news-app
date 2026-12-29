@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.parth.technews.R
 import com.parth.technews.data.AiModel
+import com.parth.technews.data.paidModels
 import com.parth.technews.data.unconfirmed
 
 @Composable
@@ -86,7 +87,7 @@ fun BoxScope.ModelsScreen(
         }
         item {
             val name = field.name.lowercase()
-            val models = if (free) field.free else field.paid
+            val models = if (free) field.free else field.paidModels
             ModelList(
                 stringResource(if (free) R.string.free_for else R.string.paid_for, name), models,
                 when {

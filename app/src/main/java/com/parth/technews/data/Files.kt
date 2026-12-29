@@ -74,9 +74,13 @@ data class AiModel(
     @SerialName("cost_note") val costNote: String? = null,
 )
 
-/** Models in the top three that are in neither list, so the best ranked ones never vanish. */
+/** The paid list. A guide saved by an older version has none, so its top three fill in until the next download. */
+val ModelField.paidModels: List<AiModel>
+    get() = paid.ifEmpty { top.filter { it.access == "paid" } }
+
+/** Models in the top three that nobody could confirm as paid or free, so the best ranked ones never vanish. */
 val ModelField.unconfirmed: List<AiModel>
-    get() = top.filter { model -> (paid + free).none { it.name == model.name } }
+    get() = top.filter { it.access == null }
 
 /** The newest version of this app. [url] is where to download it. */
 @Serializable

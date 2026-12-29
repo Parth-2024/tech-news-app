@@ -13,6 +13,7 @@ import com.parth.technews.data.SavedRow
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Source
 import com.parth.technews.data.Story
+import com.parth.technews.data.paidModels
 import com.parth.technews.data.unconfirmed
 import java.io.IOException
 import java.time.LocalTime
@@ -71,6 +72,15 @@ class NewsRepositoryTest {
             files["app.json"] = bad
             news.refresh()
             assertEquals("the last good file stays", 6, news.update(5).first()!!.versionCode)
+        }
+    }
+
+    @Test fun `a guide saved before the paid list still sorts its top three`() = runTest {
+        val news = repository().apply { refresh() }
+        for (field in news.guide.first()!!.fields) {
+            val old = field.copy(paid = emptyList())
+            assertEquals(field.top.filter { it.access == "paid" }, old.paidModels)
+            assertEquals(field.unconfirmed, old.unconfirmed)
         }
     }
 
