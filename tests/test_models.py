@@ -114,3 +114,15 @@ def test_no_old_ranking_means_no_marks():
     for source in (broken, old_ranking([])):
         field = models.build(NOW, MAKERS, source)["fields"][0]
         assert field["compared_to"] is None and not any("change" in m or "new" in m for m in field["top"])
+
+
+def test_every_shown_model_can_be_compared_in_every_field():
+    boards = {"text": ROWS, "webdev": [row("X", 1), row("Y", 2), row("Z", 3), row("a (High)", 7), row("A", 9)]}
+    def two(board, where, split="latest", **more):
+        return get(board, where, split) if split == "full" or "license" in where else boards.get(board, ROWS)
+    guide = models.build(NOW, MAKERS, two)
+    found = {c["model"]["name"]: c for c in guide["compare"]}
+    assert len(found) == len(guide["compare"]) and {"A", "B", "X", "Open"} <= found.keys()
+    assert found["A"]["ranks"]["daily"] == 1 and found["A"]["ranks"]["coding"] == 7, "its best setting there, though it isn't in that top three"
+    assert "daily" not in found["X"]["ranks"] and found["Open"]["ranks"]["daily"] == 20
+    assert "change" not in found["A"]["model"]

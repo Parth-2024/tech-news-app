@@ -32,7 +32,7 @@ API = "https://datasets-server.huggingface.co/filter?"
 CREDIT = {"name": "Arena leaderboard dataset", "license": "CC BY 4.0",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
 COMPARE_DAYS = 7  # "what changed" looks back at least this far
-FORMAT = 3  # raise it when the guide gets new fields, so it is rebuilt straight away
+FORMAT = 4  # raise it when the guide gets new fields, so it is rebuilt straight away
 
 
 def fetch(board: str, where: str, split: str = "latest", order: str = '"rank"', offset: int = 0, attempts: int = 6) -> list[dict]:
@@ -118,8 +118,17 @@ def digest(makers: dict) -> str:
     return hashlib.sha256(text.encode() + f"{NO_FREE}{FORMAT}".encode()).hexdigest()[:12]
 
 
+def side_by_side(fields: list[dict], places: dict[str, dict[str, int]]) -> list[dict]:
+    """Every model the guide shows, once, with its rank in each field whose first 100 places have it."""
+    found = {}
+    for field in fields:
+        for model in [*field["top"], *field["paid"], *field["free"], *filter(None, [field["best_open"]])]:
+            found.setdefault(same_name(model["name"]), {k: v for k, v in model.items() if k not in ("change", "new")})
+    return [{"model": model, "ranks": {f: ranks[key] for f, ranks in places.items() if key in ranks}} for key, model in found.items()]
+
+
 def build(now: datetime, makers: dict, get=fetch) -> dict:
-    fields = []
+    fields, places = [], {}
     for field_id, name, board, about in FIELDS:
         rows = get(board, '"rank"<=120')
         ranked = distinct(rows, len(rows))
@@ -138,6 +147,9 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
         best_open = with_maker(best[0], makers) if best else None
         shown = {id(m): m for models in lists.values() for m in models}
         compared_to = mark_changes(board, ranking_date, [*shown.values(), *filter(None, [best_open])], get)
+        places[field_id] = {}
+        for m in [*ranked, *best]:  # the best ranked setting of a model counts, and the best open one can be below the first 100
+            places[field_id].setdefault(same_name(m["name"]), m["rank"])
         fields.append({
             "id": field_id, "name": name, "about": about,
             "ranking_date": ranking_date, "compared_to": compared_to,
@@ -145,7 +157,8 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
             **lists,
             "no_free": NO_FREE.get(field_id),
             "best_open": best_open})
-    return {"schema": 1, "checked_at": now.isoformat(timespec="seconds"), "makers": digest(makers), "credit": CREDIT, "fields": fields}
+    return {"schema": 1, "checked_at": now.isoformat(timespec="seconds"), "makers": digest(makers), "credit": CREDIT, "fields": fields,
+            "compare": side_by_side(fields, places)}
 
 
 def is_fresh(path: Path, now: datetime, makers: dict) -> bool:

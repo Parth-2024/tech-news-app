@@ -44,6 +44,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m pipeline.news
+      - name: Explain the technical words
+        id: terms
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m pipeline.terms
       - name: Weekly recap
         id: week
         continue-on-error: true
@@ -63,7 +69,7 @@ jobs:
         id: voice
         run: echo "missing=$(python -m pipeline.voice missing)" >> "$GITHUB_OUTPUT"
       - name: Report a failed step
-        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure' || steps.week.outcome == 'failure'
+        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure' || steps.week.outcome == 'failure' || steps.terms.outcome == 'failure'
         run: exit 1
 
   # The text is already out, so a slow or failed recording never holds up the news.
