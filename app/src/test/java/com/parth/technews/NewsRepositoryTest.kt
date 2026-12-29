@@ -120,6 +120,19 @@ class NewsRepositoryTest {
         assertEquals("a saved story keeps its recording", stories[0], news.saved.first().single())
     }
 
+    @Test fun `a story saved before its recording was ready gets it later`() = runTest {
+        fun edition(extra: String) =
+            """{"schema":1,"edition":"2026-12-29","stories":[{"id":"1","headline":"H","summary":"S","why":"W","topic":"AI","source":"A","url":"https://a.com/1","published_at":"x"$extra}]}"""
+        val own = BuildConfig.RELEASES_URL + "download/audio/1.mp3"
+        files["news.json"] = edition("")
+        val news = repository()
+        news.refresh()
+        news.save(news.editions.first().single().stories.single(), 5)
+        files["news.json"] = edition(""","audio":"$own","audio_seconds":61""")
+        news.refresh()
+        assertEquals(own to 61, news.saved.first().single().run { audio to audioSeconds })
+    }
+
     @Test fun `missed days are fetched and one bad day doesn't stop the rest`() = runTest {
         files["editions/index.json"] = """{"schema":1,"editions":["2026-12-29","2026-12-28","2026-12-27","2026-12-26","2026-12-25"]}"""
         files["editions/2026-12-28.json"] = news("2026-12-28")
@@ -231,6 +244,8 @@ private class FakeDao : NewsDao {
     override suspend fun putGuide(row: GuideRow) { guide.value = row.json }
     override fun saved() = saved.map { all -> all.values.sortedByDescending { it.savedAt } }
     override suspend fun save(row: SavedRow) = saved.update { it + (row.story.id to row) }
+    override suspend fun addRecording(id: String, audio: String, seconds: Int?) =
+        saved.update { it + (id to it.getValue(id).run { copy(story = story.copy(audio = audio, audioSeconds = seconds)) }) }
     override suspend fun unsave(id: String) = saved.update { it - id }
 }
 

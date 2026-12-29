@@ -61,6 +61,9 @@ interface NewsDao {
 
     @Upsert suspend fun save(row: SavedRow)
 
+    @Query("UPDATE saved SET audio = :audio, audioSeconds = :seconds WHERE id = :id")
+    suspend fun addRecording(id: String, audio: String, seconds: Int?)
+
     @Query("DELETE FROM saved WHERE id = :id")
     suspend fun unsave(id: String)
 }

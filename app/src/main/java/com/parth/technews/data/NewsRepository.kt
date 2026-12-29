@@ -69,6 +69,9 @@ class NewsRepository @Inject constructor(
             val edition = readEdition(text)
             dao.putEdition(EditionRow(LocalDate.parse(edition.edition).toString(), text))
             photos.warm(edition.stories)
+            // A story can be saved before its recording is ready.
+            val silent = saved.first().filter { it.audio == null }.map { it.id }.toSet()
+            for (story in edition.stories) if (story.id in silent && story.audio != null) dao.addRecording(story.id, story.audio, story.audioSeconds)
         }
         attempt { fetchMissedDays() }
         val guide = attempt {
