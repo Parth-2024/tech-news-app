@@ -5,8 +5,6 @@
   {"source": "Wired", "url": "https://www.wired.com/feed/rss"},
   {"source": "Engadget", "url": "https://www.engadget.com/rss.xml"},
   {"source": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/"},
-  {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"},
-  {"source": "The Guardian", "url": "https://www.theguardian.com/uk/technology/rss"},
   {"source": "The Register", "url": "https://www.theregister.com/headlines.atom"},
   {"source": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss"},
   {"source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/"},
