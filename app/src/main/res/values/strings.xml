@@ -32,6 +32,9 @@
         <item quantity="other">%2$s, %1$d stories</item>
     </plurals>
     <string name="why_title">Why it matters</string>
+    <string name="terms_show">Explain simply</string>
+    <string name="terms_hide">Hide explanations</string>
+    <string name="terms_note">Explained by AI, which can make mistakes.</string>
     <string name="sources_title">Read the original</string>
     <string name="published">%1$s, %2$s</string>
     <string name="photo_from">Photo: %s</string>
@@ -132,6 +135,24 @@
     <string name="change_up">Up %d</string>
     <string name="change_down">Down %d</string>
     <string name="compared_to">Up, Down and New compare with the ranking of %s.</string>
+    <string name="compare_title">Compare models</string>
+    <string name="compare_two">Compare two models</string>
+    <string name="compare_with">Compare with another model</string>
+    <string name="compare_change">Change %s</string>
+    <string name="compare_pick">Choose a model</string>
+    <string name="compare_cost">Cost</string>
+    <string name="compare_best">Best at</string>
+    <string name="compare_ranks">Rank for each use</string>
+    <string name="compare_ranks_body">Rank 1 is the best. The better of the two is in bold.</string>
+    <string name="compare_no_common">These two aren\'t ranked for the same use, so their ranks can\'t be compared.</string>
+    <string name="compare_unranked">Not ranked</string>
+    <string name="compare_better">Rank %d, the better one</string>
+    <string name="compare_unranked_note">Not ranked means it isn\'t in the top 100 for that use, or wasn\'t tested for it.</string>
+    <string name="compare_was">Was %s</string>
+    <string name="compare_credit">Rankings by %1$s. Licence: %2$s.</string>
+    <string name="compare_open">Open model, free to run yourself</string>
+    <string name="compare_unknown">Price not confirmed</string>
+    <string name="compare_free_plan">%s has a free plan with limits</string>
     <string name="tab_paid">Paid</string>
     <string name="tab_free">Free</string>
     <string name="paid_for">Paid models for %s</string>
@@ -163,7 +184,7 @@
     <string name="detail_price_checked">Price checked on %1$s. What the plan includes was checked on %2$s. Prices can differ by country.</string>
     <string name="detail_checked">Checked on %s. Prices can change and differ by country.</string>
     <string name="open_app">Open %s</string>
-    <string name="see_plans">Compare free and paid plans</string>
+    <string name="see_plans">See free and paid plans</string>
 
     <string name="time_label">Show the news at</string>
     <string name="notify_title">Notification</string>

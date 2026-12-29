@@ -114,6 +114,8 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
         weekOpen = true
         state.week?.let { onAction(Action.WeekSeen(it.week)) }
     }
+    // The two models being compared. Null while that page is closed.
+    var pair by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
     val latestList = rememberLazyListState()
     val pastList = rememberSaveable(day, saver = LazyListState.Saver) { LazyListState() }
     val newsList = if (pastDay == null) latestList else pastList
@@ -132,13 +134,19 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
     }
 
     SharedTransitionLayout {
-        AnimatedContent(openStory ?: WEEK.takeIf { weekOpen && state.week != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
+        AnimatedContent(openStory ?: WEEK.takeIf { weekOpen && state.week != null } ?: COMPARE.takeIf { pair != null && state.guide != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
             val visibility = this
             val photo: PhotoModifier = { Modifier.sharedElement(rememberSharedContentState(it.id), visibility) }
             val week = state.week
             if (json == WEEK) {
                 BackHandler { weekOpen = false }
                 if (week != null) WeekScreen(week, state.guide, weekList, { openStory = FileJson.encodeToString(it) }, { weekOpen = false; tab = Tab.Models }) { weekOpen = false }
+            } else if (json == COMPARE) {
+                BackHandler { pair = null }
+                // Kept while the page fades out.
+                val shown = remember { mutableStateOf(pair) }.apply { pair?.let { value = it } }.value
+                val guide = state.guide
+                if (shown != null && guide != null) CompareScreen(guide, shown, { pair = it }, openLink) { pair = null }
             } else if (json != null) {
                 val story = remember(json) { FileJson.decodeFromString<Story>(json) }
                 BackHandler { openStory = null }
@@ -147,7 +155,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
                     { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
-                    pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true }, openWeek,
+                    pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true }, openWeek, { pair = it },
                     query, { query = it; searchList.requestScrollToItem(0) }, searchList,
                 )
             }
@@ -163,6 +171,9 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
 
 /** Stands in for a story while the weekly recap is open. */
 private const val WEEK = "week"
+
+/** The same for two AI models side by side. */
+private const val COMPARE = "compare"
 
 /** The two tabs and the saved list. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -190,6 +201,7 @@ private fun Pages(
     openDays: () -> Unit,
     openTopics: () -> Unit,
     openWeek: () -> Unit,
+    compare: (Pair<String, String>) -> Unit,
     query: String?,
     setQuery: (String?) -> Unit,
     searchList: LazyListState,
@@ -288,7 +300,7 @@ private fun Pages(
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
                             Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openTime, openDays, openTopics, openWeek, openLink, onAction)
-                            Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
+                            Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, compare, onAction)
                         }
                     }
                 }

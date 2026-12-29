@@ -1,6 +1,5 @@
 package com.parth.technews.ui
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,7 +93,7 @@ fun FollowSheet(followed: Set<String>, favourites: Set<String>, onAction: (Actio
         typed = ""
     }
     Sheet(stringResource(R.string.follow), stringResource(R.string.follow_body), close) {
-        SheetHeading(R.string.follow_names)
+        SheetHeading(stringResource(R.string.follow_names))
         OutlinedTextField(
             typed, { typed = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp), enabled = !full, singleLine = true,
             label = { Text(stringResource(R.string.follow_hint)) },
@@ -118,7 +117,7 @@ fun FollowSheet(followed: Set<String>, favourites: Set<String>, onAction: (Actio
             trailingContent = { TextButton(access.ask) { Text(stringResource(R.string.allow)) } },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
-        SheetHeading(R.string.follow_topics)
+        SheetHeading(stringResource(R.string.follow_topics))
         for (topic in AllTopics) {
             val on = topic in favourites
             ListItem(
@@ -130,16 +129,16 @@ fun FollowSheet(followed: Set<String>, favourites: Set<String>, onAction: (Actio
 }
 
 @Composable
-private fun SheetHeading(@StringRes title: Int) =
-    Text(stringResource(title), Modifier.padding(16.dp, 12.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+fun SheetHeading(title: String) =
+    Text(title, Modifier.padding(16.dp, 12.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Sheet(title: String, body: String, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun Sheet(title: String, body: String?, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     ModalBottomSheet(close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp).navigationBarsPadding()) {
             Text(title, Modifier.padding(horizontal = 16.dp).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            Text(body, Modifier.padding(16.dp, 4.dp, 16.dp, 8.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (body != null) Text(body, Modifier.padding(16.dp, 4.dp, 16.dp, 8.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             content()
         }
     }

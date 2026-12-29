@@ -29,6 +29,7 @@ import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.parth.technews.R
 import com.parth.technews.data.AiModel
 import com.parth.technews.data.paidModels
+import com.parth.technews.data.startPair
 import com.parth.technews.data.unconfirmed
 
 @Composable
@@ -54,6 +56,7 @@ fun BoxScope.ModelsScreen(
     fieldId: String?,
     pickField: (String) -> Unit,
     openLink: (String) -> Unit,
+    compare: (Pair<String, String>) -> Unit,
     onAction: (Action) -> Unit,
 ) {
     val guide = state.guide
@@ -97,6 +100,9 @@ fun BoxScope.ModelsScreen(
                 },
             ) { detail = it }
         }
+        guide.startPair(field)?.let { pair ->
+            item { OutlinedButton({ compare(pair) }, Modifier.padding(horizontal = 16.dp).readable()) { Text(stringResource(R.string.compare_two)) } }
+        }
         if (!free && field.unconfirmed.isNotEmpty()) item {
             ModelList(stringResource(R.string.unconfirmed_title), field.unconfirmed, stringResource(R.string.unconfirmed_body)) { detail = it }
         }
@@ -132,7 +138,10 @@ fun BoxScope.ModelsScreen(
             }
         }
     }
-    detail?.let { ModelSheet(it, openLink) { detail = null } }
+    detail?.let { model ->
+        val pair = guide.startPair(field, model.name)?.takeIf { it.first == model.name }
+        ModelSheet(model, openLink, pair?.let { { detail = null; compare(it) } }) { detail = null }
+    }
 }
 
 @Composable
@@ -186,8 +195,9 @@ private fun costLine(model: AiModel): String = when {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> Unit) {
-    ModalBottomSheet(close) {
+private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, compare: (() -> Unit)?, close: () -> Unit) {
+    // Opens in full, so no button starts out behind the edge of the screen.
+    ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp, 0.dp, 24.dp, 24.dp).navigationBarsPadding(), Arrangement.spacedBy(8.dp)) {
             Text(model.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.detail_maker, model.maker), style = MaterialTheme.typography.bodyLarge)
@@ -221,6 +231,7 @@ private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> 
             if (model.plansUrl != null) {
                 OutlinedButton({ openLink(model.plansUrl) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.see_plans)) }
             }
+            if (compare != null) OutlinedButton(compare, Modifier.fillMaxWidth()) { Text(stringResource(R.string.compare_with)) }
         }
     }
 }

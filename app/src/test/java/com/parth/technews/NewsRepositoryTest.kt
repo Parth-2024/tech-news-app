@@ -10,12 +10,16 @@ import com.parth.technews.data.Headlines
 import com.parth.technews.data.NewsDao
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.Photos
+import com.parth.technews.data.RankedModel
 import com.parth.technews.data.SavedRow
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Source
 import com.parth.technews.data.Story
 import com.parth.technews.data.paidModels
 import com.parth.technews.data.unconfirmed
+import com.parth.technews.data.bestAt
+import com.parth.technews.data.ranked
+import com.parth.technews.data.startPair
 import com.parth.technews.data.moves
 import com.parth.technews.data.readEdition
 import java.io.IOException
@@ -271,6 +275,32 @@ class NewsRepositoryTest {
         val moved = still.copy(paid = listOf(model("c", 5, isNew = true), model("d", 4, -2)))
         val low = still.copy(free = listOf(model("e", 11, isNew = true)))
         assertEquals(listOf("d"), guide.copy(fields = listOf(still, moved, low)).moves().map { it.second.name })
+    }
+
+    @Test fun `explained words stay with a saved story`() = runTest {
+        files["news.json"] = news("2026-12-29").replaceFirst(""""source"""", """"terms":[{"term":"CLI","meaning":"Typed commands."}],"source"""")
+        val news = repository()
+        news.refresh()
+        news.save(news.story("1")!!, 1)
+        assertEquals(listOf("CLI" to "Typed commands."), news.saved.first().single().terms.map { it.term to it.meaning })
+        assertTrue(readEdition(news("2026-12-29")).stories.single().terms.isEmpty())
+    }
+
+    @Test fun `two models can be compared`() = runTest {
+        val news = repository()
+        news.refresh()
+        val real = news.guide.first()!!
+        assertTrue(real.compare.map { it.model.name }.containsAll(real.fields.flatMap { it.top }.map { it.name }))
+        assertTrue(real.fields.all { field -> field.top.all { real.ranked(it.name)!!.ranks[field.id] == it.rank } })
+        val (daily, coding) = real.fields
+        fun ranked(name: String, vararg ranks: Pair<String, Int>) = RankedModel(daily.top[0].copy(name = name), mapOf(*ranks))
+        val guide = real.copy(compare = listOf(ranked("a", daily.id to 3), ranked("b", daily.id to 1, coding.id to 1), ranked("c", coding.id to 2), ranked("d")))
+        assertEquals("b" to "a", guide.startPair(daily))
+        assertEquals("c" to "b", guide.startPair(daily, "c"))
+        assertEquals("b" to "c", guide.startPair(coding, "gone"))
+        assertEquals(listOf(daily, coding) to 1, guide.bestAt(guide.ranked("b")!!))
+        assertNull(guide.bestAt(guide.ranked("d")!!))
+        assertNull("a guide from an older version", guide.copy(compare = emptyList()).startPair(daily))
     }
 
     @Test fun `an older story still links to its source`() = runTest {

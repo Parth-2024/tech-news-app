@@ -40,16 +40,28 @@ data class Story(
     /** A recording of the story being read aloud, made by an AI voice. */
     val audio: String? = null,
     @SerialName("audio_seconds") val audioSeconds: Int? = null,
+    /** Technical words in this story and what they mean, in the order they appear. */
+    val terms: List<Term> = emptyList(),
 ) {
     /** Every article behind this story. Older files name only one. */
     val links: List<Source> get() = sources.ifEmpty { listOf(Source(source, url)) }
 }
 
 @Serializable
+data class Term(val term: String, val meaning: String)
+
+@Serializable
 data class Source(val name: String, val url: String)
 
 @Serializable
-data class ModelGuide(val schema: Int, @SerialName("checked_at") val checkedAt: String, val credit: Credit, val fields: List<ModelField>)
+data class ModelGuide(
+    val schema: Int,
+    @SerialName("checked_at") val checkedAt: String,
+    val credit: Credit,
+    val fields: List<ModelField>,
+    /** Every model shown in [fields], once. Empty in a guide saved by an older version. */
+    val compare: List<RankedModel> = emptyList(),
+)
 
 @Serializable
 data class Credit(val name: String, val license: String, val url: String)
@@ -103,6 +115,27 @@ data class AiModel(
     /** Not in the ranking of [ModelField.comparedTo]. */
     @SerialName("new") val isNew: Boolean = false,
 )
+
+/** [ranks] is by [ModelField.id]. A field that's missing doesn't have the model in its first 100 places. */
+@Serializable
+data class RankedModel(val model: AiModel, val ranks: Map<String, Int>)
+
+/** The model called [name] in the list to compare. */
+fun ModelGuide.ranked(name: String?): RankedModel? = compare.find { it.model.name == name }
+
+/** The fields where [it] has its best rank, with that rank. Null when it isn't ranked anywhere. */
+fun ModelGuide.bestAt(it: RankedModel): Pair<List<ModelField>, Int>? {
+    val best = it.ranks.values.minOrNull() ?: return null
+    return fields.filter { field -> it.ranks[field.id] == best } to best
+}
+
+/** Two models to start a comparison with: [first], or the field's best, next to the best of the others in [field]. */
+fun ModelGuide.startPair(field: ModelField, first: String? = null): Pair<String, String>? {
+    val inOrder = compare.filter { field.id in it.ranks }.sortedBy { it.ranks[field.id] } + compare.filter { field.id !in it.ranks }
+    val left = ranked(first) ?: inOrder.firstOrNull() ?: return null
+    val right = inOrder.firstOrNull { it != left } ?: return null
+    return left.model.name to right.model.name
+}
 
 /** The paid list. A guide saved by an older version has none, so its top three fill in until the next download. */
 val ModelField.paidModels: List<AiModel>

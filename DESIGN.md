@@ -41,6 +41,8 @@ What changed: under the rank, "Up 2", "Down 1" or "New" in plain ink. No mark me
 
 Prices: after a change, the cost line ends with "Was ₹1,999." for a month. When a page shows something the check can't trust, it ends with "This price may have changed." The model sheet says when the price and the plan's contents were each checked.
 
+Compare models: an outlined "Compare two models" under the list, and "Compare with another model" in a model's sheet, open a page with two columns. Each column starts with a card that names its model; tapping it picks another, listed by maker. Below are cost, what each is best at, and the rank for every use. The better rank is bold, not coloured. A use where neither is ranked is left out, and "Not ranked" is explained.
+
 Playing everything: an outlined "Play all 14 stories, 13 minutes" under the date plays what the list shows, in its order. While it plays, a bar floats above the tabs in place of the headlines button: which story is on (tap to open it), speed, back, pause, next, and a cross to stop. Speed is remembered, and applies only here.
 
 Weekly recap: "Your week in tech" is a page of its own, numbered because the order means importance, without photos. A card on News offers it until it is opened or put away. After that it is the first row in Past days.
@@ -50,6 +52,8 @@ Search: a magnifier in the News top bar opens a page with the field in the bar. 
 Home screen widget: text only, on the app's ground colour. The app name and date stay at the top, and every headline in the edition scrolls below with its topic. It shows the same edition as the News tab, in the same order, and never before the reader's time. A headline opens its story. Anywhere else opens the app.
 
 Listen now: a tonal button with a play icon, on the card's bottom row and under the date on the story page. While its story is on, it becomes play or pause, and restart. One story plays at a time. The topic moves above the headline to make room. Without a recording there is no button and the topic stays on the bottom row. The story page gives the length and says it is read by an AI voice.
+
+Explain simply: an outlined button above the story's text opens a panel with up to five technical words and their plain meanings, in the order they appear. It says AI wrote them. A story without technical words has no button.
 
 Headlines button: a floating "Listen now" in the middle, just above the two tabs, on both of them. It reads only the headlines of the edition on screen, or of the latest one on AI Models. While they are on, it holds play or pause, and restart. It is hidden on Saved, search and the story page, and when there is no recording. Lists end with 96 dp of space so it never hides the last item.
 

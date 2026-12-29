@@ -1,5 +1,6 @@
 package com.parth.technews.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -25,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,6 +88,7 @@ fun StoryScreen(
                         ListenControls(story, listening, onAction)
                         story.audioSeconds?.let { Text(stringResource(R.string.listen_about, it / 60, it % 60), style = type.bodyMedium, color = quiet) }
                     }
+                    if (story.terms.isNotEmpty()) PlainWords(story)
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         story.summary.split("\n\n").forEach { Text(it, style = type.bodyLarge) }
                     }
@@ -98,6 +102,29 @@ fun StoryScreen(
                         if (index == 0) Button({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
                         else OutlinedButton({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
                     }
+                }
+            }
+        }
+    }
+}
+
+/** "Explain simply", which opens what the story's technical words mean, above the text that uses them. */
+@Composable
+private fun PlainWords(story: Story) {
+    var open by rememberSaveable(story.id) { mutableStateOf(false) }
+    val type = MaterialTheme.typography
+    Column(Modifier.padding(bottom = 16.dp)) {
+        OutlinedButton({ open = !open }) { Text(stringResource(if (open) R.string.terms_hide else R.string.terms_show)) }
+        AnimatedVisibility(open) {
+            Surface(Modifier.padding(top = 8.dp).fillMaxWidth(), MaterialTheme.shapes.large, MaterialTheme.colorScheme.surfaceContainer) {
+                Column(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp)) {
+                    story.terms.forEach {
+                        Column(Modifier.semantics(mergeDescendants = true) {}) {
+                            Text(it.term.replaceFirstChar(Char::uppercase), style = type.titleMedium)
+                            Text(it.meaning, style = type.bodyLarge)
+                        }
+                    }
+                    Text(stringResource(R.string.terms_note), style = type.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

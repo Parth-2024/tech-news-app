@@ -190,7 +190,7 @@ fun readGuide(text: String): ModelGuide =
     FileJson.decodeFromString<ModelGuide>(text).also { require(it.schema == 1 && it.fields.isNotEmpty()) }
 
 private fun Story.toColumns() =
-    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources), audio, audioSeconds)
+    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources), audio, audioSeconds, FileJson.encodeToString(terms))
 
 private fun StoryColumns.toStory() =
-    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources), audio, audioSeconds)
+    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources), audio, audioSeconds, FileJson.decodeFromString(terms))

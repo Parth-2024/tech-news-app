@@ -36,6 +36,8 @@ data class StoryColumns(
     @ColumnInfo(defaultValue = "[]") val sources: String,
     val audio: String?,
     val audioSeconds: Int?,
+    /** The explained words as JSON. */
+    @ColumnInfo(defaultValue = "[]") val terms: String,
 )
 
 /** The [GuideRow.key] of the weekly recap. */
@@ -75,7 +77,7 @@ interface NewsDao {
     suspend fun unsave(id: String)
 }
 
-@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 3, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)])
+@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 4, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3), AutoMigration(3, 4)])
 abstract class NewsDatabase : RoomDatabase() {
     abstract fun dao(): NewsDao
 }
