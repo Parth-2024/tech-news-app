@@ -13,6 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.parth.technews.data.NewsRepository
+import com.parth.technews.widget.updateWidgets
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.time.LocalDate
@@ -22,13 +23,14 @@ import java.util.concurrent.TimeUnit
 /** Downloads the latest files. With [NOTIFY], also announces today's edition once it is here. */
 @HiltWorker
 class DownloadWorker @AssistedInject constructor(
-    @Assisted context: Context,
+    @Assisted private val context: Context,
     @Assisted params: WorkerParameters,
     private val news: NewsRepository,
     private val notifier: Notifier,
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val complete = news.refresh()
+        updateWidgets(context)
         if (inputData.getBoolean(NOTIFY, false)) {
             val edition = news.editionAt(ZonedDateTime.now())
             if (edition?.edition == LocalDate.now().toString()) {

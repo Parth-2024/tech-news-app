@@ -25,6 +25,7 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - 10 to 15 stories per edition, each with a short summary and a link to its source.
 - Search covers the last 14 editions and saved stories. It works offline.
 - AI Models show how each listed model moved since a ranking at least a week older.
+- A home screen widget shows the latest edition's headlines from the reader's time.
 - AI Models refresh weekly and show a "last checked" date.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.
 - Saved stories stay on the phone and work offline.

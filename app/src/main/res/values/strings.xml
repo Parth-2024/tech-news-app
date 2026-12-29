@@ -7,6 +7,20 @@
         <item quantity="other">Your edition is ready: %d stories</item>
     </plurals>
 
+    <string name="widget_name">Headlines</string>
+    <string name="widget_description">The day\'s headlines, at your news time. Tap one to read it.</string>
+    <string name="widget_waiting">Your news arrives at %s.</string>
+    <string name="widget_empty">No news yet. It appears here once the phone has been online.</string>
+    <string name="widget_preview_day">The day\'s headlines</string>
+    <string name="widget_preview_topic_1">AI</string>
+    <string name="widget_preview_1">The biggest story of the day</string>
+    <string name="widget_preview_topic_2">Gadgets</string>
+    <string name="widget_preview_2">Then the rest of the edition</string>
+    <string name="widget_preview_topic_3">Security</string>
+    <string name="widget_preview_3">Tap a headline to read its story</string>
+    <string name="widget_preview_topic_4">Software</string>
+    <string name="widget_preview_4">Scroll to see more</string>
+
     <string name="tab_news">News</string>
     <string name="tab_models">AI Models</string>
     <string name="saved">Saved</string>

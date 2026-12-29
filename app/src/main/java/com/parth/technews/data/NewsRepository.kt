@@ -10,10 +10,14 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerializationException
+
+/** What the home screen widget shows. Without an [edition], [arrivesAt] is set if one is waiting for its time. */
+data class Headlines(val edition: Edition?, val arrivesAt: LocalTime?)
 
 @Singleton
 class NewsRepository @Inject constructor(
@@ -42,6 +46,15 @@ class NewsRepository @Inject constructor(
     suspend fun editionAt(now: ZonedDateTime): Edition? =
         visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
             ?.let { it.copy(stories = favouritesFirst(it.stories, settings.favourites.first())) }
+
+    /** The same edition as the News tab, with favourite topics first. Emits only when the widget should change. */
+    fun headlines(now: Flow<ZonedDateTime>): Flow<Headlines> =
+        combine(edition(now), settings.favourites, settings.revealTime, hasEdition) { edition, favourites, time, hasAny ->
+            Headlines(edition?.let { it.copy(stories = favouritesFirst(it.stories, favourites)) }, time.takeIf { edition == null && hasAny })
+        }.distinctUntilChanged()
+
+    /** A story in any edition on the phone. */
+    suspend fun story(id: String): Story? = editions.first().firstNotNullOfOrNull { edition -> edition.stories.find { it.id == id } }
 
     suspend fun markShown(edition: Edition) {
         val date = LocalDate.parse(edition.edition)

@@ -3,6 +3,18 @@ package com.parth.technews.data
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+
+/** The time now, then again on every minute. */
+fun minutes(): Flow<ZonedDateTime> = flow {
+    while (true) {
+        val now = ZonedDateTime.now()
+        emit(now)
+        delay(60_000L - (now.second * 1000L + now.nano / 1_000_000L))
+    }
+}
 
 /** Decides when an edition may be shown. It only looks at the clock, so a late alarm never hides news. */
 object RevealClock {

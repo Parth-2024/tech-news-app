@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import com.parth.technews.data.Downloads
 import com.parth.technews.data.EditionRow
 import com.parth.technews.data.GuideRow
+import com.parth.technews.data.Headlines
 import com.parth.technews.data.NewsDao
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.Photos
@@ -82,6 +83,29 @@ class NewsRepositoryTest {
             assertEquals(field.top.filter { it.access == "paid" }, old.paidModels)
             assertEquals(field.unconfirmed, old.unconfirmed)
         }
+    }
+
+    @Test fun `the widget waits for the reader's time, then puts favourites first`() = runTest {
+        fun story(id: String, topic: String) =
+            """{"id":"$id","headline":"H","summary":"S","why":"W","topic":"$topic","source":"A","url":"https://a.com/$id","published_at":"x"}"""
+        files["news.json"] = """{"schema":1,"edition":"2026-12-29","stories":[${story("1", "Security")},${story("2", "AI")}]}"""
+        val settings = settings()
+        val news = repository(settings)
+        val now = MutableStateFlow(morning.withHour(6))
+        assertEquals("nothing downloaded", Headlines(null, null), news.headlines(now).first())
+        news.refresh()
+        assertEquals(Headlines(null, LocalTime.of(7, 0)), news.headlines(now).first())
+        now.value = morning
+        settings.setFavourite("AI", true)
+        val shown = news.headlines(now).first()
+        assertEquals(listOf("2", "1"), shown.edition!!.stories.map { it.id })
+        assertNull(shown.arrivesAt)
+    }
+
+    @Test fun `a tapped headline finds its story in any edition here`() = runTest {
+        val news = repository().apply { refresh() }
+        assertEquals("1", news.story("1")?.id)
+        assertNull(news.story("gone"))
     }
 
     @Test fun `missed days are fetched and one bad day doesn't stop the rest`() = runTest {

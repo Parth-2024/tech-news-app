@@ -9,6 +9,7 @@ import android.os.Build
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.RevealClock
 import com.parth.technews.data.Settings
+import com.parth.technews.widget.updateWidgets
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
@@ -59,6 +60,7 @@ class MorningReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 alarm.set()
+                updateWidgets(context)
                 if (rang) {
                     val edition = news.editionAt(ZonedDateTime.now())
                     if (edition?.edition == LocalDate.now().toString()) notifier.announce(edition)

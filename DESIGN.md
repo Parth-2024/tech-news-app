@@ -39,6 +39,8 @@ What changed: under the rank, "Up 2", "Down 1" or "New" in plain ink. No mark me
 
 Search: a magnifier in the News top bar opens a page with the field in the bar. Results are text rows grouped by day, with the matching sentence when the headline lacks the word. Older saved stories come last.
 
+Home screen widget: text only, on the app's ground colour. The app name and date stay at the top, and every headline in the edition scrolls below with its topic. It shows the same edition as the News tab, in the same order, and never before the reader's time. A headline opens its story. Anywhere else opens the app.
+
 Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.
 
 Story card: the publisher's photo, the headline, then a row with the topic, share and the bookmark. Without a photo, the rest stays the same. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and share and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.

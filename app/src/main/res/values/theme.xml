@@ -2,6 +2,24 @@
 <resources>
     <color name="launcher">#1A5FD0</color>
     <color name="ground">#F6F8FC</color>
+    <color name="widget_text">#1B1C1F</color>
+    <color name="widget_quiet">#4A4E57</color>
+    <!-- For the widget before it loads and in the phone's widget list. Glance draws the real one. -->
+    <style name="WidgetTitle">
+        <item name="android:textColor">@color/widget_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="WidgetHeadline" parent="WidgetTitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">2</item>
+    </style>
+    <style name="WidgetQuiet">
+        <item name="android:textColor">@color/widget_quiet</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
     </style>

@@ -8,18 +8,16 @@ import com.parth.technews.data.ModelGuide
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Story
+import com.parth.technews.data.minutes
 import com.parth.technews.work.MorningAlarm
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.ZonedDateTime
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -57,6 +55,7 @@ sealed interface Action {
     data class SetTime(val time: LocalTime) : Action
     data class Shown(val edition: Edition) : Action
     data class SetFavourite(val topic: String, val on: Boolean) : Action
+    data class OpenStory(val id: String) : Action
     data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
 }
@@ -75,14 +74,13 @@ class MainViewModel @Inject constructor(
     /** One item each time a refresh the reader asked for fails. */
     val refreshFailed = failures.receiveAsFlow()
 
+    private val opened = Channel<Story>(Channel.CONFLATED)
+
+    /** Stories to open because their headline was tapped in the widget. */
+    val storyOpened = opened.receiveAsFlow()
+
     // Ticks on the minute, so an edition appears by itself while the app is open.
-    private val clock = flow {
-        while (true) {
-            val now = ZonedDateTime.now()
-            emit(now)
-            delay(60_000L - (now.second * 1000L + now.nano / 1_000_000L))
-        }
-    }
+    private val clock = minutes()
 
     private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
     private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites) { time, chosen, favourites -> Triple(time, chosen, favourites) }
@@ -118,6 +116,7 @@ class MainViewModel @Inject constructor(
             }
             is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
             is Action.SetFavourite -> viewModelScope.launch { settings.setFavourite(action.topic, action.on) }
+            is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
             Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }
         }

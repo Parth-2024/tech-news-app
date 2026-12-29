@@ -66,6 +66,7 @@ import com.parth.technews.R
 import com.parth.technews.data.Edition
 import com.parth.technews.data.FileJson
 import com.parth.technews.data.Story
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 private enum class Tab(@StringRes val label: Int, @StringRes val title: Int, @DrawableRes val icon: Int) {
@@ -80,12 +81,12 @@ fun MainScreen(viewModel: MainViewModel) {
     val refreshFailed = stringResource(R.string.couldnt_refresh)
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
     LaunchedEffect(state.edition?.edition) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
-    MainScreenContent(state, snackbar, viewModel::onAction)
+    MainScreenContent(state, snackbar, viewModel.storyOpened, viewModel::onAction)
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onAction: (Action) -> Unit) {
+private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, storyOpened: Flow<Story>, onAction: (Action) -> Unit) {
     var tab by rememberSaveable { mutableStateOf(Tab.News) }
     var savedOpen by rememberSaveable { mutableStateOf(false) }
     var timeOpen by rememberSaveable { mutableStateOf(false) }
@@ -102,6 +103,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
     var topic by rememberSaveable((pastDay ?: state.edition)?.edition) { mutableStateOf<String?>(null) }
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(storyOpened) { storyOpened.collect { openStory = FileJson.encodeToString(it) } }
     val latestList = rememberLazyListState()
     val pastList = rememberSaveable(day, saver = LazyListState.Saver) { LazyListState() }
     val newsList = if (pastDay == null) latestList else pastList
