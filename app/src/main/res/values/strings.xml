@@ -28,6 +28,8 @@
     <string name="undo">Undo</string>
     <string name="unsave_story">Remove from saved</string>
     <string name="end_of_edition">That\'s the whole edition. The next one arrives at %s.</string>
+    <string name="end_of_topic">That\'s all the %s news in this edition.</string>
+    <string name="all_topics">All</string>
     <string name="old_edition">Today\'s edition isn\'t here yet, so this is the latest one. Pull down to check again.</string>
     <string name="first_title">Your first edition is on its way</string>
     <string name="first_waiting">It appears at %s. After that, a new one arrives every morning.</string>

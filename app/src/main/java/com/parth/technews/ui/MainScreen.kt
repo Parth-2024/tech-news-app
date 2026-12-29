@@ -89,6 +89,8 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
     var savedOpen by rememberSaveable { mutableStateOf(false) }
     var timeOpen by rememberSaveable { mutableStateOf(false) }
     var fieldId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Each new edition starts on every story.
+    var topic by rememberSaveable(state.edition?.edition) { mutableStateOf<String?>(null) }
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
     val newsList = rememberLazyListState()
@@ -116,7 +118,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
                 StoryScreen(story, story.id in state.savedIds, snackbar, photo, openLink, { openStory = null }, onAction)
             } else {
                 Pages(
-                    state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, newsList, savedList,
+                    state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
                     { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
                 )
             }
@@ -137,6 +139,8 @@ private fun Pages(
     setSavedOpen: (Boolean) -> Unit,
     fieldId: String?,
     setField: (String) -> Unit,
+    topic: String?,
+    setTopic: (String?) -> Unit,
     newsList: LazyListState,
     savedList: LazyListState,
     open: (Story) -> Unit,
@@ -209,7 +213,7 @@ private fun Pages(
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, newsList, open, photo, openTime, onAction)
+                            Tab.News -> NewsScreen(state, newsList, topic, setTopic, open, photo, openTime, onAction)
                             Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
                         }
                     }

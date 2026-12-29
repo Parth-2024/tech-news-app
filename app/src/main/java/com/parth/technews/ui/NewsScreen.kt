@@ -14,11 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -28,6 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -50,6 +54,7 @@ import coil3.request.SuccessResult
 import com.parth.technews.R
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
+import com.parth.technews.data.topicsOf
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -59,6 +64,8 @@ import kotlinx.coroutines.delay
 fun BoxScope.NewsScreen(
     state: MainState,
     list: LazyListState,
+    pickedTopic: String?,
+    pickTopic: (String?) -> Unit,
     open: (Story) -> Unit,
     photo: PhotoModifier,
     changeTime: () -> Unit,
@@ -75,42 +82,65 @@ fun BoxScope.NewsScreen(
         }
         return
     }
-    val count = edition.stories.size
-    LazyColumn(
-        Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        item(key = "date") {
-            Text(
-                pluralStringResource(R.plurals.edition_line, count, count, dayText(edition.edition)),
-                Modifier.readable(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+    val topics = remember(edition) { topicsOf(edition.stories) }
+    // A refresh can drop the picked topic, so fall back to every story.
+    val topic = pickedTopic?.takeIf { it in topics }
+    val stories = if (topic == null) edition.stories else edition.stories.filter { it.topic == topic }
+    val count = stories.size
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (topics.size > 1) key(edition.edition) {
+            TopicFilter(topics, topic) {
+                pickTopic(it)
+                list.requestScrollToItem(0)
+            }
         }
-        if (state.late) item(key = "late") {
-            Text(stringResource(R.string.old_edition), Modifier.readable(), style = MaterialTheme.typography.bodyMedium)
-        }
-        if (!state.timeChosen) item(key = "welcome") {
-            Card(Modifier.readable(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer), shape = MaterialTheme.shapes.large) {
-                Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
-                    Text(stringResource(R.string.welcome_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.welcome_body, time), Modifier.padding(top = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyMedium)
-                    Row(Modifier.align(Alignment.End), Arrangement.spacedBy(8.dp)) {
-                        TextButton({ onAction(Action.SetTime(state.time)) }) { Text(stringResource(R.string.keep_time, time)) }
-                        Button(changeTime) { Text(stringResource(R.string.change_time)) }
+        LazyColumn(
+            Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            item(key = "date") {
+                Text(
+                    pluralStringResource(R.plurals.edition_line, count, count, dayText(edition.edition)),
+                    Modifier.readable(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (state.late) item(key = "late") {
+                Text(stringResource(R.string.old_edition), Modifier.readable(), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (!state.timeChosen) item(key = "welcome") {
+                Card(Modifier.readable(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer), shape = MaterialTheme.shapes.large) {
+                    Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
+                        Text(stringResource(R.string.welcome_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.welcome_body, time), Modifier.padding(top = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyMedium)
+                        Row(Modifier.align(Alignment.End), Arrangement.spacedBy(8.dp)) {
+                            TextButton({ onAction(Action.SetTime(state.time)) }) { Text(stringResource(R.string.keep_time, time)) }
+                            Button(changeTime) { Text(stringResource(R.string.change_time)) }
+                        }
                     }
                 }
             }
+            items(stories, { it.id }) { story ->
+                val saved = story.id in state.savedIds
+                StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+            }
+            item(key = "end") {
+                Text(
+                    if (topic == null) stringResource(R.string.end_of_edition, time) else stringResource(R.string.end_of_topic, topic), Modifier.readable().padding(24.dp, 16.dp),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                )
+            }
         }
-        items(edition.stories, { it.id }) { story ->
-            val saved = story.id in state.savedIds
-            StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
-        }
-        item(key = "end") {
-            Text(
-                stringResource(R.string.end_of_edition, time), Modifier.readable().padding(24.dp, 16.dp),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
-            )
-        }
+    }
+}
+
+/** All, then the topics in this edition. It stays above the list, so the filter is always in reach. */
+@Composable
+private fun TopicFilter(topics: List<String>, topic: String?, pick: (String?) -> Unit) {
+    // Coming back from a story, start near the picked topic so it's in view.
+    val row = rememberLazyListState(initialFirstVisibleItemIndex = topics.indexOf(topic).coerceAtLeast(0))
+    LazyRow(Modifier.readable(), row, PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { FilterChip(topic == null, { pick(null) }, { Text(stringResource(R.string.all_topics)) }) }
+        items(topics, { it }) { FilterChip(it == topic, { pick(it) }, { Text(it) }) }
     }
 }
 

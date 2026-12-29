@@ -62,3 +62,6 @@ data class AiModel(
     @SerialName("free_plan") val freePlan: Boolean? = null,
     @SerialName("plans_checked") val plansChecked: String? = null,
 )
+
+/** The topics these stories cover, in the order they first appear, with "Other" last. */
+fun topicsOf(stories: List<Story>): List<String> = stories.map { it.topic }.distinct().sortedBy { it == "Other" }
