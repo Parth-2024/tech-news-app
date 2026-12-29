@@ -19,7 +19,9 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
     }
    ],
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-cff45173d541.mp3",
+   "audio_seconds": 53
   },
   {
    "id": "e5ab1b481c73",
@@ -42,7 +44,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
     }
    ],
-   "image": "https://image.theregister.com/?imageId=5318509&width=800"
+   "image": "https://image.theregister.com/?imageId=5318509&width=800",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-e5ab1b481c73.mp3",
+   "audio_seconds": 104
   },
   {
    "id": "60cc62fe113a",
@@ -60,7 +64,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
     }
    ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg"
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-60cc62fe113a.mp3",
+   "audio_seconds": 31
   },
   {
    "id": "a8a5b10d9ee9",
@@ -88,7 +94,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
     }
    ],
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2248538911-1152x648.jpg"
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2248538911-1152x648.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-a8a5b10d9ee9.mp3",
+   "audio_seconds": 60
   },
   {
    "id": "88d1867898fb",
@@ -106,7 +114,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
     }
    ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/21/cloud-servers.jpg"
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/21/cloud-servers.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-88d1867898fb.mp3",
+   "audio_seconds": 32
   },
   {
    "id": "38569d1f2dc8",
@@ -134,7 +144,9 @@
      "url": "https://www.livemint.com/technology/vodafone-uk-suffers-cyber-attack-just-before-christmas-what-happened-to-customer-data-and-who-is-affected-11798390134115.html"
     }
    ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg"
+   "image": "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-38569d1f2dc8.mp3",
+   "audio_seconds": 35
   },
   {
    "id": "fe0500f066b8",
@@ -152,7 +164,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
     }
    ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/blackboard.jpg"
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/blackboard.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-fe0500f066b8.mp3",
+   "audio_seconds": 22
   },
   {
    "id": "253a7835f2b9",
@@ -170,7 +184,9 @@
      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
     }
    ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Mistral-AI.jpg"
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Mistral-AI.jpg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-253a7835f2b9.mp3",
+   "audio_seconds": 27
   },
   {
    "id": "b26b5e8a587a",
@@ -188,7 +204,9 @@
      "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html"
     }
    ],
-   "image": "https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png"
+   "image": "https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-b26b5e8a587a.mp3",
+   "audio_seconds": 27
   },
   {
    "id": "5677e413727c",
@@ -216,7 +234,9 @@
      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
     }
    ],
-   "image": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
+   "image": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-5677e413727c.mp3",
+   "audio_seconds": 31
   },
   {
    "id": "50bfb3efa26d",
@@ -234,7 +254,9 @@
      "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/"
     }
    ],
-   "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303987004.jpg?w=1024"
+   "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303987004.jpg?w=1024",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-50bfb3efa26d.mp3",
+   "audio_seconds": 38
   },
   {
    "id": "e2acf7cf30ab",
@@ -257,7 +279,9 @@
      "url": "https://9to5google.com/2026/12/28/gmail-will-keep-send-as-feature-as-gmailify-shutdown-approaches/"
     }
    ],
-   "image": "https://images.macrumors.com/t/1KYHoSL0Zrr97mP8pkwouUTC7og=/2240x/article-new/2026/12/gmail.png"
+   "image": "https://images.macrumors.com/t/1KYHoSL0Zrr97mP8pkwouUTC7og=/2240x/article-new/2026/12/gmail.png",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-e2acf7cf30ab.mp3",
+   "audio_seconds": 78
   },
   {
    "id": "40ae3b951b3d",
@@ -275,7 +299,9 @@
      "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
     }
    ],
-   "image": "https://images.macrumors.com/t/qcS9rkxkyqvCGkAS5iofwfyIluo=/2500x/article-new/2026/11/airpods-pro-3-green-.jpeg"
+   "image": "https://images.macrumors.com/t/qcS9rkxkyqvCGkAS5iofwfyIluo=/2500x/article-new/2026/11/airpods-pro-3-green-.jpeg",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-40ae3b951b3d.mp3",
+   "audio_seconds": 100
   },
   {
    "id": "b5fb43e3f7b4",
@@ -293,7 +319,9 @@
      "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495"
     }
    ],
-   "image": "https://image.theregister.com/?imageId=243874&width=800"
+   "image": "https://image.theregister.com/?imageId=243874&width=800",
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-b5fb43e3f7b4.mp3",
+   "audio_seconds": 91
   }
  ]
 }

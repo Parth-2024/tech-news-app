@@ -41,6 +41,8 @@ Search: a magnifier in the News top bar opens a page with the field in the bar. 
 
 Home screen widget: text only, on the app's ground colour. The app name and date stay at the top, and every headline in the edition scrolls below with its topic. It shows the same edition as the News tab, in the same order, and never before the reader's time. A headline opens its story. Anywhere else opens the app.
 
+Listen now: a tonal button with a play icon, on the card's bottom row and under the date on the story page. While its story is on, it becomes play or pause, and restart. One story plays at a time. The topic moves above the headline to make room. Without a recording there is no button and the topic stays on the bottom row. The story page gives the length and says it is read by an AI voice.
+
 Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.
 
 Story card: the publisher's photo, the headline, then a row with the topic, share and the bookmark. Without a photo, the rest stays the same. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and share and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.

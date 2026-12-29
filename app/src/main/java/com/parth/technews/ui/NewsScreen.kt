@@ -242,7 +242,7 @@ private fun StoryCard(
         // With a recording, the topic makes room for the listening controls.
         if (story.audio != null) topic(Modifier.padding(16.dp, 12.dp, 16.dp, 0.dp))
         Text(story.headline, Modifier.padding(16.dp, if (story.audio != null) 4.dp else 16.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-        Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(16.dp, if (story.audio != null) 8.dp else 0.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (story.audio == null) topic(Modifier.weight(1f)) else Box(Modifier.weight(1f)) { ListenControls(story, listening, onAction) }
             ShareButton(story)
             SaveButton(saved, toggleSaved)
