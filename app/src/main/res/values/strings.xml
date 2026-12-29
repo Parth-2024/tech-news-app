@@ -31,6 +31,11 @@
         <item quantity="one">%2$s, %1$d story</item>
         <item quantity="other">%2$s, %1$d stories</item>
     </plurals>
+    <string name="evening_title">Evening update</string>
+    <plurals name="evening_ready">
+        <item quantity="one">Evening update: %d big story</item>
+        <item quantity="other">Evening update: %d big stories</item>
+    </plurals>
     <string name="why_title">Why it matters</string>
     <string name="terms_show">Explain simply</string>
     <string name="terms_hide">Hide explanations</string>
@@ -188,7 +193,7 @@
 
     <string name="time_label">Show the news at</string>
     <string name="notify_title">Notification</string>
-    <string name="notify_on">You\'ll be told when the edition is ready.</string>
+    <string name="notify_on">You\'ll be told when the edition is ready, and on evenings when something big happens.</string>
     <string name="notify_off">Off. The news still appears in the app.</string>
     <string name="exact_title">On-time delivery</string>
     <string name="exact_on">The notification comes at the time you chose.</string>

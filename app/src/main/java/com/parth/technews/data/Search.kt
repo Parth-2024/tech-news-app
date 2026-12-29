@@ -35,6 +35,6 @@ fun search(query: String, editions: List<Edition>, saved: List<Story>): List<Hit
         Hit(story, (story.summary.split(SentenceEnd) + story.why).firstOrNull { sentence -> searchWords(sentence).let { words -> missing.any(words::has) } })
     }.sortedBy { it.snippet != null || !wanted.all(searchWords(it.story.headline)::has) }
 
-    val inEditions = editions.flatMapTo(HashSet()) { edition -> edition.stories.map { it.id } }
-    return (editions.map { HitDay(it.edition, hits(it.stories)) } + HitDay(null, hits(saved.filter { it.id !in inEditions }))).filter { it.hits.isNotEmpty() }
+    val inEditions = editions.flatMapTo(HashSet()) { edition -> edition.all.map { it.id } }
+    return (editions.map { HitDay(it.edition, hits(it.all)) } + HitDay(null, hits(saved.filter { it.id !in inEditions }))).filter { it.hits.isNotEmpty() }
 }

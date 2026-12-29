@@ -32,6 +32,9 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     /** The last weekly recap the reader opened or put away. */
     val weekSeen: Flow<String?> = store.data.map { it[WEEK_SEEN] }
 
+    /** The day whose evening update the reader has seen or was told about. */
+    val eveningTold: Flow<LocalDate?> = store.data.map { it[EVENING_TOLD]?.let(LocalDate::parse) }
+
     /** Topics whose stories come first. */
     val favourites: Flow<Set<String>> = store.data.map { it[FAVOURITES].orEmpty() }
 
@@ -62,6 +65,10 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         store.edit { it[WEEK_SEEN] = week }
     }
 
+    suspend fun setEveningTold(date: LocalDate) {
+        store.edit { it[EVENING_TOLD] = date.toString() }
+    }
+
     suspend fun setAppFile(text: String) {
         store.edit { it[APP_FILE] = text }
     }
@@ -87,6 +94,7 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val FOLLOWED = stringSetPreferencesKey("followed_names")
         val SPEED = floatPreferencesKey("listen_speed")
         val WEEK_SEEN = stringPreferencesKey("week_seen")
+        val EVENING_TOLD = stringPreferencesKey("evening_told")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }

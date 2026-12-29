@@ -16,11 +16,15 @@ import com.parth.technews.data.NewsRepository
 import com.parth.technews.widget.updateWidgets
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import com.parth.technews.data.RevealClock
+import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
-/** Downloads the latest files. With [NOTIFY], also announces today's edition once it is here. */
+/** Downloads the latest files, and tells of an evening update that came with them. With [NOTIFY], also announces today's edition once it is here. */
 @HiltWorker
 class DownloadWorker @AssistedInject constructor(
     @Assisted private val context: Context,
@@ -35,9 +39,15 @@ class DownloadWorker @AssistedInject constructor(
             val edition = news.editionAt(ZonedDateTime.now())
             if (edition?.edition == LocalDate.now().toString()) {
                 notifier.announce(edition, news.mentions(edition))
+                news.markEveningTold(ZonedDateTime.now())
                 return Result.success()
             }
             return if (runAttemptCount < 5) Result.retry() else Result.failure()
+        }
+        val evening = news.eveningNews(ZonedDateTime.now())
+        if (evening.isNotEmpty()) {
+            notifier.tellOfEvening(evening)
+            news.markEveningTold(ZonedDateTime.now())
         }
         return if (complete || runAttemptCount >= 3) Result.success() else Result.retry()
     }
@@ -50,6 +60,11 @@ class DownloadWorker @AssistedInject constructor(
         fun schedule(context: Context) {
             val request = PeriodicWorkRequestBuilder<DownloadWorker>(3, TimeUnit.HOURS).setConstraints(online).build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork("download", ExistingPeriodicWorkPolicy.KEEP, request)
+            // The job looks for an evening update at 18:17 and 19:17 in India, and can start late.
+            val now = ZonedDateTime.now()
+            val wait = Duration.between(now, RevealClock.next(now.withZoneSameInstant(ZoneId.of("Asia/Kolkata")), LocalTime.of(19, 30)))
+            val evening = PeriodicWorkRequestBuilder<DownloadWorker>(1, TimeUnit.DAYS).setInitialDelay(wait).setConstraints(online).build()
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork("evening", ExistingPeriodicWorkPolicy.KEEP, evening)
         }
 
         fun announceWhenReady(context: Context) {

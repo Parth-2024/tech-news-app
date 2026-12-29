@@ -47,14 +47,14 @@ class NewsRepository @Inject constructor(
         combine(dao.week().map { it?.let(::readWeek) }, editions, settings.revealTime, settings.lastShown, now) { week, editions, time, lastShown, at ->
             if (week == null || RevealClock.newestVisible(listOf(LocalDate.parse(week.week)), at, time, lastShown) == null) return@combine null
             // The recap is written before Sunday's stories are recorded, so take the edition's own copy.
-            val here = editions.flatMap { it.stories }.associateBy { it.id }
+            val here = editions.flatMap { it.all }.associateBy { it.id }
             week.copy(stories = week.stories.map { it.copy(story = here[it.story.id] ?: it.story) })
         }.distinctUntilChanged()
 
     /** The edition to announce at [now], with what the reader follows first. */
     suspend fun editionAt(now: ZonedDateTime): Edition? =
         visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
-            ?.let { it.copy(stories = yoursFirst(it.stories, settings.favourites.first(), settings.followed.first())) }
+            ?.inOrder(settings.favourites.first(), settings.followed.first())
 
     /** The stories in [edition] that mention a name the reader follows. */
     suspend fun mentions(edition: Edition): List<Mention> {
@@ -65,17 +65,33 @@ class NewsRepository @Inject constructor(
     /** The same edition as the News tab, with what the reader follows first. Emits only when the widget should change. */
     fun headlines(now: Flow<ZonedDateTime>): Flow<Headlines> =
         combine(edition(now), settings.favourites, settings.followed, settings.revealTime, hasEdition) { edition, favourites, followed, time, hasAny ->
-            Headlines(edition?.let { it.copy(stories = yoursFirst(it.stories, favourites, followed)) }, time.takeIf { edition == null && hasAny })
+            Headlines(edition?.inOrder(favourites, followed), time.takeIf { edition == null && hasAny })
         }.distinctUntilChanged()
 
     /** A story in any edition on the phone. */
-    suspend fun story(id: String): Story? = editions.first().firstNotNullOfOrNull { edition -> edition.stories.find { it.id == id } }
+    suspend fun story(id: String): Story? = editions.first().firstNotNullOfOrNull { edition -> edition.all.find { it.id == id } }
 
     suspend fun markShown(edition: Edition) {
         val date = LocalDate.parse(edition.edition)
         val last = settings.lastShown.first()
         if (last == null || date > last) settings.setLastShown(date)
+        if (edition.evening.isNotEmpty()) settings.setEveningTold(date)
     }
+
+    /** Today's evening update if the reader should hear about it now: it's new to them, and it isn't late at night. */
+    suspend fun eveningNews(now: ZonedDateTime): List<Story> {
+        val today = now.toLocalDate()
+        if (now.hour !in ALERT_HOURS || settings.eveningTold.first() == today) return emptyList()
+        return shownOn(now)?.takeIf { it.edition == today.toString() }?.evening.orEmpty()
+    }
+
+    /** Remembers that the reader was told about the evening update shown at [now], if there is one. */
+    suspend fun markEveningTold(now: ZonedDateTime) {
+        shownOn(now)?.takeIf { it.evening.isNotEmpty() }?.let { settings.setEveningTold(LocalDate.parse(it.edition)) }
+    }
+
+    private suspend fun shownOn(now: ZonedDateTime) =
+        visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
 
     /** Fetches the files. One failing doesn't stop the others. Returns false if the news or the guide failed. */
     suspend fun refresh(): Boolean {
@@ -83,10 +99,10 @@ class NewsRepository @Inject constructor(
             val text = downloads.get("news.json")
             val edition = readEdition(text)
             dao.putEdition(EditionRow(LocalDate.parse(edition.edition).toString(), text))
-            photos.warm(edition.stories)
+            photos.warm(edition.all)
             // A story can be saved before its recording is ready.
             val silent = saved.first().filter { it.audio == null }.map { it.id }.toSet()
-            for (story in edition.stories) if (story.id in silent && story.audio != null) dao.addRecording(story.id, story.audio, story.audioSeconds)
+            for (story in edition.all) if (story.id in silent && story.audio != null) dao.addRecording(story.id, story.audio, story.audioSeconds)
         }
         attempt { fetchMissedDays() }
         val guide = attempt {
@@ -107,10 +123,12 @@ class NewsRepository @Inject constructor(
         return news && guide
     }
 
-    /** Gets the past days this phone doesn't have, for example because it was off. */
+    /** Gets the past days this phone doesn't have, or has without their evening update, for example because it was off. */
     private suspend fun fetchMissedDays() {
         val index = FileJson.decodeFromString<EditionIndex>(downloads.get("editions/index.json"))
-        val here = dao.editions().first().map { it.date }.toSet()
+        val rows = dao.editions().first()
+        val quiet = rows.filter { it.date in index.evenings && readEditionOrNull(it.json)?.evening?.isEmpty() == true }.map { it.date }
+        val here = rows.map { it.date }.toSet() - quiet.toSet()
         for (date in index.editions.map { LocalDate.parse(it).toString() }.sortedDescending().take(KEPT_DAYS) - here) {
             attempt {
                 val text = downloads.get("editions/$date.json")
@@ -153,9 +171,17 @@ class NewsRepository @Inject constructor(
 fun readEdition(text: String): Edition {
     val edition = FileJson.decodeFromString<Edition>(text)
     val stories = edition.stories.mapNotNull(::safe)
+    val evening = edition.evening.mapNotNull(::safe).filter { late -> stories.none { it.id == late.id } }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
-    return edition.copy(stories = stories, headlinesAudio = edition.headlinesAudio?.let(::ownRecording))
+    return edition.copy(stories = stories, evening = evening, headlinesAudio = edition.headlinesAudio?.let(::ownRecording))
 }
+
+/** One list for the widget and the alerts: the evening update, then the rest with what the reader follows first. */
+private fun Edition.inOrder(favourites: Set<String>, followed: Set<String>) =
+    copy(stories = evening + yoursFirst(stories, favourites, followed), evening = emptyList())
+
+/** The hours in which an evening update may make a sound. */
+private val ALERT_HOURS = 17..21
 
 /** The story with only safe links, or null if its own link isn't. */
 private fun safe(story: Story): Story? = if (!story.url.startsWith("https://")) null else story.copy(

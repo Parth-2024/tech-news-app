@@ -15,14 +15,24 @@ data class Edition(
     val stories: List<Story>,
     /** A recording of only the headlines being read aloud. */
     @SerialName("headlines_audio") val headlinesAudio: String? = null,
+    /** Big news added in the evening. Empty on most days. */
+    val evening: List<Story> = emptyList(),
 ) {
+    /** The evening update first, because it is newer, then the morning's stories. */
+    val all: List<Story> get() = evening + stories
+
     /** Names the headlines recording in the player. */
     val headlinesId: String get() = "headlines-$edition"
 }
 
 /** The dates of the editions that can still be downloaded. */
 @Serializable
-data class EditionIndex(val schema: Int, val editions: List<String>)
+data class EditionIndex(
+    val schema: Int,
+    val editions: List<String>,
+    /** Those with an evening update. */
+    val evenings: List<String> = emptyList(),
+)
 
 @Serializable
 data class Story(

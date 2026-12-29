@@ -97,16 +97,18 @@ fun BoxScope.NewsScreen(
         return
     }
     val ordered = remember(edition, state.favourites, state.followed) { yoursFirst(edition.stories, state.favourites, state.followed) }
-    val topics = remember(ordered) { topicsOf(ordered) }
+    val late = remember(edition, state.favourites, state.followed) { yoursFirst(edition.evening, state.favourites, state.followed) }
+    val topics = remember(ordered, late) { topicsOf(late + ordered) }
     // A refresh can drop the picked topic, so fall back to every story.
     val topic = pickedTopic?.takeIf { it in topics }
     val stories = if (topic == null) ordered else ordered.filter { it.topic == topic }
+    val evening = if (topic == null) late else late.filter { it.topic == topic }
     // Labels are only worth showing when they split the list.
     val groups = remember(stories, state.favourites, state.followed) {
         // Under a topic every story has that topic, so only followed names split the list.
         stories.groupBy { it.place(if (topic == null) state.favourites else emptySet(), state.followed) }.toList()
     }
-    val count = stories.size
+    val count = evening.size + stories.size
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.readable(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
@@ -139,7 +141,7 @@ fun BoxScope.NewsScreen(
                 }
             }
             item(key = "play") {
-                Box(Modifier.readable()) { PlayAllButton("${edition.edition}/${topic.orEmpty()}", stories, state.listening, onAction) }
+                Box(Modifier.readable()) { PlayAllButton("${edition.edition}/${topic.orEmpty()}", evening + stories, state.listening, onAction) }
             }
             if (pastDay == null && state.weekNew) state.week?.let { week ->
                 item(key = "week") {
@@ -171,6 +173,11 @@ fun BoxScope.NewsScreen(
                     val saved = story.id in state.savedIds
                     StoryCard(story, saved, state.followed, state.listening, open, photo, onAction) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
                 }
+            }
+            if (evening.isNotEmpty()) {
+                item(key = "evening") { SectionTitle(R.string.evening_title) }
+                cards(evening)
+                if (groups.size == 1) item(key = "morning") { SectionTitle(R.string.channel_name) }
             }
             for ((place, some) in groups) {
                 if (groups.size > 1) item(key = place.name) {

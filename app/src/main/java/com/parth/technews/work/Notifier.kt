@@ -13,15 +13,14 @@ import com.parth.technews.MainActivity
 import com.parth.technews.R
 import com.parth.technews.data.Edition
 import com.parth.technews.data.Mention
+import com.parth.technews.data.Story
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 class Notifier @Inject constructor(@ApplicationContext private val context: Context) {
     /** Says the edition is here, and separately which followed names are in it. */
     fun announce(edition: Edition, mentions: List<Mention>) {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
+        if (!allowed()) return
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
@@ -40,6 +39,33 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         manager.notify(1, notification)
         if (mentions.isNotEmpty()) alert(manager, mentions)
     }
+
+    /** Says that big news came in after the morning edition. */
+    fun tellOfEvening(stories: List<Story>) {
+        if (!allowed()) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(EVENING, context.getString(R.string.evening_title), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        // One story opens straight away. Several are at the top of the News tab.
+        val open = PendingIntent.getActivity(
+            context, 3, MainActivity.open(context, stories.singleOrNull()?.id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val lines = NotificationCompat.InboxStyle()
+        stories.forEach { lines.addLine(it.headline) }
+        val notification = NotificationCompat.Builder(context, EVENING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.resources.getQuantityString(R.plurals.evening_ready, stories.size, stories.size))
+            .setContentText(stories.first().headline)
+            .setStyle(if (stories.size == 1) NotificationCompat.BigTextStyle() else lines)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        manager.notify(3, notification)
+    }
+
+    private fun allowed() = Build.VERSION.SDK_INT < 33 ||
+        context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     private fun alert(manager: NotificationManager, mentions: List<Mention>) {
         manager.createNotificationChannel(
@@ -70,6 +96,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
 
     private companion object {
         const val CHANNEL = "morning"
+        const val EVENING = "evening"
         const val FOLLOWED = "followed"
     }
 }

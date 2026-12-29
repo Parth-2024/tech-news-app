@@ -33,6 +33,7 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - Each story can explain its technical words in plain language. AI writes the meanings at night from general knowledge, not from the sources, so they never cover the news itself. Saved stories keep them.
 - Any two listed AI models can be compared by cost, what each is best at, and rank for every use.
 - Prices are rechecked every night on the makers' own pages. A new price is shown once it was seen on two days. Which plan includes which model is still checked by hand.
+- In the evening the job looks once more, and adds up to 4 stories to that day's edition only if something is big enough for a newspaper's front page and at least two publications report it. Most days get none. One alert follows, never after 10 PM and not if the reader already saw it.
 - Every Sunday a recap retells the week's 5 to 7 biggest stories from editions already published, with no new sources. A week with fewer than 3 editions gets none. The model rankings refresh on Sundays too, so the recap and the AI Models tab agree.
 - The voice is Aiden from Qwen3-TTS, a free open model that runs on GitHub, so it has no daily limit.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.

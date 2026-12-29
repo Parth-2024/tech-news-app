@@ -83,7 +83,7 @@ fun MainScreen(viewModel: MainViewModel) {
     val listenFailed = stringResource(R.string.listen_failed)
     LaunchedEffect(viewModel) { viewModel.listenFailed.collect { snackbar.showSnackbar(listenFailed) } }
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
-    LaunchedEffect(state.edition?.edition) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
+    LaunchedEffect(state.edition?.edition, state.edition?.evening?.isEmpty()) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
     MainScreenContent(state, snackbar, viewModel.storyOpened, viewModel::onAction)
 }
 

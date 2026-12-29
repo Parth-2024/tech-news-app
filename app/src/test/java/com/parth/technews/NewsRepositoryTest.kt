@@ -22,6 +22,7 @@ import com.parth.technews.data.ranked
 import com.parth.technews.data.startPair
 import com.parth.technews.data.moves
 import com.parth.technews.data.readEdition
+import com.parth.technews.data.search
 import java.io.IOException
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -301,6 +302,49 @@ class NewsRepositoryTest {
         assertEquals(listOf(daily, coding) to 1, guide.bestAt(guide.ranked("b")!!))
         assertNull(guide.bestAt(guide.ranked("d")!!))
         assertNull("a guide from an older version", guide.copy(compare = emptyList()).startPair(daily))
+    }
+
+    private fun withEvening(date: String, id: String = "9", url: String = "https://a.com/9") = news(date).replaceFirst("{", """{"evening":[
+        {"id":"$id","headline":"Outage","summary":"S","why":"W","topic":"AI","source":"A","url":"$url","published_at":"x"}],""")
+
+    @Test fun `an evening update is told once, in the evening, and not after it was seen`() = runTest {
+        val settings = settings()
+        val news = repository(settings)
+        news.refresh()
+        val evening = morning.withHour(19)
+        assertTrue("a quiet day", news.eveningNews(evening).isEmpty())
+        files["news.json"] = withEvening("2026-12-29")
+        news.refresh()
+        assertEquals(listOf("9"), news.eveningNews(evening).map { it.id })
+        assertTrue("too late at night", news.eveningNews(morning.withHour(22)).isEmpty())
+        assertTrue("the next day", news.eveningNews(evening.plusDays(1)).isEmpty())
+        settings.setRevealTime(LocalTime.of(20, 0))
+        assertTrue("before the reader's time", news.eveningNews(evening).isEmpty())
+        news.markEveningTold(evening)
+        assertEquals("nothing was told yet", 1, news.eveningNews(morning.withHour(20)).size)
+        news.markShown(news.edition(MutableStateFlow(morning.withHour(20))).first()!!)
+        assertTrue(news.eveningNews(morning.withHour(20)).isEmpty())
+    }
+
+    @Test fun `evening stories come first, open, and can be found`() = runTest {
+        files["news.json"] = withEvening("2026-12-29")
+        val news = repository()
+        news.refresh()
+        assertEquals(listOf("9", "1"), news.editionAt(morning)!!.stories.map { it.id })
+        assertEquals("Outage", news.story("9")!!.headline)
+        assertEquals("9", search("outage", news.editions.first(), emptyList()).single().hits.single().story.id)
+        assertTrue("no repeats", readEdition(withEvening("2026-12-29", id = "1")).evening.isEmpty())
+        assertTrue("only safe links", readEdition(withEvening("2026-12-29", url = "http://a.com")).evening.isEmpty())
+    }
+
+    @Test fun `a past day gets the evening update the phone missed`() = runTest {
+        val news = repository()
+        news.refresh()
+        files["news.json"] = news("2026-12-30")
+        files["editions/index.json"] = """{"schema":1,"editions":["2026-12-30","2026-12-29"],"evenings":["2026-12-29"]}"""
+        files["editions/2026-12-29.json"] = withEvening("2026-12-29")
+        news.refresh()
+        assertEquals(listOf(0, 1), news.editions.first().map { it.evening.size })
     }
 
     @Test fun `an older story still links to its source`() = runTest {

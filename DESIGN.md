@@ -33,6 +33,8 @@ News tab: a row of filter chips stays above the list: All, then the topics in th
 
 Follow: a sheet with a field to add a company or product, chips for the names, then topics as tick boxes. Followed names are filled chips with a cross, suggestions are outlined. Stories come in groups: "Names you follow", "Your topics", "More news", with headings only when there is more than one group. A card in the first group says which name it is about, next to its topic.
 
+Evening update: on days when something big happened after the morning, its stories come first under "Evening update", and the morning's stories follow under their usual headings, or "Morning edition" when there are none. On other days nothing shows, not even a note. The widget, search, Past days and "Play all" include it. The headlines button still reads the morning's headlines only.
+
 Past days: a text button beside the date opens a sheet of editions. A past day looks like the latest edition, but the title says "Past day" and Back returns to the latest. Notices never show on a past day.
 
 AI Models tab: for each use, a Paid tab and a Free tab. Each lists up to five models with the cost and overall rank. The choice of tab stays when the use changes. Top three models with no confirmed cost get their own card at the end of Paid. The best open model is at the end of Free. Tapping a model opens a sheet with the cost, who it is for, and the date it was checked.
