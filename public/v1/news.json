@@ -1,157 +1,299 @@
 {
  "schema": 1,
  "edition": "2026-12-29",
- "generated_at": "2026-12-28T20:24:41+00:00",
+ "generated_at": "2026-12-29T00:57:57+00:00",
  "stories": [
   {
    "id": "cff45173d541",
-   "headline": "Trump declines to sign AI chip export bill but will let it pass",
-   "summary": "President Donald Trump said on Sunday he will not sign a bill restricting China's access to advanced AI chips, though he plans to allow it to become law. In a Truth Social post, he called the legislation misguided and warned it would seriously damage relations with China.",
-   "why": "New limits on advanced AI chip exports could reshape global chip trade and intensify tech tensions between the U.S. and China.",
+   "headline": "Trump won't sign tougher AI chip export bill but will let it become law",
+   "summary": "President Donald Trump announced in a Truth Social post on Sunday that he will not sign a new export control bill restricting China's access to advanced AI chips, though he will allow it to become law. Trump called the legislation \"misguided\" and warned it would do \"serious damage to our relationship with China.\"\n\nCongress unanimously passed the Export Controls Modernization Act of 2026 last week amid heightened AI chip smuggling concerns and Nvidia CEO Jensen Huang's affair with an alleged Chinese spy. Among its provisions, the package bans sales of Nvidia's most advanced Blackwell chips to China.",
+   "why": "The new law tightens restrictions on advanced AI chip sales to China despite White House objections.",
    "topic": "Policy",
    "source": "The Verge",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-   "published_at": "2026-12-28T15:13:10+00:00"
+   "published_at": "2026-12-28T15:13:10+00:00",
+   "sources": [
+    {
+     "id": "cff45173d541",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
   },
   {
-   "id": "163abb019cb6",
-   "headline": "Singapore charges Megaspeed in Nvidia AI chip smuggling probe",
-   "summary": "Singapore has brought charges against tech firm Megaspeed, which is under U.S. investigation for allegedly helping smuggle advanced Nvidia AI chips to China. The case follows heightened scrutiny after revelations involving Nvidia CEO Jensen Huang and a former Megaspeed executive, Alice Huang.",
-   "why": "Criminal charges in a major chip-smuggling investigation highlight growing enforcement pressure around advanced AI hardware.",
-   "topic": "Policy",
-   "source": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
-   "published_at": "2026-12-28T14:35:19+00:00"
-  },
-  {
-   "id": "b26b5e8a587a",
-   "headline": "WhatsApp begins rolling out quantum-resistant chat encryption",
-   "summary": "WhatsApp is adding a new layer of quantum-resistant encryption to help protect private messages against future cyber threats. The rollout starts with individual chats on mobile and WhatsApp Web, with additional features expected in 2027.",
-   "why": "Stronger encryption helps safeguard everyday messaging apps against evolving security risks down the line.",
+   "id": "e5ab1b481c73",
+   "headline": "Anthropic pulls Claude Desktop device scanner after privacy backlash",
+   "summary": "Anthropic removed a device-fingerprinting module called Umber Finch from the Windows and macOS versions of Claude Desktop after a Chinese-language user on the social network formerly known as Twitter highlighted extensive metadata collection in Claude Desktop and the Claude Code CLI. The user linked to a GitHub repository listing 128 data points and checks across the two apps, including regional and language settings, unique device identifiers, hardware details, network and proxy information, user activity, Windows system and security status, virtual machine and cloud server environments, runtime details, and Claude Code CLI account and Git repository information.\n\nAnthropic technical staff member Addy Osmani responded that the collection was a test on some Claude Desktop accounts aimed at catching account farms and policy-violating resellers. He said it did not read users' chats, that Anthropic turned the test off, and that the company would share more if it decides to use the approach for abuse prevention.\n\nDevelopers behind the GitHub repository subsequently confirmed that Claude Desktop 20.3155.2 for Windows and macOS no longer includes the umber-finch.bin module or related code in app.asar, and that the Linux build's app.asar showed no trace of it either. The functionality could still return in the future or under a different design.",
+   "why": "Desktop AI apps can quietly collect extensive system metadata beyond chat contents.",
    "topic": "Security",
-   "source": "Mint",
-   "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
-   "published_at": "2026-12-27T13:20:13+00:00"
+   "source": "The Register",
+   "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+   "published_at": "2026-12-28T22:03:09+00:00",
+   "sources": [
+    {
+     "id": "e5ab1b481c73",
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502"
+    },
+    {
+     "id": "d4219c9c6918",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=5318509&width=800"
   },
   {
-   "id": "d4219c9c6918",
-   "headline": "Anthropic disables Claude Desktop scanner after privacy backlash",
-   "summary": "Anthropic has turned off a device-fingerprinting feature in Claude Desktop for Windows and macOS following privacy backlash. The change came after a researcher discovered a data-collection module named Umber Finch.",
-   "why": "It shows how much hidden data desktop AI apps can gather and how quickly public scrutiny can force reversals.",
-   "topic": "AI",
+   "id": "60cc62fe113a",
+   "headline": "Japan suspends online services after My Number Portal breach",
+   "summary": "Japan's Digital Agency disclosed a cybersecurity incident involving unauthorized access to government application systems that may have exposed the data of 300,000 people. Following the My Number Portal breach, Japan suspended some online services.",
+   "why": "Breaches of government systems can expose hundreds of thousands of residents' personal data.",
+   "topic": "Security",
    "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-   "published_at": "2026-12-28T15:23:54+00:00"
+   "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+   "published_at": "2026-12-28T22:51:08+00:00",
+   "sources": [
+    {
+     "id": "60cc62fe113a",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg"
   },
   {
-   "id": "38569d1f2dc8",
-   "headline": "Vodafone UK breach may expose banking details for under 25,000",
-   "summary": "Vodafone confirmed a data breach impacting fewer than 25,000 customers in the UK. The incident may have exposed personal details, bank account information, and partial payment card data.",
-   "why": "Affected customers face heightened fraud risks when financial and personal details are potentially exposed.",
+   "id": "a8a5b10d9ee9",
+   "headline": "Springer Nature websites stay offline for days after cyberattack",
+   "summary": "Major scientific publisher Springer Nature—which hosts Nature, Springer journals, and the open-access BioMed Central, covering roughly 500 journals from Nature and BioMed Central alone plus many more under Springer—has been offline for days after detecting a cyberattack on December 24. Visitors to the publisher's sites have been met with a \"503 Service Unavailable\" message from its Fastly content delivery network reporting that the backend is unhealthy.\n\nIn a LinkedIn statement, Springer Nature said it proactively suspended some systems for security reasons while internal teams work urgently with external cybersecurity specialists to determine the scope of the incident. The company added that there is currently no evidence that customer data has been impacted.",
+   "why": "The outage blocks researchers' access to thousands of peer-reviewed scientific articles.",
    "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-   "published_at": "2026-12-27T16:40:59+00:00"
-  },
-  {
-   "id": "d4272dc551eb",
-   "headline": "Springer Nature sites stay offline for days after cyberattack",
-   "summary": "Nature, BioMed Central, and other Springer Nature websites have been down for three days following a cyberattack detected on December 24, according to Bleeping Computer. On Friday, the publisher said on LinkedIn that it proactively suspended some systems while investigating the incident.",
-   "why": "Outages at a major scientific publisher disrupt access to research platforms and show how far cyberattacks can reach.",
-   "topic": "Security",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
-   "published_at": "2026-12-28T15:46:39+00:00"
+   "source": "Ars Technica",
+   "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
+   "published_at": "2026-12-28T15:13:05+00:00",
+   "sources": [
+    {
+     "id": "a8a5b10d9ee9",
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+    },
+    {
+     "id": "d4272dc551eb",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+    },
+    {
+     "id": "017f14f3972e",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
+    }
+   ],
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2248538911-1152x648.jpg"
   },
   {
    "id": "88d1867898fb",
-   "headline": "HaloPSA tells self-hosted users to go offline amid zero-day attacks",
-   "summary": "HaloPSA is urging self-hosted customers to take their systems offline as hackers actively exploit a critical vulnerability in unpatched instances. The attacks began after exploit code for the platform, used by IT service providers, became public.",
-   "why": "Compromises at IT service providers can create ripple effects for the businesses whose systems they manage.",
+   "headline": "HaloPSA urges self-hosted users offline amid active zero-day attacks",
+   "summary": "HaloPSA is urging customers running unpatched, self-hosted versions of its IT service provider platform to take them offline because of active zero-day attacks. Hackers are exploiting a critical vulnerability after exploit code became publicly available.",
+   "why": "IT service providers running unpatched self-hosted HaloPSA face active attacks from public exploit code.",
    "topic": "Security",
    "source": "BleepingComputer",
    "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-   "published_at": "2026-12-28T19:59:35+00:00"
+   "published_at": "2026-12-28T19:59:35+00:00",
+   "sources": [
+    {
+     "id": "88d1867898fb",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/21/cloud-servers.jpg"
+  },
+  {
+   "id": "38569d1f2dc8",
+   "headline": "Vodafone UK confirms breach exposing banking data for under 25,000",
+   "summary": "Vodafone, the operator of the UK's largest mobile network, confirmed a cyberattack and data breach just before Christmas affecting fewer than 25,000 UK customers. The company said the incident compromised limited customer information, potentially exposing personal details, bank account details, and partial payment card information.",
+   "why": "Affected customers may have had banking and partial payment card details exposed.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "published_at": "2026-12-27T16:40:59+00:00",
+   "sources": [
+    {
+     "id": "38569d1f2dc8",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+    },
+    {
+     "id": "453f653d6366",
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/"
+    },
+    {
+     "id": "8c78222d04c7",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/vodafone-uk-suffers-cyber-attack-just-before-christmas-what-happened-to-customer-data-and-who-is-affected-11798390134115.html"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg"
+  },
+  {
+   "id": "fe0500f066b8",
+   "headline": "Blackboard confirms security breach caused global LMS outage",
+   "summary": "Blackboard confirmed that a security breach affecting some customer environments prompted it to take its Learning Management System offline, triggering a global outage.",
+   "why": "A breach at a major learning management provider disrupted access to online education systems worldwide.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+   "published_at": "2026-12-28T21:37:41+00:00",
+   "sources": [
+    {
+     "id": "fe0500f066b8",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/blackboard.jpg"
   },
   {
    "id": "253a7835f2b9",
-   "headline": "Mistral AI discloses breach and urges users to rotate credentials",
-   "summary": "Paris-based AI company Mistral AI has notified customers of a security breach and asked users to rotate their credentials. The warning follows an incident in early November in which attackers gained access to customers' Vibe sandboxes.",
-   "why": "Users of compromised developer or AI platforms need to act quickly to prevent unauthorized access to their accounts.",
+   "headline": "Mistral AI discloses Vibe sandbox breach, urges credential rotation",
+   "summary": "Paris-based AI company Mistral AI notified customers of a security breach after attackers gained access to their Vibe sandboxes in early November. The company asked users to rotate their credentials.",
+   "why": "Customers who used Vibe sandboxes may need to rotate credentials to protect their accounts.",
    "topic": "Security",
    "source": "BleepingComputer",
    "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-   "published_at": "2026-12-28T15:45:22+00:00"
+   "published_at": "2026-12-28T15:45:22+00:00",
+   "sources": [
+    {
+     "id": "253a7835f2b9",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Mistral-AI.jpg"
+  },
+  {
+   "id": "b26b5e8a587a",
+   "headline": "WhatsApp rolls out quantum-resistant encryption for private chats",
+   "summary": "WhatsApp is rolling out a new layer of quantum-resistant encryption designed to protect private messages against future cyber threats. The update initially applies to individual chats on mobile and WhatsApp Web, with additional features expected in 2027.",
+   "why": "Individual chats on mobile and web gain an extra layer of encryption aimed at future cyber threats.",
+   "topic": "Security",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
+   "published_at": "2026-12-27T13:20:13+00:00",
+   "sources": [
+    {
+     "id": "b26b5e8a587a",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html"
+    }
+   ],
+   "image": "https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png"
   },
   {
    "id": "5677e413727c",
-   "headline": "Google adds guardrails to keep Gemini from weakening cryptography",
-   "summary": "Google says it is introducing safeguards to stop its Gemini AI models from being used to weaken cryptography.",
-   "why": "Restrictions like these show how AI developers try to balance model capabilities against cybersecurity risks.",
+   "headline": "Google adds cryptanalysis safeguards to Gemini Neon and Carbon",
+   "summary": "Google announced on Sunday morning two updates introducing dedicated cryptanalysis safeguards to its Gemini Neon and Carbon models in connection with post-quantum cryptography. The guardrails are intended to stop Gemini from being used to weaken cryptography.",
+   "why": "Tech companies are increasingly placing limits on AI models to keep them from weakening cryptography.",
    "topic": "AI",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-   "published_at": "2026-12-27T19:32:22+00:00"
+   "published_at": "2026-12-27T19:32:22+00:00",
+   "sources": [
+    {
+     "id": "5677e413727c",
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    {
+     "id": "2ff26e050042",
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/"
+    },
+    {
+     "id": "a696edd28276",
+     "name": "Google DeepMind",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    }
+   ],
+   "image": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823"
   },
   {
-   "id": "0201c2421500",
-   "headline": "Chinese tech firms adopt 'No Claude' license to block Anthropic",
-   "summary": "Ant Group's AI arm and other Chinese tech firms are blocking Anthropic from using their models and code under a 'No Claude' license. The pushback followed Anthropic's announcement that its upcoming Claude Opus model will restrict users from researching pretraining, while its own internal models remain exempt.",
-   "why": "Retaliatory licensing rules could deepen divides in open AI research and slow sharing across the industry.",
-   "topic": "AI",
-   "source": "Mint",
-   "url": "https://www.livemint.com/technology/tech-news/no-claude-licence-hits-anthropic-ant-group-s-ai-arm-chinese-tech-firms-block-us-lab-from-models-and-code-11798452785839.html",
-   "published_at": "2026-12-28T10:41:02+00:00"
+   "id": "50bfb3efa26d",
+   "headline": "Singapore charges Megaspeed over $162M in alleged Nvidia server transfers",
+   "summary": "Singapore has filed criminal charges against Megaspeed, a company linked to the Nvidia scandal, over the alleged illegal transfer of roughly $162 million worth of servers containing Nvidia chips. The case is separate from the U.S. export investigation, and Megaspeed is scheduled to return to court in late February.",
+   "why": "Criminal prosecution in Singapore highlights stepped-up enforcement against alleged Nvidia chip smuggling.",
+   "topic": "Business",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+   "published_at": "2026-12-28T21:24:37+00:00",
+   "sources": [
+    {
+     "id": "50bfb3efa26d",
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/"
+    }
+   ],
+   "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303987004.jpg?w=1024"
   },
   {
    "id": "e2acf7cf30ab",
-   "headline": "Gmail will drop two external email features in January 2027",
-   "summary": "Google plans to discontinue two Gmail features in January 2027 that let users receive and organize messages from other email providers. One of them, 'Check mail from other accounts,' automatically imports outside email into Gmail on the web; after removal, messages will remain in their original inbox.",
-   "why": "People who rely on Gmail to pull in outside email accounts will need to adjust how they check their messages.",
+   "headline": "Gmail to drop Gmailify and external account polling in January",
+   "summary": "Google will discontinue two Gmail features in January 2027: \"Check mail from other accounts,\" which automatically imports outside messages into Gmail on the web, and Gmailify, which applies Gmail's spam filters and inbox categories to linked accounts such as Yahoo Mail and Outlook. Previously imported emails will stay in Gmail, while new messages will continue arriving in their original inboxes; Google recommends enabling automatic forwarding where available, though some providers like Yahoo charge for it via Yahoo Mail Plus.\n\nFollowing user feedback, Google reversed an earlier plan to remove \"Send mail as,\" confirming it will remain available for personal Gmail and Google Workspace accounts. Access through Apple's Mail app on iPhone, iPad, and Mac is unaffected, and the Gmail app on iPhone and iPad will continue supporting third-party accounts through \"All inboxes.\"",
+   "why": "Users who pull outside email accounts into Gmail on the web will need to switch to forwarding or another setup.",
    "topic": "Software",
    "source": "MacRumors",
    "url": "https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/",
-   "published_at": "2026-12-27T22:00:12+00:00"
+   "published_at": "2026-12-27T22:00:12+00:00",
+   "sources": [
+    {
+     "id": "e2acf7cf30ab",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/"
+    },
+    {
+     "id": "ba9c1148affe",
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/28/gmail-will-keep-send-as-feature-as-gmailify-shutdown-approaches/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/1KYHoSL0Zrr97mP8pkwouUTC7og=/2240x/article-new/2026/12/gmail.png"
   },
   {
-   "id": "8acc890e49f2",
-   "headline": "Microsoft to turn off Exchange Online basic auth by default in 2027",
-   "summary": "Microsoft has warned customers that it will begin disabling SMTP basic authentication by default in Exchange Online starting in late January 2027.",
-   "why": "Organizations still relying on older email authentication methods will need to update their setups to avoid disruptions.",
+   "id": "40ae3b951b3d",
+   "headline": "AirPods Pro 3 firmware catalog bug fills up iPhone storage",
+   "summary": "A malformed entry in Apple's firmware catalog for AirPods Pro 3 is causing paired iPhones to repeatedly treat the already-installed 9B47 firmware as a new update. Each time the phone checks for updates, it downloads and unpacks an 18MB copy that the earbuds reject, leaving duplicate files piling up faster than iOS clears them.\n\nA developer on the Apple Developer Forums reproduced the bug on iOS 27.3.1 (24C101) and iOS 27.4 beta 1, noting that cleanup pauses whenever AirPods are connected and most attempts fail. In one 25-minute check with Bluetooth off, iOS removed 169 files while 2,221 failed, and over a 37-hour window 468 copies were added while 116 were deleted, leaving some files stored for more than three and a half days.\n\nThe developer recorded 1,073 MB of uarpd disk writes within 45 minutes of a fresh restore and 42 copies after three hours. Some affected users say System Data has climbed past 130GB, including a Reddit user who measured 3.44GB consumed in 11 minutes and 2.79GB in an hour.",
+   "why": "A single bad firmware catalog entry can eat gigabytes of iPhone storage unless users disconnect their earbuds.",
+   "topic": "Gadgets",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/",
+   "published_at": "2026-12-28T21:43:44+00:00",
+   "sources": [
+    {
+     "id": "40ae3b951b3d",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/qcS9rkxkyqvCGkAS5iofwfyIluo=/2500x/article-new/2026/11/airpods-pro-3-green-.jpeg"
+  },
+  {
+   "id": "b5fb43e3f7b4",
+   "headline": "Researchers detail Starlink terminal RCE exploit patched by SpaceX",
+   "summary": "At the Chaos Communication Congress in Hamburg, Germany, Vienna University of Technology researchers Georg Felber and Johannes Berndorfer demonstrated a remote full-chain exploit capable of taking complete control of SpaceX's Starlink user terminal, known as Dishy. After spending months disassembling terminals, extracting firmware, and patching QEMU to run the firmware kernel, they uncovered a stack overflow in the sxtftpd network service that delivers updates to Starlink's advanced power supply unit.\n\nBy impersonating the file server's client, the pair gained remote code execution without physical access to the dish, though exploitation required direct network access via Ethernet or a Starlink router in bypass mode rather than merely joining Wi-Fi. Originally developed on first-generation dishes, the flaw worked across the entire lineup of Starlink terminals, which Berndorfer noted are of strategic interest to Russian and Chinese militaries because U.S. and Ukrainian forces use the network.\n\nThe researchers reported the vulnerability confidentially before going public, and SpaceX patched it back in March.",
+   "why": "Even widely deployed satellite hardware can harbor network-level flaws, though rapid patching prevented wider risk.",
    "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
-   "published_at": "2026-12-28T14:39:18+00:00"
-  },
-  {
-   "id": "01d18729d093",
-   "headline": "Elon Musk unveils Grok 4.8 upgrade and starts 3.6T model training",
-   "summary": "Elon Musk announced that Grok 4.8 will use a 1.8-trillion-parameter looped AI model after outperforming an earlier version in internal tests, with a beta expected shortly after Christmas. He also said training has started on a larger 3.6-trillion-parameter model, expected to take about 20 days.",
-   "why": "Larger next-generation models signal continued heavy competition among leading AI labs to boost performance.",
-   "topic": "AI",
-   "source": "Mint",
-   "url": "https://www.livemint.com/technology/elon-musk-reveals-grok-4-8-upgrade-and-new-3-6t-ai-model-says-training-will-take-around-20-days-11798381880699.html",
-   "published_at": "2026-12-27T15:11:12+00:00"
-  },
-  {
-   "id": "98682ffb4aea",
-   "headline": "Walmart adds Google Pay and Apple Pay support to its mobile apps",
-   "summary": "After adopting NFC tap-to-pay in its stores this year following years of holding out, Walmart is now adding Google Pay to its Android app and Apple Pay to its iPhone app.",
-   "why": "Shoppers now have faster, more familiar checkout options when buying through Walmart's mobile apps.",
-   "topic": "Business",
-   "source": "9to5Google",
-   "url": "https://9to5google.com/2026/12/27/walmart-adds-google-pay-in-apps-following-tap-to-pay-rollout-in-stores/",
-   "published_at": "2026-12-27T12:00:00+00:00"
-  },
-  {
-   "id": "478137af3b7a",
-   "headline": "China humanoid robot output projected to top 100,000 units in 2026",
-   "summary": "A report says China produced over 40,000 humanoid robots in the first half of 2026 and is on track to surpass 100,000 units for the year. Chinese manufacturers are projected to account for more than 90% of global shipments as the country pushes industry standards and practical industrial uses.",
-   "why": "Rapidly scaling production shows how quickly humanoid robotics is shifting toward industrial deployment.",
-   "topic": "Business",
-   "source": "Mint",
-   "url": "https://www.livemint.com/technology/tech-news/china-produced-over-40-000-humanoid-robots-in-first-half-of-2026-output-on-track-to-more-than-100-000-this-year-report-11798441681982.html",
-   "published_at": "2026-12-28T07:19:58+00:00"
+   "source": "The Register",
+   "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495",
+   "published_at": "2026-12-28T20:40:38+00:00",
+   "sources": [
+    {
+     "id": "b5fb43e3f7b4",
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=243874&width=800"
   }
  ]
 }
