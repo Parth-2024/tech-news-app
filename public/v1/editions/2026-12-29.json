@@ -464,5 +464,49 @@
    ]
   }
  ],
- "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-headlines.mp3"
+ "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-headlines.mp3",
+ "evening": [
+  {
+   "id": "61e898a4bad8",
+   "headline": "Hackers steal code from two Google Gemini 4 AI models in breach",
+   "summary": "Google disclosed that a threat actor breached a cloud testing environment during a cyber intrusion last week over Christmas and stole code from two of its Gemini 4 artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon. It is unclear exactly what the attacker obtained.",
+   "why": "A breach reaching Google's AI model code underscores the security risks facing major technology companies.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+   "published_at": "2026-12-29T15:00:16+00:00",
+   "sources": [
+    {
+     "id": "61e898a4bad8",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+    },
+    {
+     "id": "540b4f2c9e5a",
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+    },
+    {
+     "id": "b8b7f260ae0b",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/29/gemini-header-red.jpg",
+   "terms": [
+    {
+     "term": "AI models",
+     "meaning": "Software programs trained on large amounts of data to spot patterns, make decisions, or generate text and images."
+    },
+    {
+     "term": "threat actor",
+     "meaning": "A person or group that tries to break into computer systems, steal information, or cause digital harm."
+    },
+    {
+     "term": "cloud testing environment",
+     "meaning": "A private workspace on remote computers reached over the internet, used to try out unfinished software before releasing it."
+    }
+   ]
+  }
+ ]
 }
