@@ -1,0 +1,110 @@
+package com.parth.technews.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.parth.technews.R
+import com.parth.technews.data.Story
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeParseException
+
+/** One story in full: photo, headline, summary, why it matters and every source. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StoryScreen(
+    story: Story,
+    saved: Boolean,
+    snackbar: SnackbarHostState,
+    photo: PhotoModifier,
+    openLink: (String) -> Unit,
+    close: () -> Unit,
+    onAction: (Action) -> Unit,
+) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val type = MaterialTheme.typography
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {},
+                navigationIcon = { IconButton(close) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) } },
+                actions = {
+                    IconToggleButton(saved, { onAction(if (it) Action.Save(story) else Action.Unsave(story)) }) {
+                        Icon(
+                            painterResource(if (saved) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark),
+                            stringResource(if (saved) R.string.unsave_story else R.string.save_story),
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.readable()) {
+                var hasPhoto by remember(story.id) { mutableStateOf(story.image != null) }
+                StoryPhoto(story, photo(story)) { hasPhoto = false }
+                Column(Modifier.padding(16.dp, 8.dp, 16.dp, 32.dp)) {
+                    if (hasPhoto) Text(stringResource(R.string.photo_from, story.source), style = type.bodySmall, color = quiet)
+                    Text(story.headline, Modifier.padding(top = 12.dp).semantics { heading() }, style = type.headlineSmall)
+                    val day = publishedDay(story.publishedAt)
+                    Text(
+                        if (day == null) story.topic else stringResource(R.string.published, story.topic, dayText(day)),
+                        Modifier.padding(top = 8.dp, bottom = 16.dp), style = type.bodyMedium, color = quiet,
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        story.summary.split("\n\n").forEach { Text(it, style = type.bodyLarge) }
+                    }
+                    if (story.why.isNotBlank()) {
+                        Text(stringResource(R.string.why_title), Modifier.padding(top = 28.dp, bottom = 4.dp).semantics { heading() }, style = type.titleMedium)
+                        Text(story.why, style = type.bodyLarge)
+                    }
+                    Text(stringResource(R.string.sources_title), Modifier.padding(top = 28.dp, bottom = 8.dp).semantics { heading() }, style = type.titleMedium)
+                    story.links.forEachIndexed { index, link ->
+                        val label = @Composable { Text(stringResource(R.string.open_story, link.name)) }
+                        if (index == 0) Button({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
+                        else OutlinedButton({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The day in the reader's time zone, like 2026-12-29. */
+private fun publishedDay(time: String): String? = try {
+    OffsetDateTime.parse(time).atZoneSameInstant(ZoneId.systemDefault()).toLocalDate().toString()
+} catch (_: DateTimeParseException) {
+    null
+}

@@ -8,8 +8,11 @@ import com.parth.technews.data.EditionRow
 import com.parth.technews.data.GuideRow
 import com.parth.technews.data.NewsDao
 import com.parth.technews.data.NewsRepository
+import com.parth.technews.data.Photos
 import com.parth.technews.data.SavedRow
 import com.parth.technews.data.Settings
+import com.parth.technews.data.Source
+import com.parth.technews.data.Story
 import java.io.IOException
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -26,6 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NewsRepositoryTest {
+    private val photos = FakePhotos()
     private val guideText = javaClass.getResource("/models.json")!!.readText()
     private val files = mutableMapOf("news.json" to news("2026-12-29"), "models.json" to guideText)
     private val morning = ZonedDateTime.parse("2026-12-29T08:00:00+05:30[Asia/Kolkata]")
@@ -37,7 +41,7 @@ class NewsRepositoryTest {
     private fun settings() = Settings(MemoryStore())
 
     private fun repository(settings: Settings = settings()) =
-        NewsRepository(FakeDao(), Downloads { files[it] ?: throw IOException("offline") }, settings)
+        NewsRepository(FakeDao(), Downloads { files[it] ?: throw IOException("offline") }, settings, photos)
 
     @Test fun `the job's real guide can be read`() = runTest {
         val news = repository()
@@ -62,7 +66,7 @@ class NewsRepositoryTest {
     @Test fun `a broken file changes nothing and the other file still arrives`() = runTest {
         for (bad in listOf("<html>", "{}", news("not a date"), news("2026-12-29", "http://a.com"))) {
             files["news.json"] = bad
-            val news = NewsRepository(FakeDao(), Downloads { files.getValue(it) }, settings())
+            val news = NewsRepository(FakeDao(), Downloads { files.getValue(it) }, settings(), photos)
             assertFalse(news.refresh())
             assertNull(news.editionAt(morning))
             assertNotNull(news.guide.first())
@@ -83,9 +87,34 @@ class NewsRepositoryTest {
         val story = news.editionAt(morning)!!.stories.first()
         news.save(story, 1)
         assertEquals(listOf(story), news.saved.first())
+        assertEquals(setOf(story.id), photos.kept)
         news.unsave(story.id)
         assertTrue(news.saved.first().isEmpty())
+        assertTrue(photos.kept.isEmpty())
     }
+
+    @Test fun `photo and sources are read and saved, and unsafe ones are dropped`() = runTest {
+        val extra = """"image":"https://a.com/p.jpg","sources":[{"id":"1","name":"A","url":"https://a.com/1"},{"id":"2","name":"B","url":"http://b.com"}],"id":"1""""
+        files["news.json"] = news("2026-12-29").replaceFirst(""""id":"1"""", extra)
+        val news = repository().apply { refresh() }
+        val story = news.editionAt(morning)!!.stories.first()
+        assertEquals("https://a.com/p.jpg", story.image)
+        assertEquals(listOf(Source("A", "https://a.com/1")), story.links)
+        news.save(story, 1)
+        assertEquals(listOf(story), news.saved.first())
+    }
+
+    @Test fun `an older story still links to its source`() = runTest {
+        val news = repository().apply { refresh() }
+        assertEquals(listOf(Source("A", "https://a.com/1")), news.editionAt(morning)!!.stories.first().links)
+    }
+}
+
+private class FakePhotos : Photos {
+    val kept = mutableSetOf<String>()
+    override suspend fun warm(stories: List<Story>) = Unit
+    override suspend fun keep(story: Story) { kept += story.id }
+    override suspend fun drop(id: String) { kept -= id }
 }
 
 private class FakeDao : NewsDao {

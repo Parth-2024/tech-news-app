@@ -20,7 +20,16 @@ data class Story(
     val source: String,
     val url: String,
     @SerialName("published_at") val publishedAt: String,
-)
+    /** The publisher's photo, at the publisher's address. */
+    val image: String? = null,
+    val sources: List<Source> = emptyList(),
+) {
+    /** Every article behind this story. Older files name only one. */
+    val links: List<Source> get() = sources.ifEmpty { listOf(Source(source, url)) }
+}
+
+@Serializable
+data class Source(val name: String, val url: String)
 
 @Serializable
 data class ModelGuide(val schema: Int, @SerialName("checked_at") val checkedAt: String, val credit: Credit, val fields: List<ModelField>)

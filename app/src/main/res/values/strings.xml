@@ -17,8 +17,10 @@
         <item quantity="one">%2$s, %1$d story</item>
         <item quantity="other">%2$s, %1$d stories</item>
     </plurals>
-    <string name="why">Why it matters: %s</string>
-    <string name="source_topic">%1$s, %2$s</string>
+    <string name="why_title">Why it matters</string>
+    <string name="sources_title">Read the original</string>
+    <string name="published">%1$s, %2$s</string>
+    <string name="photo_from">Photo: %s</string>
     <string name="open_story">Read at %s</string>
     <string name="save_story">Save story</string>
     <string name="unsave_story">Remove from saved</string>
@@ -38,9 +40,7 @@
     <string name="change_time">Change</string>
 
     <string name="saved_empty_title">Nothing saved yet</string>
-    <string name="saved_empty_body">Tap the bookmark on a story to keep it here. Saved stories work offline.</string>
-    <string name="removed">Story removed</string>
-    <string name="undo">Undo</string>
+    <string name="saved_empty_body">Open a story and tap the bookmark to keep it here. Saved stories work offline.</string>
 
     <string name="top_for">Top for %s</string>
     <string name="rank_name">%1$d. %2$s</string>

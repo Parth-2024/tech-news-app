@@ -1,5 +1,7 @@
 package com.parth.technews.data
 
+import androidx.room.AutoMigration
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Embedded
@@ -29,6 +31,9 @@ data class StoryColumns(
     val source: String,
     val url: String,
     val publishedAt: String,
+    val image: String?,
+    /** The sources as JSON. */
+    @ColumnInfo(defaultValue = "[]") val sources: String,
 )
 
 @Dao
@@ -55,7 +60,7 @@ interface NewsDao {
     suspend fun unsave(id: String)
 }
 
-@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 1)
+@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 2, autoMigrations = [AutoMigration(1, 2)])
 abstract class NewsDatabase : RoomDatabase() {
     abstract fun dao(): NewsDao
 }

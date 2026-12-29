@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
+    alias(libs.plugins.room) apply false
 }
 
 // OneDrive locks and syncs files while Gradle is writing them, so build output goes elsewhere.

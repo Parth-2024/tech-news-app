@@ -4,6 +4,13 @@ import android.content.ActivityNotFoundException
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -13,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -29,7 +37,6 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -55,6 +62,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.parth.technews.R
+import com.parth.technews.data.FileJson
+import com.parth.technews.data.Story
 import kotlinx.coroutines.launch
 
 private enum class Tab(@StringRes val label: Int, @StringRes val title: Int, @DrawableRes val icon: Int) {
@@ -72,15 +81,17 @@ fun MainScreen(viewModel: MainViewModel) {
     MainScreenContent(state, snackbar, viewModel::onAction)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onAction: (Action) -> Unit) {
     var tab by rememberSaveable { mutableStateOf(Tab.News) }
     var savedOpen by rememberSaveable { mutableStateOf(false) }
     var timeOpen by rememberSaveable { mutableStateOf(false) }
     var fieldId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The whole story is kept, so its page survives a new edition or being unsaved.
+    var openStory by rememberSaveable { mutableStateOf<String?>(null) }
     val newsList = rememberLazyListState()
-    val wide = LocalConfiguration.current.screenWidthDp >= 600
+    val savedList = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
     val uris = LocalUriHandler.current
@@ -94,11 +105,52 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
         }
     }
 
-    BackHandler(savedOpen || tab == Tab.Models) { if (savedOpen) savedOpen = false else tab = Tab.News }
+    SharedTransitionLayout {
+        AnimatedContent(openStory, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
+            val visibility = this
+            val photo: PhotoModifier = { Modifier.sharedElement(rememberSharedContentState(it.id), visibility) }
+            if (json != null) {
+                val story = remember(json) { FileJson.decodeFromString<Story>(json) }
+                BackHandler { openStory = null }
+                StoryScreen(story, story.id in state.savedIds, snackbar, photo, openLink, { openStory = null }, onAction)
+            } else {
+                Pages(
+                    state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, newsList, savedList,
+                    { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
+                )
+            }
+        }
+    }
+    if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
+}
+
+/** The two tabs and the saved list. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Pages(
+    state: MainState,
+    snackbar: SnackbarHostState,
+    tab: Tab,
+    setTab: (Tab) -> Unit,
+    savedOpen: Boolean,
+    setSavedOpen: (Boolean) -> Unit,
+    fieldId: String?,
+    setField: (String) -> Unit,
+    newsList: LazyListState,
+    savedList: LazyListState,
+    open: (Story) -> Unit,
+    photo: PhotoModifier,
+    openTime: () -> Unit,
+    openLink: (String) -> Unit,
+    onAction: (Action) -> Unit,
+) {
+    val wide = LocalConfiguration.current.screenWidthDp >= 600
+    val scope = rememberCoroutineScope()
+    BackHandler(savedOpen || tab == Tab.Models) { if (savedOpen) setSavedOpen(false) else setTab(Tab.News) }
     val select: (Tab) -> Unit = {
         if (it == tab && it == Tab.News && !savedOpen) scope.launch { newsList.animateScrollToItem(0) }
-        savedOpen = false
-        tab = it
+        setSavedOpen(false)
+        setTab(it)
     }
 
     Row(Modifier.fillMaxSize()) {
@@ -117,12 +169,12 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
                 TopAppBar(
                     title = { Text(stringResource(if (savedOpen) R.string.saved else tab.title), Modifier.semantics { heading() }) },
                     navigationIcon = {
-                        if (savedOpen) IconButton({ savedOpen = false }) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                        if (savedOpen) IconButton({ setSavedOpen(false) }) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
                     },
                     actions = {
                         if (!savedOpen) {
-                            IconButton({ timeOpen = true }) { Icon(painterResource(R.drawable.ic_clock), stringResource(R.string.morning_time)) }
-                            IconButton({ savedOpen = true }) { Icon(painterResource(R.drawable.ic_bookmark), stringResource(R.string.saved)) }
+                            IconButton(openTime) { Icon(painterResource(R.drawable.ic_clock), stringResource(R.string.morning_time)) }
+                            IconButton({ setSavedOpen(true) }) { Icon(painterResource(R.drawable.ic_bookmark), stringResource(R.string.saved)) }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
@@ -144,30 +196,22 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 when {
-                    savedOpen -> SavedScreen(state, openLink) { story ->
-                        onAction(Action.Unsave(story))
-                        scope.launch {
-                            snackbar.currentSnackbarData?.dismiss()
-                            val result = snackbar.showSnackbar(resources.getString(R.string.removed), resources.getString(R.string.undo))
-                            if (result == SnackbarResult.ActionPerformed) onAction(Action.Save(story))
-                        }
-                    }
+                    savedOpen -> SavedScreen(state, savedList, open, photo)
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, newsList, openLink, { timeOpen = true }, onAction)
-                            Tab.Models -> ModelsScreen(state, fieldId, { fieldId = it }, openLink, onAction)
+                            Tab.News -> NewsScreen(state, newsList, open, photo, openTime, onAction)
+                            Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
                         }
                     }
                 }
             }
         }
     }
-    if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
 }
 
 /** Keeps lines readable on tablets. */
-val Modifier.readable: Modifier get() = widthIn(max = 640.dp).fillMaxWidth()
+fun Modifier.readable(): Modifier = this.widthIn(max = 640.dp).fillMaxWidth()
 
 /** A full-page message. It scrolls so pull to refresh works and large text fits. */
 @Composable

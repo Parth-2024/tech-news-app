@@ -17,6 +17,7 @@ class NewsRepository @Inject constructor(
     private val dao: NewsDao,
     private val downloads: Downloads,
     private val settings: Settings,
+    private val photos: Photos,
 ) {
     val guide: Flow<ModelGuide?> = dao.guide().map { it?.let(::readGuide) }
     val hasEdition: Flow<Boolean> = dao.editions().map { it.isNotEmpty() }
@@ -44,18 +45,26 @@ class NewsRepository @Inject constructor(
             val edition = readEdition(text)
             dao.putEdition(EditionRow(LocalDate.parse(edition.edition).toString(), text))
             dao.dropOldEditions()
+            photos.warm(edition.stories)
         }
         val guide = attempt {
             val text = downloads.get("models.json")
             readGuide(text)
             dao.putGuide(GuideRow(json = text))
         }
+        saved.first().forEach { photos.keep(it) }
         return news && guide
     }
 
-    suspend fun save(story: Story, at: Long) = dao.save(SavedRow(story.toColumns(), at))
+    suspend fun save(story: Story, at: Long) {
+        dao.save(SavedRow(story.toColumns(), at))
+        photos.keep(story)
+    }
 
-    suspend fun unsave(id: String) = dao.unsave(id)
+    suspend fun unsave(id: String) {
+        dao.unsave(id)
+        photos.drop(id)
+    }
 
     private fun visible(rows: List<EditionRow>, now: ZonedDateTime, time: LocalTime, lastShown: LocalDate?): Edition? {
         val date = RevealClock.newestVisible(rows.map { LocalDate.parse(it.date) }, now, time, lastShown) ?: return null
@@ -76,10 +85,12 @@ class NewsRepository @Inject constructor(
     }
 }
 
-/** Reads an edition and keeps only stories with a safe link. */
+/** Reads an edition and keeps only safe links. */
 fun readEdition(text: String): Edition {
     val edition = FileJson.decodeFromString<Edition>(text)
-    val stories = edition.stories.filter { it.url.startsWith("https://") }
+    val stories = edition.stories.filter { it.url.startsWith("https://") }.map { story ->
+        story.copy(image = story.image?.takeIf { it.startsWith("https://") }, sources = story.sources.filter { it.url.startsWith("https://") })
+    }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
     return edition.copy(stories = stories)
 }
@@ -87,6 +98,8 @@ fun readEdition(text: String): Edition {
 fun readGuide(text: String): ModelGuide =
     FileJson.decodeFromString<ModelGuide>(text).also { require(it.schema == 1 && it.fields.isNotEmpty()) }
 
-private fun Story.toColumns() = StoryColumns(id, headline, summary, why, topic, source, url, publishedAt)
+private fun Story.toColumns() =
+    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources))
 
-private fun StoryColumns.toStory() = Story(id, headline, summary, why, topic, source, url, publishedAt)
+private fun StoryColumns.toStory() =
+    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources))

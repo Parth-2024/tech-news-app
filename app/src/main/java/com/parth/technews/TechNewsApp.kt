@@ -13,6 +13,8 @@ import com.parth.technews.data.Downloads
 import com.parth.technews.data.HttpDownloads
 import com.parth.technews.data.NewsDao
 import com.parth.technews.data.NewsDatabase
+import com.parth.technews.data.PhonePhotos
+import com.parth.technews.data.Photos
 import com.parth.technews.work.DownloadWorker
 import com.parth.technews.work.MorningAlarm
 import dagger.Module
@@ -49,6 +51,8 @@ object AppModule {
         Room.databaseBuilder(context, NewsDatabase::class.java, "news.db").build()
 
     @Provides fun dao(database: NewsDatabase): NewsDao = database.dao()
+
+    @Provides fun photos(phone: PhonePhotos): Photos = phone
 
     @Provides fun downloads(http: HttpDownloads): Downloads = http
 

@@ -42,6 +42,7 @@ private val Dark = darkColorScheme(
 // Material's scale, with firmer headlines and tighter reading text.
 private val Type = Typography().run {
     copy(
+        headlineSmall = headlineSmall.copy(fontWeight = FontWeight.Medium),
         titleLarge = titleLarge.copy(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium),
         bodyLarge = bodyLarge.copy(lineHeight = 23.sp, letterSpacing = 0.1.sp),
     )

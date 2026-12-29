@@ -65,14 +65,14 @@ fun BoxScope.ModelsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
-            LazyRow(Modifier.readable, contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyRow(Modifier.readable(), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(guide.fields, { it.id }) {
                     FilterChip(it.id == field.id, { pickField(it.id) }, { Text(it.name) })
                 }
             }
         }
         item {
-            Card(Modifier.padding(horizontal = 16.dp).readable, MaterialTheme.shapes.large, card, CardDefaults.cardElevation(1.dp)) {
+            Card(Modifier.padding(horizontal = 16.dp).readable(), MaterialTheme.shapes.large, card, CardDefaults.cardElevation(1.dp)) {
                 Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
                     Text(stringResource(R.string.top_for, field.name.lowercase()), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                     Text(field.about, style = MaterialTheme.typography.bodyMedium, color = quiet)
@@ -88,7 +88,7 @@ fun BoxScope.ModelsScreen(
         }
         field.bestOpen?.let { model ->
             item {
-                Card({ detail = model }, Modifier.padding(horizontal = 16.dp).readable, shape = MaterialTheme.shapes.large, colors = card, elevation = CardDefaults.cardElevation(1.dp)) {
+                Card({ detail = model }, Modifier.padding(horizontal = 16.dp).readable(), shape = MaterialTheme.shapes.large, colors = card, elevation = CardDefaults.cardElevation(1.dp)) {
                     Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(R.string.open_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                         Text(model.name, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleMedium)
@@ -99,7 +99,7 @@ fun BoxScope.ModelsScreen(
             }
         }
         item {
-            Column(Modifier.padding(horizontal = 16.dp).readable) {
+            Column(Modifier.padding(horizontal = 16.dp).readable()) {
                 Text(
                     stringResource(R.string.ranking_from, guide.credit.name, dayText(field.rankingDate), guide.credit.license),
                     style = MaterialTheme.typography.bodyMedium, color = quiet,

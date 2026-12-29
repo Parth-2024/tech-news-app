@@ -36,6 +36,12 @@ It runs at 02:17 India time, with a second try at 04:17 that does nothing if the
 - Every field shows the ranking date and a link to Arena.
 - Ruled out: Artificial Analysis' free data (no redistribution) and Gemini's Google Search grounding (results may not be stored or shown to others).
 
+## Changes Parth asked for on 2026-12-29
+- News cards show a photo and the headline only. Tapping one opens a scrollable page with the full summary and links to every source.
+- The job merges feed items about one event and writes up to four paragraphs from what the feeds say. It doesn't send article pages to the AI.
+- Only a photo's address is published. Phones load it from the publisher, with credit. Saving a story keeps its photo on that phone.
+- BBC News and The Guardian were removed as sources, because their robots.txt files refuse AI use.
+
 ## App
 - Kotlin, Compose, Material 3, MVVM, Hilt, Room, DataStore, WorkManager. Minimum Android 8 (API 26).
 - Overnight work downloads the edition. The app reveals it once the chosen time has passed, worked out from the clock, so opening the app is always right even when an alarm is late.

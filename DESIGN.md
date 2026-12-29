@@ -17,21 +17,21 @@ rounded:
 ---
 
 ## Overview
-Look C, "The usual", chosen by Parth on 2026-12-29. Standard Material 3 parts, no photos, and an edition that has an end.
+Look C, "The usual", chosen by Parth on 2026-12-29. Standard Material 3 parts and an edition that has an end.
 
 ## Colors
 Blue marks what is selected, saved or can be pressed. Nothing else is coloured, apart from the one-time welcome card. Light and dark schemes live in `ui/Theme.kt`. Every role is set there, because Material's defaults are purple.
 
 ## Typography
-Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. Summaries are bodyLarge. "Why it matters" is bodyMedium in the quiet ink.
+Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. The story page uses headlineSmall for the headline and bodyLarge for text.
 
 ## Layout
 16 dp page margins and 12 dp between cards. Content is at most 640 dp wide. From 600 dp the bottom bar becomes a rail.
 
 ## Components
-Story card: headline, summary, why it matters, then "Read at <source>", the topic and the bookmark. Details and settings open in bottom sheets.
+Story card: the publisher's photo and the headline, nothing else. Without a photo, the headline alone. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.
 
 ## Do's and Don'ts
 - Say when something is old, missing or not checked.
 - Never show an unknown price as paid or free.
-- Don't add an endless feed, a photo or a second accent colour.
+- Don't add an endless feed or a second accent colour.
