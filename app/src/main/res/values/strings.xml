@@ -37,6 +37,13 @@
     <string name="photo_from">Photo: %s</string>
     <string name="open_story">Read at %s</string>
     <string name="save_story">Save story</string>
+    <string name="listen_now">Listen now</string>
+    <string name="listen_play">Play</string>
+    <string name="listen_pause">Pause</string>
+    <string name="listen_restart">Restart</string>
+    <string name="listen_loading">Loading the recording</string>
+    <string name="listen_failed">Couldn\'t play this story. Check your connection.</string>
+    <string name="listen_about">%1$d:%2$02d, read by an AI voice</string>
     <string name="share_story">Share story</string>
     <string name="removed">Story removed</string>
     <string name="undo">Undo</string>

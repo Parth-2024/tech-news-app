@@ -55,6 +55,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import com.parth.technews.R
+import com.parth.technews.audio.Listening
 import com.parth.technews.data.Edition
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
@@ -150,7 +151,7 @@ fun BoxScope.NewsScreen(
             val cards: LazyListScope.(List<Story>) -> Unit = { some ->
                 items(some, { it.id }) { story ->
                     val saved = story.id in state.savedIds
-                    StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+                    StoryCard(story, saved, state.listening, open, photo, onAction) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
                 }
             }
             if (split) {
@@ -205,7 +206,7 @@ private fun TopicFilter(topics: List<String>, topic: String?, pick: (String?) ->
 }
 
 @Composable
-fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) -> Unit, photo: PhotoModifier, remove: (Story) -> Unit) {
+fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) -> Unit, photo: PhotoModifier, onAction: (Action) -> Unit, remove: (Story) -> Unit) {
     if (state.saved.isEmpty()) {
         if (state.loaded) Message(R.string.saved_empty_title, stringResource(R.string.saved_empty_body))
         return
@@ -214,7 +215,7 @@ fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) ->
         Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        items(state.saved, { it.id }) { story -> StoryCard(story, true, open, photo, Modifier.animateItem()) { remove(story) } }
+        items(state.saved, { it.id }) { story -> StoryCard(story, true, state.listening, open, photo, onAction, Modifier.animateItem()) { remove(story) } }
     }
 }
 
@@ -225,8 +226,10 @@ typealias PhotoModifier = @Composable (Story) -> Modifier
 private fun StoryCard(
     story: Story,
     saved: Boolean,
+    listening: Listening?,
     open: (Story) -> Unit,
     photo: PhotoModifier,
+    onAction: (Action) -> Unit,
     modifier: Modifier = Modifier,
     toggleSaved: () -> Unit,
 ) {
@@ -235,9 +238,12 @@ private fun StoryCard(
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLowest), elevation = CardDefaults.cardElevation(1.dp),
     ) {
         StoryPhoto(story, photo(story))
-        Text(story.headline, Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        val topic = @Composable { modifier: Modifier -> Text(story.topic, modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        // With a recording, the topic makes room for the listening controls.
+        if (story.audio != null) topic(Modifier.padding(16.dp, 12.dp, 16.dp, 0.dp))
+        Text(story.headline, Modifier.padding(16.dp, if (story.audio != null) 4.dp else 16.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
         Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(story.topic, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (story.audio == null) topic(Modifier.weight(1f)) else Box(Modifier.weight(1f)) { ListenControls(story, listening, onAction) }
             ShareButton(story)
             SaveButton(saved, toggleSaved)
         }

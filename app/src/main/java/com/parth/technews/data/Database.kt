@@ -34,6 +34,8 @@ data class StoryColumns(
     val image: String?,
     /** The sources as JSON. */
     @ColumnInfo(defaultValue = "[]") val sources: String,
+    val audio: String?,
+    val audioSeconds: Int?,
 )
 
 /** How many editions stay on the phone. */
@@ -63,7 +65,7 @@ interface NewsDao {
     suspend fun unsave(id: String)
 }
 
-@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 2, autoMigrations = [AutoMigration(1, 2)])
+@Database(entities = [EditionRow::class, GuideRow::class, SavedRow::class], version = 3, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)])
 abstract class NewsDatabase : RoomDatabase() {
     abstract fun dao(): NewsDao
 }

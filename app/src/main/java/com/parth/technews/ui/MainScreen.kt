@@ -79,6 +79,8 @@ fun MainScreen(viewModel: MainViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.couldnt_refresh)
+    val listenFailed = stringResource(R.string.listen_failed)
+    LaunchedEffect(viewModel) { viewModel.listenFailed.collect { snackbar.showSnackbar(listenFailed) } }
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
     LaunchedEffect(state.edition?.edition) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
     MainScreenContent(state, snackbar, viewModel.storyOpened, viewModel::onAction)
@@ -128,7 +130,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
             if (json != null) {
                 val story = remember(json) { FileJson.decodeFromString<Story>(json) }
                 BackHandler { openStory = null }
-                StoryScreen(story, story.id in state.savedIds, snackbar, photo, openLink, { openStory = null }, onAction)
+                StoryScreen(story, story.id in state.savedIds, state.listening, snackbar, photo, openLink, { openStory = null }, onAction)
             } else {
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
@@ -249,7 +251,7 @@ private fun Pages(
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 when {
                     query != null -> SearchScreen(state, query, searchList, open)
-                    savedOpen -> SavedScreen(state, savedList, open, photo) { story ->
+                    savedOpen -> SavedScreen(state, savedList, open, photo, onAction) { story ->
                         onAction(Action.Unsave(story))
                         scope.launch {
                             snackbar.currentSnackbarData?.dismiss()

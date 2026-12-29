@@ -2,6 +2,8 @@ package com.parth.technews.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.parth.technews.audio.Listening
+import com.parth.technews.audio.StoryPlayer
 import com.parth.technews.data.AppUpdate
 import com.parth.technews.data.Edition
 import com.parth.technews.data.ModelGuide
@@ -43,6 +45,8 @@ data class MainState(
     val timeChosen: Boolean = true,
     /** A newer version of the app, unless the reader put it off today. */
     val update: AppUpdate? = null,
+    /** The story being read aloud, or null. */
+    val listening: Listening? = null,
 ) {
     val savedIds: Set<String> = saved.mapTo(HashSet()) { it.id }
 }
@@ -56,6 +60,9 @@ sealed interface Action {
     data class Shown(val edition: Edition) : Action
     data class SetFavourite(val topic: String, val on: Boolean) : Action
     data class OpenStory(val id: String) : Action
+    /** Plays the story, or pauses or resumes it if it's already on. */
+    data class Listen(val story: Story) : Action
+    data object RestartListening : Action
     data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
 }
@@ -65,6 +72,7 @@ class MainViewModel @Inject constructor(
     private val news: NewsRepository,
     private val settings: Settings,
     private val alarm: MorningAlarm,
+    private val player: StoryPlayer,
 ) : ViewModel() {
     private data class Work(val running: Boolean = false, val byUser: Boolean = false, val failed: Boolean = false, val finishedAt: Long = 0)
 
@@ -73,6 +81,8 @@ class MainViewModel @Inject constructor(
 
     /** One item each time a refresh the reader asked for fails. */
     val refreshFailed = failures.receiveAsFlow()
+
+    val listenFailed = player.failed
 
     private val opened = Channel<Story>(Channel.CONFLATED)
 
@@ -87,7 +97,7 @@ class MainViewModel @Inject constructor(
     private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
     private val files = combine(news.guide, update, news.editions) { guide, update, editions -> Triple(guide, update, editions) }
 
-    val state = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites), work ->
+    private val content = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites), work ->
         MainState(
             loaded = true,
             refreshing = work.running && work.byUser,
@@ -103,7 +113,10 @@ class MainViewModel @Inject constructor(
             timeChosen = chosen,
             update = update,
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainState())
+    }
+
+    val state = combine(content, player.listening) { content, listening -> content.copy(listening = listening) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainState())
 
     fun onAction(action: Action) {
         when (action) {
@@ -117,6 +130,8 @@ class MainViewModel @Inject constructor(
             is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
             is Action.SetFavourite -> viewModelScope.launch { settings.setFavourite(action.topic, action.on) }
             is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
+            is Action.Listen -> player.toggle(action.story)
+            Action.RestartListening -> player.restart()
             Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }
         }

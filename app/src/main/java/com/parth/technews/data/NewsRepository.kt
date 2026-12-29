@@ -130,7 +130,10 @@ class NewsRepository @Inject constructor(
 fun readEdition(text: String): Edition {
     val edition = FileJson.decodeFromString<Edition>(text)
     val stories = edition.stories.filter { it.url.startsWith("https://") }.map { story ->
-        story.copy(image = story.image?.takeIf { it.startsWith("https://") }, sources = story.sources.filter { it.url.startsWith("https://") })
+        story.copy(
+            image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.takeIf { it.startsWith(BuildConfig.RELEASES_URL) },
+            sources = story.sources.filter { it.url.startsWith("https://") },
+        )
     }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
     return edition.copy(stories = stories)
@@ -153,7 +156,7 @@ fun readGuide(text: String): ModelGuide =
     FileJson.decodeFromString<ModelGuide>(text).also { require(it.schema == 1 && it.fields.isNotEmpty()) }
 
 private fun Story.toColumns() =
-    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources))
+    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources), audio, audioSeconds)
 
 private fun StoryColumns.toStory() =
-    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources))
+    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources), audio, audioSeconds)

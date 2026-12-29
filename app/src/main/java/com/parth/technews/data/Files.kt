@@ -27,6 +27,9 @@ data class Story(
     /** The publisher's photo, at the publisher's address. */
     val image: String? = null,
     val sources: List<Source> = emptyList(),
+    /** A recording of the story being read aloud, made by an AI voice. */
+    val audio: String? = null,
+    @SerialName("audio_seconds") val audioSeconds: Int? = null,
 ) {
     /** Every article behind this story. Older files name only one. */
     val links: List<Source> get() = sources.ifEmpty { listOf(Source(source, url)) }

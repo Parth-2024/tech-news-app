@@ -3,6 +3,7 @@ package com.parth.technews.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.parth.technews.R
+import com.parth.technews.audio.Listening
 import com.parth.technews.data.Story
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -44,6 +46,7 @@ import java.time.format.DateTimeParseException
 fun StoryScreen(
     story: Story,
     saved: Boolean,
+    listening: Listening?,
     snackbar: SnackbarHostState,
     photo: PhotoModifier,
     openLink: (String) -> Unit,
@@ -78,6 +81,10 @@ fun StoryScreen(
                         if (day == null) story.topic else stringResource(R.string.published, story.topic, dayText(day)),
                         Modifier.padding(top = 8.dp, bottom = 16.dp), style = type.bodyMedium, color = quiet,
                     )
+                    if (story.audio != null) Row(Modifier.padding(bottom = 16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                        ListenControls(story, listening, onAction)
+                        story.audioSeconds?.let { Text(stringResource(R.string.listen_about, it / 60, it % 60), style = type.bodyMedium, color = quiet) }
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         story.summary.split("\n\n").forEach { Text(it, style = type.bodyLarge) }
                     }

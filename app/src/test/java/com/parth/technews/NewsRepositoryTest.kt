@@ -108,6 +108,18 @@ class NewsRepositoryTest {
         assertNull(news.story("gone"))
     }
 
+    @Test fun `a recording must come from the app's own releases`() = runTest {
+        fun story(id: String, audio: String) =
+            """{"id":"$id","headline":"H","summary":"S","why":"W","topic":"AI","source":"A","url":"https://a.com/$id","published_at":"x","audio":"$audio","audio_seconds":61}"""
+        val own = BuildConfig.RELEASES_URL + "download/audio/1.mp3"
+        files["news.json"] = """{"schema":1,"edition":"2026-12-29","stories":[${story("1", own)},${story("2", "https://evil.example/2.mp3")}]}"""
+        val news = repository().apply { refresh() }
+        val stories = news.editions.first().single().stories
+        assertEquals(listOf(own, null), stories.map { it.audio })
+        news.save(stories[0], 1)
+        assertEquals("a saved story keeps its recording", stories[0], news.saved.first().single())
+    }
+
     @Test fun `missed days are fetched and one bad day doesn't stop the rest`() = runTest {
         files["editions/index.json"] = """{"schema":1,"editions":["2026-12-29","2026-12-28","2026-12-27","2026-12-26","2026-12-25"]}"""
         files["editions/2026-12-28.json"] = news("2026-12-28")
