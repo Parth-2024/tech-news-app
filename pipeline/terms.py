@@ -8,7 +8,7 @@ import re
 import sys
 
 from pipeline import gemini
-from pipeline.news import OUT, problem_in, save
+from pipeline.news import OUT, all_stories, problem_in, save
 
 MOST = 5  # a story
 
@@ -88,7 +88,7 @@ def check(answer: dict, stories: list[dict]) -> dict[str, list[dict]]:
 
 def add(edition: dict, ask) -> int:
     """Puts the explanations into [edition] and returns how many there are. A story that was left out can be tried again."""
-    left = [s for s in edition["stories"] if "terms" not in s]
+    left = [s for s in all_stories(edition) if "terms" not in s]
     listing = [{"id": s["id"], "headline": s["headline"], "summary": s["summary"], "why": s["why"]} for s in left]
     checked = check(ask(SYSTEM, json.dumps(listing, ensure_ascii=False), SCHEMA), left)
     if not checked:
@@ -102,7 +102,7 @@ def add(edition: dict, ask) -> int:
 def main() -> None:
     path = OUT / "news.json"
     edition = json.loads(path.read_text(encoding="utf-8"))
-    if all("terms" in s for s in edition["stories"]):
+    if all("terms" in s for s in all_stories(edition)):
         print("this edition is already explained")
         return
     key = os.environ.get("GEMINI_API_KEY", "").strip()

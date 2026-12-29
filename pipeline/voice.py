@@ -14,7 +14,7 @@ import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.news import INDIA, KEPT_DAYS, OUT, save
+from pipeline.news import INDIA, KEPT_DAYS, OUT, all_stories, save
 
 MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 REVISION = "0c0e3051f131929182e2c023b9537f8b1c68adfe"
@@ -64,7 +64,7 @@ def read_edition() -> dict | None:
 def missing(edition: dict | None) -> list[str]:
     if not edition:
         return []
-    return [s["id"] for s in edition["stories"] if not s.get("audio")] + ([] if edition.get("headlines_audio") else [HEADLINES])
+    return [s["id"] for s in all_stories(edition) if not s.get("audio")] + ([] if edition.get("headlines_audio") else [HEADLINES])
 
 
 def load_voice():
@@ -128,7 +128,7 @@ def attach(folder: Path) -> None:
         gh("release", "create", RELEASE, "--prerelease", "--title", "Recordings", "--notes", "Stories read by an AI voice. The app plays these.")
     made = 0
     try:
-        stories = {s["id"]: s for s in edition["stories"]}
+        stories = {s["id"]: s for s in all_stories(edition)}
         for name in wanted:
             file = folder / f"{name}.pcm"
             if not file.exists():
@@ -160,7 +160,7 @@ def main(args: list[str]) -> None:
             print(json.dumps(missing(read_edition())))
         case ["speak", story_id]:
             edition = read_edition()
-            text = headlines(edition) if story_id == HEADLINES else script(next(s for s in edition["stories"] if s["id"] == story_id))
+            text = headlines(edition) if story_id == HEADLINES else script(next(s for s in all_stories(edition) if s["id"] == story_id))
             pcm = speak(text, load_voice())
             if not pcm:
                 raise SystemExit("no usable recording")

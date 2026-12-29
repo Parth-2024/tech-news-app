@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline import gemini
-from pipeline.news import INDIA, OUT, problem_in, save
+from pipeline.news import INDIA, OUT, all_stories, problem_in, save
 
 MOST, FEWEST = 7, 3
 FEWEST_DAYS = 3  # with fewer editions there is no week to look back on
@@ -49,7 +49,7 @@ def read_week(folder: Path, sunday: date) -> list[dict]:
 
 
 def check(answer: dict, editions: list[dict]) -> list[dict]:
-    left = {s["id"]: (e["edition"], s) for e in editions for s in e["stories"]}
+    left = {s["id"]: (e["edition"], s) for e in editions for s in all_stories(e)}
     picks, given = [], answer.get("stories")
     for pick in given if isinstance(given, list) else []:
         if not isinstance(pick, dict):
@@ -72,7 +72,7 @@ def check(answer: dict, editions: list[dict]) -> list[dict]:
 
 def build(sunday: date, editions: list[dict], ask) -> dict:
     listing = [{"id": s["id"], "day": e["edition"], "topic": s["topic"], "headline": s["headline"], "summary": s["summary"], "why": s["why"]}
-               for e in editions for s in e["stories"]]
+               for e in editions for s in all_stories(e)]
     stories = check(ask(SYSTEM, json.dumps(listing, ensure_ascii=False), SCHEMA), editions)
     if len(stories) < FEWEST:
         raise SystemExit(f"only {len(stories)} usable stories; keeping the last recap")

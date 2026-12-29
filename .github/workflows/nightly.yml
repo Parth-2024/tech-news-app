@@ -5,6 +5,9 @@ on:
     # 02:17 in India, and a second try at 04:17 that stops early if the edition exists.
     - cron: "47 20 * * *"
     - cron: "47 22 * * *"
+    # 18:17 in India for the evening update, and a second try at 19:17 in case the first one failed.
+    - cron: "47 12 * * *"
+    - cron: "47 13 * * *"
   workflow_dispatch:
   # Try a change to the job straight away.
   push:
@@ -44,6 +47,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m pipeline.news
+      - name: Evening update
+        id: evening
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m pipeline.evening
       - name: Explain the technical words
         id: terms
         continue-on-error: true
@@ -69,7 +78,7 @@ jobs:
         id: voice
         run: echo "missing=$(python -m pipeline.voice missing)" >> "$GITHUB_OUTPUT"
       - name: Report a failed step
-        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure' || steps.week.outcome == 'failure' || steps.terms.outcome == 'failure'
+        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure' || steps.week.outcome == 'failure' || steps.terms.outcome == 'failure' || steps.evening.outcome == 'failure'
         run: exit 1
 
   # The text is already out, so a slow or failed recording never holds up the news.

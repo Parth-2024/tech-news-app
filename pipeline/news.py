@@ -23,7 +23,7 @@ security incidents, big business and policy decisions, real research results. Sk
 opinion, listicles, sport, general politics and promotion. When several items cover one event, make one story of them.
 Order them by importance.
 
-For each pick:
+""" + (FIELDS := """For each pick:
 - id: copied exactly from the item that covers it best.
 - also: ids of other items about that same event, or an empty list. A similar topic is not the same event.
 - headline: up to 90 characters, plain and specific, in your own words.
@@ -33,7 +33,7 @@ For each pick:
   write one or two sentences and stop. Never add names, numbers, dates, causes or background that are not in them, and
   never mention that details are missing.
 - why: one short sentence on why a reader might care, without new facts.
-- topic: one of the allowed topics."""
+- topic: one of the allowed topics.""")
 
 SCHEMA = {
     "type": "object",
@@ -93,25 +93,37 @@ def check(answer: dict, items: list) -> list[dict]:
     return stories[:MOST]
 
 
-def build(now: datetime, items: list, seen: set[str], ask, photo) -> dict:
-    fresh = [i for i in items if i.id not in seen]
-    listing = [{"id": i.id, "source": i.source, "title": i.title, "text": i.text} for i in fresh]
-    stories = check(ask(SYSTEM, json.dumps(listing, ensure_ascii=False), SCHEMA), fresh)
-    if len(stories) < FEWEST:
-        raise SystemExit(f"only {len(stories)} usable stories from {len(fresh)} items; keeping the last edition")
-    by_id = {i.id: i for i in fresh}
+def add_photos(stories: list[dict], items: list, photo) -> None:
+    by_id = {i.id: i for i in items}
     with ThreadPoolExecutor(8) as pool:
         photos = pool.map(lambda s: next(filter(None, (photo(by_id[i["id"]]) for i in s["sources"])), ""), stories)
         for story, image in zip(stories, photos):
             if image:
                 story["image"] = image
+
+
+def listing(items: list) -> list[dict]:
+    return [{"id": i.id, "source": i.source, "title": i.title, "text": i.text} for i in items]
+
+
+def build(now: datetime, items: list, seen: set[str], ask, photo) -> dict:
+    fresh = [i for i in items if i.id not in seen]
+    stories = check(ask(SYSTEM, json.dumps(listing(fresh), ensure_ascii=False), SCHEMA), fresh)
+    if len(stories) < FEWEST:
+        raise SystemExit(f"only {len(stories)} usable stories from {len(fresh)} items; keeping the last edition")
+    add_photos(stories, fresh, photo)
     return {"schema": 1, "edition": now.astimezone(INDIA).date().isoformat(),
             "generated_at": now.isoformat(timespec="seconds"), "stories": stories}
 
 
+def all_stories(edition: dict) -> list[dict]:
+    """The morning's stories, then the evening update's if there was one."""
+    return edition["stories"] + edition.get("evening", [])
+
+
 def seen_ids(folder: Path) -> set[str]:
     files = sorted(folder.glob("????-??-??.json"))[-7:]
-    stories = [s for f in files for s in json.loads(f.read_text(encoding="utf-8"))["stories"]]
+    stories = [s for f in files for s in all_stories(json.loads(f.read_text(encoding="utf-8")))]
     return {i for s in stories for i in [s["id"], *(o["id"] for o in s.get("sources", []))]}
 
 
@@ -123,9 +135,10 @@ def save(path: Path, data: dict) -> None:
 
 
 def save_index(folder: Path) -> None:
-    """Lists the newest editions, so the app can fetch the days it missed."""
+    """Lists the newest editions, so the app can fetch the days it missed, and which of them got an evening update later."""
     dates = sorted((f.stem for f in folder.glob("????-??-??.json")), reverse=True)[:KEPT_DAYS]
-    save(folder / "index.json", {"schema": 1, "editions": dates})
+    evenings = [d for d in dates if json.loads((folder / f"{d}.json").read_text(encoding="utf-8")).get("evening")]
+    save(folder / "index.json", {"schema": 1, "editions": dates, "evenings": evenings})
 
 
 def main() -> None:
