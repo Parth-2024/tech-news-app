@@ -42,15 +42,21 @@ class NewsRepository @Inject constructor(
             visible(rows, at, time, lastShown)
         }
 
-    /** The edition to announce at [now], with the reader's favourite topics first. */
+    /** The edition to announce at [now], with what the reader follows first. */
     suspend fun editionAt(now: ZonedDateTime): Edition? =
         visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
-            ?.let { it.copy(stories = favouritesFirst(it.stories, settings.favourites.first())) }
+            ?.let { it.copy(stories = yoursFirst(it.stories, settings.favourites.first(), settings.followed.first())) }
 
-    /** The same edition as the News tab, with favourite topics first. Emits only when the widget should change. */
+    /** The stories in [edition] that mention a name the reader follows. */
+    suspend fun mentions(edition: Edition): List<Mention> {
+        val followed = settings.followed.first()
+        return edition.stories.map { Mention(it, it.mentions(followed)) }.filter { it.names.isNotEmpty() }
+    }
+
+    /** The same edition as the News tab, with what the reader follows first. Emits only when the widget should change. */
     fun headlines(now: Flow<ZonedDateTime>): Flow<Headlines> =
-        combine(edition(now), settings.favourites, settings.revealTime, hasEdition) { edition, favourites, time, hasAny ->
-            Headlines(edition?.let { it.copy(stories = favouritesFirst(it.stories, favourites)) }, time.takeIf { edition == null && hasAny })
+        combine(edition(now), settings.favourites, settings.followed, settings.revealTime, hasEdition) { edition, favourites, followed, time, hasAny ->
+            Headlines(edition?.let { it.copy(stories = yoursFirst(it.stories, favourites, followed)) }, time.takeIf { edition == null && hasAny })
         }.distinctUntilChanged()
 
     /** A story in any edition on the phone. */

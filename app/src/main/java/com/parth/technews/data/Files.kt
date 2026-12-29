@@ -90,6 +90,13 @@ data class AiModel(
     /** What using this model costs, such as "ChatGPT Plus, ₹1,999 a month". Null when nobody has checked. */
     val cost: String? = null,
     @SerialName("cost_note") val costNote: String? = null,
+    /** When the job last read the price in [cost] on the maker's page. */
+    @SerialName("price_checked") val priceChecked: String? = null,
+    /** The price before the change on [priceChanged], for a month after it. */
+    @SerialName("price_was") val priceWas: String? = null,
+    @SerialName("price_changed") val priceChanged: String? = null,
+    /** The page shows something else, or couldn't be read for two weeks. */
+    @SerialName("price_unsure") val priceUnsure: Boolean = false,
     /** Places gained since [ModelField.comparedTo], or lost if negative. Null when unknown. */
     val change: Int? = null,
     /** Not in the ranking of [ModelField.comparedTo]. */
@@ -116,9 +123,6 @@ data class AppUpdate(
 
 /** Every topic the nightly job uses, for picking favourites. */
 val AllTopics = listOf("AI", "Security", "Gadgets", "Software", "Business", "Policy", "Science", "Energy", "Other")
-
-/** Stories on the reader's favourite topics first. Otherwise the order stays. */
-fun favouritesFirst(stories: List<Story>, favourites: Set<String>): List<Story> = stories.sortedByDescending { it.topic in favourites }
 
 /** The topics these stories cover, in the order they first appear, with "Other" last. */
 fun topicsOf(stories: List<Story>): List<String> = stories.map { it.topic }.distinct().sortedBy { it == "Other" }

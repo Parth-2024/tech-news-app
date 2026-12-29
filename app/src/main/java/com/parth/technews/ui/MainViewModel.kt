@@ -35,6 +35,8 @@ data class MainState(
     val past: List<Edition> = emptyList(),
     /** Topics whose stories come first. */
     val favourites: Set<String> = emptySet(),
+    /** Names whose stories come before that. */
+    val followed: Set<String> = emptySet(),
     /** Today's edition is due but isn't on the phone. */
     val late: Boolean = false,
     /** An edition is on the phone but its time hasn't come. */
@@ -59,6 +61,8 @@ sealed interface Action {
     data class SetTime(val time: LocalTime) : Action
     data class Shown(val edition: Edition) : Action
     data class SetFavourite(val topic: String, val on: Boolean) : Action
+    data class Follow(val name: String) : Action
+    data class Unfollow(val name: String) : Action
     data class OpenStory(val id: String) : Action
     /** Plays the story, or pauses or resumes it if it's already on. */
     data class Listen(val story: Story) : Action
@@ -95,11 +99,13 @@ class MainViewModel @Inject constructor(
     private val clock = minutes()
 
     private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
-    private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites) { time, chosen, favourites -> Triple(time, chosen, favourites) }
+    private data class Choices(val time: LocalTime, val timeChosen: Boolean, val favourites: Set<String>, val followed: Set<String>)
+
+    private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites, settings.followed, ::Choices)
     private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
     private val files = combine(news.guide, update, news.editions) { guide, update, editions -> Triple(guide, update, editions) }
 
-    private val content = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites), work ->
+    private val content = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites, followed), work ->
         MainState(
             loaded = true,
             refreshing = work.running && work.byUser,
@@ -107,6 +113,7 @@ class MainViewModel @Inject constructor(
             edition = edition,
             past = edition?.let { shown -> editions.filter { it.edition < shown.edition } }.orEmpty(),
             favourites = favourites,
+            followed = followed,
             late = edition != null && now.toLocalTime() >= time && LocalDate.parse(edition.edition) < now.toLocalDate(),
             waiting = edition == null && hasAny,
             saved = saved,
@@ -131,6 +138,8 @@ class MainViewModel @Inject constructor(
             }
             is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
             is Action.SetFavourite -> viewModelScope.launch { settings.setFavourite(action.topic, action.on) }
+            is Action.Follow -> viewModelScope.launch { settings.follow(action.name) }
+            is Action.Unfollow -> viewModelScope.launch { settings.unfollow(action.name) }
             is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
             is Action.Listen -> player.toggle(action.story)
             is Action.ListenToHeadlines -> player.toggle(action.edition)

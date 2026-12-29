@@ -1,15 +1,11 @@
 package com.parth.technews.ui
 
-import android.Manifest
 import android.app.AlarmManager
-import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -50,20 +46,14 @@ import java.time.LocalTime
 fun MorningSheet(time: LocalTime, onAction: (Action) -> Unit, close: () -> Unit) {
     val context = LocalContext.current
     var picking by rememberSaveable { mutableStateOf(false) }
-    var canNotify by remember { mutableStateOf(notificationsOn(context)) }
+    val access = rememberNotificationAccess()
     var exact by remember { mutableStateOf(exactAllowed(context)) }
     // The reader may have just come back from the phone's settings.
     LifecycleResumeEffect(Unit) {
-        canNotify = notificationsOn(context)
         exact = exactAllowed(context)
         onAction(Action.AlarmAccessChanged)
         onPauseOrDispose {}
     }
-    val openNotificationSettings = {
-        context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
-    }
-    // Android stops asking after two refusals, so a refusal opens the settings page instead.
-    val ask = rememberLauncherForActivityResult(RequestPermission()) { granted -> canNotify = granted; if (!granted) openNotificationSettings() }
 
     ModalBottomSheet(close) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp).navigationBarsPadding()) {
@@ -75,14 +65,12 @@ fun MorningSheet(time: LocalTime, onAction: (Action) -> Unit, close: () -> Unit)
             )
             ListItem(
                 { Text(stringResource(R.string.notify_title)) }, colors = colors,
-                supportingContent = { Text(stringResource(if (canNotify) R.string.notify_on else R.string.notify_off)) },
+                supportingContent = { Text(stringResource(if (access.allowed) R.string.notify_on else R.string.notify_off)) },
                 trailingContent = {
-                    if (!canNotify) TextButton({
-                        if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else openNotificationSettings()
-                    }) { Text(stringResource(R.string.allow)) }
+                    if (!access.allowed) TextButton(access.ask) { Text(stringResource(R.string.allow)) }
                 },
             )
-            if (canNotify) ListItem(
+            if (access.allowed) ListItem(
                 { Text(stringResource(R.string.exact_title)) }, colors = colors,
                 supportingContent = { Text(stringResource(if (exact) R.string.exact_on else R.string.exact_off)) },
                 trailingContent = {
@@ -105,8 +93,6 @@ fun MorningSheet(time: LocalTime, onAction: (Action) -> Unit, close: () -> Unit)
         ) { TimePicker(picker) }
     }
 }
-
-private fun notificationsOn(context: Context) = context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
 private fun exactAllowed(context: Context) =
     Build.VERSION.SDK_INT < 31 || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()

@@ -29,6 +29,8 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - Each story can be listened to. An AI voice records it overnight, and the app says so. Saved stories keep their recording.
 - AI Models refresh weekly and show a "last checked" date.
 - One recording a night reads only the headlines. The floating Listen now button plays it.
+- Readers can follow companies and products. Their stories come first, and a separate alert at the reader's time says which names are in the news.
+- Prices are rechecked every night on the makers' own pages. A new price is shown once it was seen on two days. Which plan includes which model is still checked by hand.
 - The voice is Aiden from Qwen3-TTS, a free open model that runs on GitHub, so it has no daily limit.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.
 - Saved stories stay on the phone and work offline.

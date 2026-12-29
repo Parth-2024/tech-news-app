@@ -34,7 +34,7 @@ class DownloadWorker @AssistedInject constructor(
         if (inputData.getBoolean(NOTIFY, false)) {
             val edition = news.editionAt(ZonedDateTime.now())
             if (edition?.edition == LocalDate.now().toString()) {
-                notifier.announce(edition)
+                notifier.announce(edition, news.mentions(edition))
                 return Result.success()
             }
             return if (runAttemptCount < 5) Result.retry() else Result.failure()

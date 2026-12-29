@@ -12,11 +12,13 @@ import androidx.core.app.NotificationCompat
 import com.parth.technews.MainActivity
 import com.parth.technews.R
 import com.parth.technews.data.Edition
+import com.parth.technews.data.Mention
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 class Notifier @Inject constructor(@ApplicationContext private val context: Context) {
-    fun announce(edition: Edition) {
+    /** Says the edition is here, and separately which followed names are in it. */
+    fun announce(edition: Edition, mentions: List<Mention>) {
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -36,9 +38,38 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             .setAutoCancel(true)
             .build()
         manager.notify(1, notification)
+        if (mentions.isNotEmpty()) alert(manager, mentions)
+    }
+
+    private fun alert(manager: NotificationManager, mentions: List<Mention>) {
+        manager.createNotificationChannel(
+            NotificationChannel(FOLLOWED, context.getString(R.string.channel_followed), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        // One story opens straight away. Several are at the top of the News tab.
+        val open = PendingIntent.getActivity(
+            context, 2, MainActivity.open(context, mentions.singleOrNull()?.story?.id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val names = mentions.flatMap { it.names }.distinct()
+        val title = when (names.size) {
+            1 -> context.getString(R.string.followed_one, names[0])
+            2 -> context.getString(R.string.followed_two, names[0], names[1])
+            else -> context.getString(R.string.followed_more, names[0], names[1], names.size - 2)
+        }
+        val lines = NotificationCompat.InboxStyle()
+        mentions.take(6).forEach { lines.addLine(it.story.headline) }
+        val notification = NotificationCompat.Builder(context, FOLLOWED)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(mentions.first().story.headline)
+            .setStyle(if (mentions.size == 1) NotificationCompat.BigTextStyle() else lines)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        manager.notify(2, notification)
     }
 
     private companion object {
         const val CHANNEL = "morning"
+        const val FOLLOWED = "followed"
     }
 }

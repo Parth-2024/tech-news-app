@@ -63,7 +63,7 @@ class MorningReceiver : BroadcastReceiver() {
                 updateWidgets(context)
                 if (rang) {
                     val edition = news.editionAt(ZonedDateTime.now())
-                    if (edition?.edition == LocalDate.now().toString()) notifier.announce(edition)
+                    if (edition?.edition == LocalDate.now().toString()) notifier.announce(edition, news.mentions(edition))
                     else DownloadWorker.announceWhenReady(context)
                 }
             } finally {

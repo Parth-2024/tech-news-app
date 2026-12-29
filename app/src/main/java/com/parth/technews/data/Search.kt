@@ -13,8 +13,11 @@ private val Word = Regex("[\\p{L}\\p{N}]+")
 private val Accents = Regex("\\p{M}+")
 private val SentenceEnd = Regex("(?<=[.!?])\\s+|\\n+")
 
-fun searchWords(text: String): List<String> =
-    Word.findAll(Normalizer.normalize(text, Normalizer.Form.NFD).replace(Accents, "").lowercase(Locale.ROOT)).map { it.value }.toList()
+/** The words of [text] without accents, with their capitals. */
+fun words(text: String): List<String> =
+    Word.findAll(Normalizer.normalize(text, Normalizer.Form.NFD).replace(Accents, "")).map { it.value }.toList()
+
+fun searchWords(text: String): List<String> = words(text.lowercase(Locale.ROOT))
 
 /** Short words must match exactly, or "AI" would find "aim". Longer ones match how a word starts. */
 private fun List<String>.has(wanted: String) = any { if (wanted.length < 3) it == wanted else it.startsWith(wanted) }

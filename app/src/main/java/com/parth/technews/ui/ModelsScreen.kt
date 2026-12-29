@@ -176,6 +176,8 @@ private fun changeText(model: AiModel): String? {
 
 @Composable
 private fun costLine(model: AiModel): String = when {
+    model.cost != null && model.priceUnsure -> stringResource(R.string.cost_line_unsure, model.maker, model.cost)
+    model.cost != null && model.priceWas != null -> stringResource(R.string.cost_line_was, model.maker, model.cost, model.priceWas)
     model.cost != null -> stringResource(R.string.cost_line, model.maker, model.cost)
     model.open -> stringResource(R.string.cost_open, model.maker)
     model.freePlan == true && model.app != null -> stringResource(R.string.cost_free_plan, model.maker, model.app)
@@ -190,6 +192,10 @@ private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> 
             Text(model.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.detail_maker, model.maker), style = MaterialTheme.typography.bodyLarge)
             if (model.cost != null) Text(model.cost, style = MaterialTheme.typography.titleMedium)
+            if (model.priceUnsure) Text(stringResource(R.string.price_unsure), style = MaterialTheme.typography.bodyLarge)
+            else if (model.priceWas != null && model.priceChanged != null) {
+                Text(stringResource(R.string.price_changed, dayText(model.priceChanged), model.priceWas), style = MaterialTheme.typography.bodyLarge)
+            }
             if (model.open) Text(stringResource(R.string.detail_licence, model.license), style = MaterialTheme.typography.bodyLarge)
             Text(
                 when {
@@ -203,7 +209,9 @@ private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> 
             )
             if (model.cost != null && model.plansChecked != null) {
                 Text(
-                    stringResource(R.string.detail_checked, dayText(model.plansChecked)), Modifier.padding(bottom = 8.dp),
+                    if (model.priceChecked == null) stringResource(R.string.detail_checked, dayText(model.plansChecked))
+                    else stringResource(R.string.detail_price_checked, dayText(model.priceChecked), dayText(model.plansChecked)),
+                    Modifier.padding(bottom = 8.dp),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

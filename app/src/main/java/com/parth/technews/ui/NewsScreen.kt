@@ -59,7 +59,10 @@ import com.parth.technews.audio.Listening
 import com.parth.technews.data.Edition
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
-import com.parth.technews.data.favouritesFirst
+import com.parth.technews.data.mentions
+import com.parth.technews.data.place
+import com.parth.technews.data.Place
+import com.parth.technews.data.yoursFirst
 import com.parth.technews.data.topicsOf
 import java.time.LocalDate
 import java.time.LocalTime
@@ -92,14 +95,16 @@ fun BoxScope.NewsScreen(
         }
         return
     }
-    val ordered = remember(edition, state.favourites) { favouritesFirst(edition.stories, state.favourites) }
+    val ordered = remember(edition, state.favourites, state.followed) { yoursFirst(edition.stories, state.favourites, state.followed) }
     val topics = remember(ordered) { topicsOf(ordered) }
     // A refresh can drop the picked topic, so fall back to every story.
     val topic = pickedTopic?.takeIf { it in topics }
     val stories = if (topic == null) ordered else ordered.filter { it.topic == topic }
     // Labels are only worth showing when they split the list.
-    val mine = if (topic == null) stories.count { it.topic in state.favourites } else 0
-    val split = mine in 1..<stories.size
+    val groups = remember(stories, state.favourites, state.followed) {
+        // Under a topic every story has that topic, so only followed names split the list.
+        stories.groupBy { it.place(if (topic == null) state.favourites else emptySet(), state.followed) }.toList()
+    }
     val count = stories.size
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.readable(), verticalAlignment = Alignment.CenterVertically) {
@@ -111,10 +116,11 @@ fun BoxScope.NewsScreen(
                     }
                 }
             }
+            val nothingFollowed = state.favourites.isEmpty() && state.followed.isEmpty()
             IconButton(openTopics, Modifier.padding(end = 4.dp)) {
                 Icon(
-                    painterResource(if (state.favourites.isEmpty()) R.drawable.ic_star else R.drawable.ic_star_filled), stringResource(R.string.favourite_topics),
-                    tint = if (state.favourites.isEmpty()) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                    painterResource(if (nothingFollowed) R.drawable.ic_star else R.drawable.ic_star_filled), stringResource(R.string.follow),
+                    tint = if (nothingFollowed) LocalContentColor.current else MaterialTheme.colorScheme.primary,
                 )
             }
         }
@@ -151,15 +157,15 @@ fun BoxScope.NewsScreen(
             val cards: LazyListScope.(List<Story>) -> Unit = { some ->
                 items(some, { it.id }) { story ->
                     val saved = story.id in state.savedIds
-                    StoryCard(story, saved, state.listening, open, photo, onAction) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+                    StoryCard(story, saved, state.followed, state.listening, open, photo, onAction) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
                 }
             }
-            if (split) {
-                item(key = "mine") { SectionTitle(R.string.your_topics) }
-                cards(stories.take(mine))
-                item(key = "rest") { SectionTitle(R.string.more_news) }
+            for ((place, some) in groups) {
+                if (groups.size > 1) item(key = place.name) {
+                    SectionTitle(when (place) { Place.Followed -> R.string.your_names; Place.Topic -> R.string.your_topics; Place.Rest -> R.string.more_news })
+                }
+                cards(some)
             }
-            cards(if (split) stories.drop(mine) else stories)
             item(key = "end") {
                 Text(
                     when {
@@ -215,7 +221,7 @@ fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) ->
         Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        items(state.saved, { it.id }) { story -> StoryCard(story, true, state.listening, open, photo, onAction, Modifier.animateItem()) { remove(story) } }
+        items(state.saved, { it.id }) { story -> StoryCard(story, true, emptySet(), state.listening, open, photo, onAction, Modifier.animateItem()) { remove(story) } }
     }
 }
 
@@ -226,6 +232,7 @@ typealias PhotoModifier = @Composable (Story) -> Modifier
 private fun StoryCard(
     story: Story,
     saved: Boolean,
+    followed: Set<String>,
     listening: Listening?,
     open: (Story) -> Unit,
     photo: PhotoModifier,
@@ -238,7 +245,9 @@ private fun StoryCard(
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLowest), elevation = CardDefaults.cardElevation(1.dp),
     ) {
         StoryPhoto(story, photo(story))
-        val topic = @Composable { modifier: Modifier -> Text(story.topic, modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        val names = remember(story, followed) { story.mentions(followed) }
+        val label = if (names.isEmpty()) story.topic else stringResource(R.string.topic_and_names, story.topic, names.joinToString())
+        val topic = @Composable { modifier: Modifier -> Text(label, modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         // With a recording, the topic makes room for the listening controls.
         if (story.audio != null) topic(Modifier.padding(16.dp, 12.dp, 16.dp, 0.dp))
         Text(story.headline, Modifier.padding(16.dp, if (story.audio != null) 4.dp else 16.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)

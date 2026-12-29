@@ -29,6 +29,21 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     /** Topics whose stories come first. */
     val favourites: Flow<Set<String>> = store.data.map { it[FAVOURITES].orEmpty() }
 
+    /** Companies and products whose stories come first, before favourite topics. */
+    val followed: Flow<Set<String>> = store.data.map { it[FOLLOWED].orEmpty() }
+
+    /** Follows [name] unless it is followed already, however it was typed. */
+    suspend fun follow(name: String) {
+        store.edit { now ->
+            val names = now[FOLLOWED].orEmpty()
+            if (names.size < MAX_FOLLOWED && names.none { it.equals(name, ignoreCase = true) }) now[FOLLOWED] = names + name
+        }
+    }
+
+    suspend fun unfollow(name: String) {
+        store.edit { it[FOLLOWED] = it[FOLLOWED].orEmpty() - name }
+    }
+
     suspend fun setFavourite(topic: String, on: Boolean) {
         store.edit { it[FAVOURITES] = if (on) it[FAVOURITES].orEmpty() + topic else it[FAVOURITES].orEmpty() - topic }
     }
@@ -55,6 +70,7 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val APP_FILE = stringPreferencesKey("app_file")
         val UPDATE_PUT_OFF = stringPreferencesKey("update_put_off")
         val FAVOURITES = stringSetPreferencesKey("favourite_topics")
+        val FOLLOWED = stringSetPreferencesKey("followed_names")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }

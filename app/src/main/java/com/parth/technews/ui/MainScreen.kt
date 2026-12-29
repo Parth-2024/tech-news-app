@@ -144,7 +144,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
     }
     if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
     if (daysOpen) DaysSheet(state, pastDay, { day = it }) { daysOpen = false }
-    if (topicsOpen) TopicsSheet(state.favourites, onAction) {
+    if (topicsOpen) FollowSheet(state.followed, state.favourites, onAction) {
         topicsOpen = false
         newsList.requestScrollToItem(0)
     }
