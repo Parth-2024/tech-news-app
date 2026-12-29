@@ -1,0 +1,10 @@
+{
+  "chatgpt-go": {"price": "₹399", "url": "https://apps.apple.com/in/app/chatgpt/id6448311069", "find": "ChatGPT Go (₹ ?[\\d,.]+)"},
+  "chatgpt-plus": {"price": "₹1,999", "url": "https://apps.apple.com/in/app/chatgpt/id6448311069", "find": "ChatGPT Plus (₹ ?[\\d,.]+)"},
+  "claude-pro": {"price": "$20", "url": "https://claude.com/pricing", "find": "Pro For everyday work .{0,120}?(\\$[\\d,.]+) if billed monthly"},
+  "claude-max": {"price": "$100", "url": "https://claude.com/pricing", "find": "Max For all-day work (\\$[\\d,.]+) Per month"},
+  "google-plus": {"price": "₹399", "url": "https://gemini.google/in/subscriptions/?hl=en-IN", "find": "Google AI Plus Get .{0,160}?(₹ ?[\\d,.]+) INR ?/ ?month"},
+  "google-pro": {"price": "₹1,950", "url": "https://gemini.google/in/subscriptions/?hl=en-IN", "find": "Google AI Pro Get .{0,160}?(₹ ?[\\d,.]+) INR ?/ ?month"},
+  "google-ultra": {"price": "₹6,500", "url": "https://gemini.google/in/subscriptions/?hl=en-IN", "find": "Google AI Ultra Unlock .{0,160}?(₹ ?[\\d,.]+) INR ?/ ?month"},
+  "dreamina-basic": {"price": "$15", "url": "https://dreamina.capcut.com/pricing/dreamina-price", "find": "Regular US web monthly reference prices .{0,120}?Basic (USD ?[\\d,.]+)"}
+}

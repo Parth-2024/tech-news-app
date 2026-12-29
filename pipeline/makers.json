@@ -1,20 +1,20 @@
 {
   "openai": {"maker": "OpenAI", "app": "ChatGPT", "app_url": "https://chatgpt.com", "plans_url": "https://chatgpt.com/pricing", "free_plan": true, "plans_checked": "2026-12-29", "models": [
     {"match": "GPT-6\\.1 Terra$|GPT-6 Luna$", "access": "free", "cost": "Free in ChatGPT", "cost_note": "ChatGPT's free plan includes this model, with limits at busy times."},
-    {"match": "GPT-6(\\.\\d)? (Astra|Sol)$|GPT-5\\.6 (Sol|Luna)$", "access": "paid", "cost": "ChatGPT Plus, ₹1,999 a month", "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."},
-    {"match": "GPT-Image-", "access": "paid", "cost": "ChatGPT, paid plans from ₹399 a month", "cost_note": "ChatGPT's free plan makes a few images, but OpenAI's price page doesn't say which image model each plan uses. Go, at ₹399 a month, is the cheapest paid plan."}]},
+    {"match": "GPT-6(\\.\\d)? (Astra|Sol)$|GPT-5\\.6 (Sol|Luna)$", "access": "paid", "cost": "ChatGPT Plus, {chatgpt-plus} a month", "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."},
+    {"match": "GPT-Image-", "access": "paid", "cost": "ChatGPT, paid plans from {chatgpt-go} a month", "cost_note": "ChatGPT's free plan makes a few images, but OpenAI's price page doesn't say which image model each plan uses. Go, at {chatgpt-go} a month, is the cheapest paid plan."}]},
   "anthropic": {"maker": "Anthropic", "app": "Claude", "app_url": "https://claude.ai", "plans_url": "https://claude.com/pricing", "free_plan": true, "plans_checked": "2026-12-29", "models": [
     {"match": "Claude Sonnet 5\\.6$", "access": "free", "cost": "Free in Claude", "cost_note": "Claude's free plan includes this model, with limits every 5 hours and every week."},
-    {"match": "Claude Opus 5", "access": "paid", "cost": "Claude Pro, $20 a month", "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."},
-    {"match": "Claude Fable ", "access": "paid", "cost": "Claude Max, $100 a month", "cost_note": "Claude's free plan doesn't include Fable models. Max does. Pro, at $20 a month, can use them for an extra charge."}]},
+    {"match": "Claude Opus 5", "access": "paid", "cost": "Claude Pro, {claude-pro} a month", "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."},
+    {"match": "Claude Fable ", "access": "paid", "cost": "Claude Max, {claude-max} a month", "cost_note": "Claude's free plan doesn't include Fable models. Max does. Pro, at {claude-pro} a month, can use them for an extra charge."}]},
   "google": {"maker": "Google", "app": "Gemini", "app_url": "https://gemini.google.com", "plans_url": "https://one.google.com/about/google-ai-plans/", "free_plan": true, "plans_checked": "2026-12-29", "models": [
-    {"match": "Gemini 4 Carbon$", "access": "paid", "cost": "AI Ultra plan, ₹6,500 a month", "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."},
-    {"match": "Gemini 4 (Neon|Argon)$", "access": "paid", "cost": "AI Pro plan, ₹1,950 a month", "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."},
-    {"match": "Gemini Helium$", "access": "paid", "cost": "AI Plus plan, ₹399 a month", "cost_note": "The free Gemini app doesn't include this model. Plus is the cheapest plan that does."},
-    {"match": "Gemini Omni .*Flash$|Gemini Omni Flash$", "access": "paid", "cost": "AI Plus plan, ₹399 a month", "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."},
+    {"match": "Gemini 4 Carbon$", "access": "paid", "cost": "AI Ultra plan, {google-ultra} a month", "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."},
+    {"match": "Gemini 4 (Neon|Argon)$", "access": "paid", "cost": "AI Pro plan, {google-pro} a month", "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."},
+    {"match": "Gemini Helium$", "access": "paid", "cost": "AI Plus plan, {google-plus} a month", "cost_note": "The free Gemini app doesn't include this model. Plus is the cheapest plan that does."},
+    {"match": "Gemini Omni .*Flash$|Gemini Omni Flash$", "access": "paid", "cost": "AI Plus plan, {google-plus} a month", "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."},
     {"match": "Gemini Nano Banana 3$", "access": "free", "cost": "Free in Gemini", "cost_note": "Gemini makes images with this model without a paid plan, with limits."}]},
   "bytedance": {"maker": "ByteDance", "app": "Dreamina", "app_url": "https://dreamina.capcut.com", "plans_url": "https://dreamina.capcut.com/pricing/dreamina-price", "free_plan": true, "plans_checked": "2026-12-29", "models": [
-    {"match": "Dreamina Seedance |Seedream ", "access": "paid", "cost": "Dreamina, from $15 a month", "cost_note": "Dreamina gives free daily credits, but doesn't promise they cover this model. $15 is its US price."}]},
+    {"match": "Dreamina Seedance |Seedream ", "access": "paid", "cost": "Dreamina, from {dreamina-basic} a month", "cost_note": "Dreamina gives free daily credits, but doesn't promise they cover this model. {dreamina-basic} is its regular US price."}]},
   "meta": {"maker": "Meta", "models": [
     {"match": "Muse (Video|Image) 2$", "access": "free", "cost": "Free in Muse, with a limit", "cost_note": "Meta's Muse app is free up to a usage limit. It isn't in every country yet. Paid plans start at $20 a month.", "app": "Muse", "app_url": "https://muse.ai", "plans_url": "https://www.meta.com/help/subscriptions/1021145227643680/", "free_plan": true, "plans_checked": "2026-12-29"}]},
   "alibaba": {"maker": "Alibaba", "models": [

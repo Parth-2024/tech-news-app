@@ -9,7 +9,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.news import OUT, save
+from pipeline import prices
+from pipeline.news import INDIA, OUT, save
 
 # (id, name shown, Arena board, what the board measures)
 FIELDS = [
@@ -31,7 +32,7 @@ CREDIT = {"name": "Arena leaderboard dataset", "license": "CC BY 4.0",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
 MAX_AGE = timedelta(days=6)
 COMPARE_DAYS = 7  # "what changed" looks back at least this far
-FORMAT = 2  # raise it when the guide gets new fields, so it is rebuilt straight away
+FORMAT = 3  # raise it when the guide gets new fields, so it is rebuilt straight away
 
 
 def fetch(board: str, where: str, split: str = "latest", order: str = '"rank"', offset: int = 0, attempts: int = 6) -> list[dict]:
@@ -112,7 +113,9 @@ def mark_changes(board: str, ranking_date: str, shown: list[dict], get) -> str |
 
 
 def digest(makers: dict) -> str:
-    return hashlib.sha256(json.dumps(makers, sort_keys=True).encode() + f"{NO_FREE}{FORMAT}".encode()).hexdigest()[:12]
+    """Changes when something readers see changes. A price that was checked again and stayed the same doesn't count."""
+    text = re.sub(r'"price_checked": "[^"]*"', "", json.dumps(makers, sort_keys=True))
+    return hashlib.sha256(text.encode() + f"{NO_FREE}{FORMAT}".encode()).hexdigest()[:12]
 
 
 def build(now: datetime, makers: dict, get=fetch) -> dict:
@@ -156,6 +159,7 @@ def is_fresh(path: Path, now: datetime, makers: dict) -> bool:
 def main() -> None:
     now, path = datetime.now(timezone.utc), OUT / "models.json"
     makers = json.loads(Path(__file__).with_name("makers.json").read_text(encoding="utf-8"))
+    makers = prices.update(makers, OUT / "prices.json", now.astimezone(INDIA).date(), save)
     if is_fresh(path, now, makers):
         print("the model guide is less than a week old")
         return
