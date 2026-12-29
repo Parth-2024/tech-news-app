@@ -1,5 +1,6 @@
 import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
@@ -41,6 +42,30 @@ def test_no_open_model_is_allowed_but_an_empty_ranking_is_not():
 
 def test_guide_is_refreshed_weekly(tmp_path):
     path = tmp_path / "models.json"
-    assert not models.is_fresh(path, NOW)
-    path.write_text(json.dumps({"checked_at": NOW.isoformat()}))
-    assert models.is_fresh(path, NOW + timedelta(days=5)) and not models.is_fresh(path, NOW + timedelta(days=7))
+    assert not models.is_fresh(path, NOW, MAKERS)
+    path.write_text(json.dumps({"checked_at": NOW.isoformat(), "makers": models.digest(MAKERS)}))
+    assert models.is_fresh(path, NOW + timedelta(days=5), MAKERS) and not models.is_fresh(path, NOW + timedelta(days=7), MAKERS)
+    assert not models.is_fresh(path, NOW, {}), "changed prices are published straight away"
+
+
+def test_costs_come_only_from_a_matching_rule():
+    makers = {"openai": {"maker": "OpenAI", "app": "ChatGPT", "models": [
+        {"match": "A$", "access": "paid", "cost": "Plus"}, {"match": "B|D", "access": "free", "cost": "Free"}]}}
+    field = models.build(NOW, makers, get)["fields"][0]
+    assert [m.get("cost") for m in field["top"]] == ["Plus", "Free", None]
+    assert [(m["name"], m["rank"]) for m in field["free"]] == [("B", 3)], "one pick for each app"
+    assert "models" not in field["top"][0] and "match" not in field["top"][0]
+
+
+def test_the_real_price_rules():
+    makers = json.loads((Path(models.__file__).with_name("makers.json")).read_text(encoding="utf-8"))
+    def access(maker, name):
+        return models.with_maker({"name": name, "maker_id": maker, "license": "Proprietary"}, makers).get("access")
+    assert access("openai", "GPT-6.3 Astra") == "paid" and access("openai", "GPT-6.1 Terra") == "free"
+    assert access("anthropic", "Claude Sonnet 5.6") == "free" and access("anthropic", "Claude Opus 5.6") == "paid"
+    assert access("google", "Gemini Nano Banana 3") == "free" and access("google", "Gemini Omni 1.2 Flash") == "paid"
+    assert access("openai", "GPT-7") is None, "a new model is never given an old price"
+    for maker in makers.values():
+        for rule in maker.get("models", []):
+            assert rule["cost"] and rule["cost_note"] and rule.get("access") in (None, "free", "paid")
+            assert rule.get("access") != "free" or rule.get("app", maker.get("app"))

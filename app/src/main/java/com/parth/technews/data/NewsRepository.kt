@@ -1,5 +1,6 @@
 package com.parth.technews.data
 
+import com.parth.technews.BuildConfig
 import java.io.IOException
 import java.time.LocalDate
 import java.time.LocalTime
@@ -23,6 +24,10 @@ class NewsRepository @Inject constructor(
     val hasEdition: Flow<Boolean> = dao.editions().map { it.isNotEmpty() }
     val saved: Flow<List<Story>> = dao.saved().map { rows -> rows.map { it.story.toStory() } }
 
+    /** A newer version of the app than [installed], or null. */
+    fun update(installed: Int = BuildConfig.VERSION_CODE): Flow<AppUpdate?> =
+        settings.appFile.map { text -> text?.let(::readUpdate)?.takeIf { it.versionCode > installed } }
+
     /** The edition to show at the moment [now] emits. Null until one has been downloaded and its time has come. */
     fun edition(now: Flow<ZonedDateTime>): Flow<Edition?> =
         combine(dao.editions(), settings.revealTime, settings.lastShown, now) { rows, time, lastShown, at ->
@@ -38,7 +43,7 @@ class NewsRepository @Inject constructor(
         if (last == null || date > last) settings.setLastShown(date)
     }
 
-    /** Fetches both files. One failing doesn't stop the other. Returns false if either failed. */
+    /** Fetches the files. One failing doesn't stop the others. Returns false if the news or the guide failed. */
     suspend fun refresh(): Boolean {
         val news = attempt {
             val text = downloads.get("news.json")
@@ -51,6 +56,10 @@ class NewsRepository @Inject constructor(
             val text = downloads.get("models.json")
             readGuide(text)
             dao.putGuide(GuideRow(json = text))
+        }
+        attempt {
+            val text = downloads.get("app.json")
+            if (readUpdate(text) != null) settings.setAppFile(text)
         }
         saved.first().forEach { photos.keep(it) }
         return news && guide
@@ -93,6 +102,13 @@ fun readEdition(text: String): Edition {
     }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
     return edition.copy(stories = stories)
+}
+
+/** Reads the update file. Null if it is broken or points anywhere but this app's own releases. */
+fun readUpdate(text: String): AppUpdate? = try {
+    FileJson.decodeFromString<AppUpdate>(text).takeIf { it.schema == 1 && it.url.startsWith(BuildConfig.RELEASES_URL) }
+} catch (_: IllegalArgumentException) {
+    null
 }
 
 fun readGuide(text: String): ModelGuide =

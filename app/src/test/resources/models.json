@@ -1,6 +1,7 @@
 {
  "schema": 1,
- "checked_at": "2026-12-28T20:12:37+00:00",
+ "checked_at": "2026-12-29T04:20:24+00:00",
+ "makers": "bed1503b7b9e",
  "credit": {
   "name": "Arena leaderboard dataset",
   "license": "CC BY 4.0",
@@ -11,7 +12,7 @@
    "id": "daily",
    "name": "Daily use",
    "about": "Everyday questions, writing and advice",
-   "ranking_date": "2026-12-24",
+   "ranking_date": "2026-12-28",
    "source_url": "https://arena.ai/leaderboard",
    "top": [
     {
@@ -24,7 +25,10 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "ChatGPT Plus, ₹1,999 a month",
+     "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."
     },
     {
      "name": "Gemini 4 Carbon",
@@ -34,9 +38,12 @@
      "maker": "Google",
      "app": "Gemini",
      "app_url": "https://gemini.google.com",
-     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "plans_url": "https://one.google.com/about/google-ai-plans/",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Google AI Ultra, ₹6,500 a month",
+     "cost_note": "The free Gemini app doesn't include this model. Ultra is the only plan that does."
     },
     {
      "name": "Gemini 4 Argon",
@@ -46,14 +53,35 @@
      "maker": "Google",
      "app": "Gemini",
      "app_url": "https://gemini.google.com",
-     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "plans_url": "https://one.google.com/about/google-ai-plans/",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Google AI Pro, ₹1,950 a month",
+     "cost_note": "The free Gemini app doesn't include this model. Pro is the cheapest plan that does."
     }
    ],
+   "free": [
+    {
+     "name": "Claude Sonnet 5.6",
+     "rank": 48,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in Claude",
+     "cost_note": "Claude's free plan includes this model, with limits every 5 hours and every week."
+    }
+   ],
+   "no_free": null,
    "best_open": {
     "name": "MiMo-V2.6-Pro",
-    "rank": 15,
+    "rank": 16,
     "license": "MIT",
     "open": true,
     "maker": "Xiaomi"
@@ -63,7 +91,7 @@
    "id": "coding",
    "name": "Coding",
    "about": "Building web apps from a description",
-   "ranking_date": "2026-12-23",
+   "ranking_date": "2026-12-28",
    "source_url": "https://arena.ai/leaderboard",
    "top": [
     {
@@ -76,7 +104,10 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "ChatGPT Plus, ₹1,999 a month",
+     "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."
     },
     {
      "name": "Claude Opus 5.6",
@@ -88,7 +119,10 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Pro, $20 a month",
+     "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."
     },
     {
      "name": "Claude Opus 5.5",
@@ -100,12 +134,33 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Pro, $20 a month",
+     "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."
     }
    ],
+   "free": [
+    {
+     "name": "GPT-6.1 Terra",
+     "rank": 23,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in ChatGPT",
+     "cost_note": "ChatGPT's free plan includes this model, with limits at busy times."
+    }
+   ],
+   "no_free": null,
    "best_open": {
     "name": "DeepSeek-V4.1-Flash",
-    "rank": 20,
+    "rank": 21,
     "license": "MIT",
     "open": true,
     "maker": "DeepSeek"
@@ -115,7 +170,7 @@
    "id": "projects",
    "name": "Building projects",
    "about": "Longer jobs where the AI works through many steps",
-   "ranking_date": "2026-12-23",
+   "ranking_date": "2026-12-28",
    "source_url": "https://arena.ai/leaderboard",
    "top": [
     {
@@ -128,7 +183,10 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Max, $100 a month",
+     "cost_note": "Claude's free plan doesn't include Fable models. Max does. Pro, at $20 a month, can use them for an extra charge."
     },
     {
      "name": "GPT-6.3 Astra",
@@ -140,7 +198,10 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "ChatGPT Plus, ₹1,999 a month",
+     "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."
     },
     {
      "name": "Claude Opus 5.5",
@@ -152,9 +213,45 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Pro, $20 a month",
+     "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."
     }
    ],
+   "free": [
+    {
+     "name": "Claude Sonnet 5.6",
+     "rank": 5,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Anthropic",
+     "app": "Claude",
+     "app_url": "https://claude.ai",
+     "plans_url": "https://claude.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in Claude",
+     "cost_note": "Claude's free plan includes this model, with limits every 5 hours and every week."
+    },
+    {
+     "name": "GPT-6.1 Terra",
+     "rank": 17,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in ChatGPT",
+     "cost_note": "ChatGPT's free plan includes this model, with limits at busy times."
+    }
+   ],
+   "no_free": null,
    "best_open": {
     "name": "Kimi K3.1 Pro",
     "rank": 29,
@@ -175,14 +272,20 @@
      "rank": 1,
      "license": "Proprietary",
      "open": false,
-     "maker": "Amazon"
+     "maker": "Amazon",
+     "cost": "No app yet",
+     "cost_note": "Amazon trained this agent to test its web search, which it sells to developers. We found no app that offers the agent itself."
     },
     {
      "name": "Qwen3.8-Max",
      "rank": 2,
      "license": "Proprietary",
      "open": false,
-     "maker": "Alibaba"
+     "maker": "Alibaba",
+     "cost": "Price not confirmed",
+     "cost_note": "Alibaba's Qwen Chat may offer this model, but we couldn't confirm that or what it costs.",
+     "app": "Qwen Chat",
+     "app_url": "https://chat.qwen.ai"
     },
     {
      "name": "GPT-5.6 Sol",
@@ -194,9 +297,30 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "ChatGPT Plus, ₹1,999 a month",
+     "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."
     }
    ],
+   "free": [
+    {
+     "name": "GPT-6 Luna",
+     "rank": 35,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "OpenAI",
+     "app": "ChatGPT",
+     "app_url": "https://chatgpt.com",
+     "plans_url": "https://chatgpt.com/pricing",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in ChatGPT",
+     "cost_note": "ChatGPT's free plan includes this model, with limits at busy times."
+    }
+   ],
+   "no_free": null,
    "best_open": {
     "name": "Diffbot-Small-XL",
     "rank": 44,
@@ -209,7 +333,7 @@
    "id": "documents",
    "name": "Documents",
    "about": "Questions about files you upload",
-   "ranking_date": "2026-12-23",
+   "ranking_date": "2026-12-28",
    "source_url": "https://arena.ai/leaderboard",
    "top": [
     {
@@ -222,7 +346,10 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "ChatGPT Plus, ₹1,999 a month",
+     "cost_note": "ChatGPT's free plan doesn't include this model. Plus is the cheapest plan that does."
     },
     {
      "name": "Claude Fable 5.1",
@@ -234,7 +361,10 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Max, $100 a month",
+     "cost_note": "Claude's free plan doesn't include Fable models. Max does. Pro, at $20 a month, can use them for an extra charge."
     },
     {
      "name": "Claude Opus 5",
@@ -246,12 +376,17 @@
      "app_url": "https://claude.ai",
      "plans_url": "https://claude.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Claude Pro, $20 a month",
+     "cost_note": "Claude's free plan doesn't include Opus models. Pro is the cheapest plan that does."
     }
    ],
+   "free": [],
+   "no_free": "ChatGPT's free plan reads a limited number of files, but the models it uses aren't ranked for this yet.",
    "best_open": {
     "name": "Kimi K3",
-    "rank": 16,
+    "rank": 17,
     "license": "Kimi K3 license",
     "open": true,
     "maker": "Moonshot AI"
@@ -274,7 +409,9 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
     },
     {
      "name": "GPT-Image-2.6 Sunburst",
@@ -286,7 +423,9 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
     },
     {
      "name": "GPT-Image-2.5 Flare",
@@ -298,9 +437,44 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
     }
    ],
+   "free": [
+    {
+     "name": "Muse Image 2",
+     "rank": 7,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Meta",
+     "access": "free",
+     "cost": "Free in Muse, with a limit",
+     "cost_note": "Meta's Muse app is free up to a usage limit. It isn't in every country yet. Paid plans start at $20 a month.",
+     "app": "Muse",
+     "app_url": "https://muse.ai",
+     "plans_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
+    },
+    {
+     "name": "Gemini Nano Banana 3",
+     "rank": 8,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Google",
+     "app": "Gemini",
+     "app_url": "https://gemini.google.com",
+     "plans_url": "https://one.google.com/about/google-ai-plans/",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in Gemini",
+     "cost_note": "Gemini makes images with this model without a paid plan, with limits."
+    }
+   ],
+   "no_free": null,
    "best_open": {
     "name": "Qwen-Image-2.1",
     "rank": 25,
@@ -326,7 +500,9 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
     },
     {
      "name": "GPT-Image-2.5 Flare",
@@ -338,7 +514,9 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
     },
     {
      "name": "GPT-Image-2.6 Sunburst",
@@ -350,9 +528,44 @@
      "app_url": "https://chatgpt.com",
      "plans_url": "https://chatgpt.com/pricing",
      "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "cost": "ChatGPT makes a few images free",
+     "cost_note": "ChatGPT's free plan makes a limited number of images. OpenAI's price page doesn't say which image model it uses. Paid plans start with Plus at ₹1,999 a month."
+    }
+   ],
+   "free": [
+    {
+     "name": "Gemini Nano Banana 3",
+     "rank": 5,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Google",
+     "app": "Gemini",
+     "app_url": "https://gemini.google.com",
+     "plans_url": "https://one.google.com/about/google-ai-plans/",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "free",
+     "cost": "Free in Gemini",
+     "cost_note": "Gemini makes images with this model without a paid plan, with limits."
+    },
+    {
+     "name": "Muse Image 2",
+     "rank": 7,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Meta",
+     "access": "free",
+     "cost": "Free in Muse, with a limit",
+     "cost_note": "Meta's Muse app is free up to a usage limit. It isn't in every country yet. Paid plans start at $20 a month.",
+     "app": "Muse",
+     "app_url": "https://muse.ai",
+     "plans_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+     "free_plan": true,
      "plans_checked": "2026-12-29"
     }
    ],
+   "no_free": null,
    "best_open": {
     "name": "Qwen-Image-2.1",
     "rank": 25,
@@ -373,7 +586,15 @@
      "rank": 1,
      "license": "Proprietary",
      "open": false,
-     "maker": "Meta"
+     "maker": "Meta",
+     "access": "free",
+     "cost": "Free in Muse, with a limit",
+     "cost_note": "Meta's Muse app is free up to a usage limit. It isn't in every country yet. Paid plans start at $20 a month.",
+     "app": "Muse",
+     "app_url": "https://muse.ai",
+     "plans_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+     "free_plan": true,
+     "plans_checked": "2026-12-29"
     },
     {
      "name": "Dreamina Seedance 2.6",
@@ -383,9 +604,11 @@
      "maker": "ByteDance",
      "app": "Dreamina",
      "app_url": "https://dreamina.capcut.com",
-     "plans_url": "https://dreamina.capcut.com/ai-video/free-ai-video-generator-usable-clips-guide-2026",
+     "plans_url": "https://dreamina.capcut.com/pricing/dreamina-price",
      "free_plan": true,
-     "plans_checked": "2026-12-29"
+     "plans_checked": "2026-12-29",
+     "cost": "Dreamina, from $15 a month",
+     "cost_note": "Dreamina gives free daily credits, but doesn't promise they cover this model. $15 is its US price."
     },
     {
      "name": "Gemini Omni 1.2 Flash",
@@ -395,11 +618,32 @@
      "maker": "Google",
      "app": "Gemini",
      "app_url": "https://gemini.google.com",
-     "plans_url": "https://support.google.com/gemini/answer/16275805",
+     "plans_url": "https://one.google.com/about/google-ai-plans/",
+     "free_plan": true,
+     "plans_checked": "2026-12-29",
+     "access": "paid",
+     "cost": "Google AI Plus, ₹399 a month",
+     "cost_note": "Making videos in Gemini needs a paid plan. Plus is the cheapest."
+    }
+   ],
+   "free": [
+    {
+     "name": "Muse Video 2",
+     "rank": 1,
+     "license": "Proprietary",
+     "open": false,
+     "maker": "Meta",
+     "access": "free",
+     "cost": "Free in Muse, with a limit",
+     "cost_note": "Meta's Muse app is free up to a usage limit. It isn't in every country yet. Paid plans start at $20 a month.",
+     "app": "Muse",
+     "app_url": "https://muse.ai",
+     "plans_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
      "free_plan": true,
      "plans_checked": "2026-12-29"
     }
    ],
+   "no_free": null,
    "best_open": {
     "name": "MiniMax H3",
     "rank": 14,

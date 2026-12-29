@@ -20,6 +20,19 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     val timeChosen: Flow<Boolean> = store.data.map { MINUTE in it }
     val lastShown: Flow<LocalDate?> = store.data.map { it[LAST_SHOWN]?.let(LocalDate::parse) }
 
+    /** The last app.json that was downloaded. */
+    val appFile: Flow<String?> = store.data.map { it[APP_FILE] }
+    /** The day the reader put off an update. It is offered again the next day. */
+    val updatePutOff: Flow<LocalDate?> = store.data.map { it[UPDATE_PUT_OFF]?.let(LocalDate::parse) }
+
+    suspend fun setAppFile(text: String) {
+        store.edit { it[APP_FILE] = text }
+    }
+
+    suspend fun putOffUpdate(date: LocalDate) {
+        store.edit { it[UPDATE_PUT_OFF] = date.toString() }
+    }
+
     suspend fun setRevealTime(time: LocalTime) {
         store.edit { it[MINUTE] = time.hour * 60 + time.minute }
     }
@@ -31,6 +44,8 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     private companion object {
         const val DEFAULT_MINUTE = 7 * 60
         val MINUTE = intPreferencesKey("reveal_minute")
+        val APP_FILE = stringPreferencesKey("app_file")
+        val UPDATE_PUT_OFF = stringPreferencesKey("update_put_off")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }

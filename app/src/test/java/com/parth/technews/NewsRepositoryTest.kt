@@ -48,7 +48,25 @@ class NewsRepositoryTest {
         assertTrue(news.refresh())
         val guide = news.guide.first()!!
         assertEquals(8, guide.fields.size)
-        assertTrue(guide.fields.all { it.top.size == 3 })
+        assertTrue(guide.fields.all { it.top.size == 3 && (it.free.isNotEmpty() || it.noFree != null) })
+        assertTrue(guide.fields.flatMap { it.top + it.free }.all { it.cost != null && it.costNote != null })
+    }
+
+    @Test fun `a newer version is offered only from the app's own releases`() = runTest {
+        fun file(code: Int, url: String) = """{"schema":1,"version_code":$code,"version_name":"9.0","url":"$url"}"""
+        val own = BuildConfig.RELEASES_URL + "download/v9.0/tech-news.apk"
+        val news = repository()
+        assertTrue("a missing file is not a failure", news.refresh())
+        assertNull(news.update(5).first())
+        files["app.json"] = file(6, own)
+        news.refresh()
+        assertEquals(own, news.update(5).first()!!.url)
+        assertNull("already installed", news.update(6).first())
+        for (bad in listOf(file(9, "https://evil.example/a.apk"), "<html>")) {
+            files["app.json"] = bad
+            news.refresh()
+            assertEquals("the last good file stays", 6, news.update(5).first()!!.versionCode)
+        }
     }
 
     @Test fun `only https stories are kept`() = runTest {
@@ -66,7 +84,7 @@ class NewsRepositoryTest {
     @Test fun `a broken file changes nothing and the other file still arrives`() = runTest {
         for (bad in listOf("<html>", "{}", news("not a date"), news("2026-12-29", "http://a.com"))) {
             files["news.json"] = bad
-            val news = NewsRepository(FakeDao(), Downloads { files.getValue(it) }, settings(), photos)
+            val news = NewsRepository(FakeDao(), Downloads { files[it] ?: throw IOException("missing") }, settings(), photos)
             assertFalse(news.refresh())
             assertNull(news.editionAt(morning))
             assertNotNull(news.guide.first())

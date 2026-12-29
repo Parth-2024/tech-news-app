@@ -1,0 +1,42 @@
+name: Publish app version
+
+# Runs when a new signed APK and its version.json are pushed to release/.
+on:
+  push:
+    branches: [main]
+    paths: ["release/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the download, then tell the apps about it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=$(jq -re .version_name release/version.json)
+          notes=$(jq -re .notes release/version.json)
+          file="tech-news-$name.apk"
+          cp release/tech-news.apk "$file"
+          gh release view "v$name" >/dev/null 2>&1 || gh release create "v$name" "$file" --title "Tech News $name" --notes "$notes" --target "$GITHUB_SHA"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/v$name/$file"
+          curl -fsSL -o downloaded.apk "$url"
+          cmp downloaded.apk release/tech-news.apk
+          jq --arg url "$url" '{schema: 1, version_code, version_name, url: $url, notes}' release/version.json > public/v1/app.json
+          git add public/v1/app.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Announce version $name"
+          git pull --rebase
+          git push

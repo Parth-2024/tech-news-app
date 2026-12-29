@@ -213,7 +213,7 @@ private fun Pages(
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, newsList, topic, setTopic, open, photo, openTime, onAction)
+                            Tab.News -> NewsScreen(state, newsList, topic, setTopic, open, photo, openTime, openLink, onAction)
                             Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
                         }
                     }

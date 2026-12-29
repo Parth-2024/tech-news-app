@@ -44,6 +44,10 @@
     <string name="keep_time">Keep %s</string>
     <string name="change_time">Change</string>
 
+    <string name="update_title">Version %s is ready</string>
+    <string name="update_body">Your saved stories stay when you install it.</string>
+    <string name="update_later">Not now</string>
+    <string name="update_get">Download</string>
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_body">Tap the bookmark on a story to keep it here. Saved stories work offline.</string>
 
@@ -51,7 +55,10 @@
     <string name="rank_name">%1$d. %2$s</string>
     <string name="cost_free_plan">%1$s. %2$s has a free plan with limits</string>
     <string name="cost_open">%s. Open model, free to run yourself</string>
-    <string name="cost_unknown">%s. Cost not checked</string>
+    <string name="cost_unknown">%s. Price not confirmed</string>
+    <string name="cost_line">%1$s. %2$s</string>
+    <string name="free_title">Best free picks</string>
+    <string name="free_line">%1$s. Ranked %2$d overall</string>
     <string name="open_title">Best open model</string>
     <string name="open_rank">%1$s. Ranked %2$d overall</string>
     <string name="open_body">You can download it and run it yourself without paying the maker. That usually needs a powerful computer, and some licences limit business use.</string>
@@ -63,6 +70,7 @@
     <string name="detail_licence">Licence: %s</string>
     <string name="detail_free_plan">%1$s has a free plan, checked on %2$s. Free plans have limits and may not include this exact model.</string>
     <string name="detail_unknown">The cost of this one hasn\'t been checked yet. Look at the maker\'s site for prices.</string>
+    <string name="detail_checked">Checked on %s. Prices can change and differ by country.</string>
     <string name="open_app">Open %s</string>
     <string name="see_plans">Compare free and paid plans</string>
 

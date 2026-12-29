@@ -69,6 +69,7 @@ fun BoxScope.NewsScreen(
     open: (Story) -> Unit,
     photo: PhotoModifier,
     changeTime: () -> Unit,
+    openLink: (String) -> Unit,
     onAction: (Action) -> Unit,
 ) {
     val edition = state.edition
@@ -107,17 +108,19 @@ fun BoxScope.NewsScreen(
             if (state.late) item(key = "late") {
                 Text(stringResource(R.string.old_edition), Modifier.readable(), style = MaterialTheme.typography.bodyMedium)
             }
-            if (!state.timeChosen) item(key = "welcome") {
-                Card(Modifier.readable(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer), shape = MaterialTheme.shapes.large) {
-                    Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
-                        Text(stringResource(R.string.welcome_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.welcome_body, time), Modifier.padding(top = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyMedium)
-                        Row(Modifier.align(Alignment.End), Arrangement.spacedBy(8.dp)) {
-                            TextButton({ onAction(Action.SetTime(state.time)) }) { Text(stringResource(R.string.keep_time, time)) }
-                            Button(changeTime) { Text(stringResource(R.string.change_time)) }
-                        }
-                    }
+            state.update?.let { update ->
+                item(key = "update") {
+                    Notice(
+                        stringResource(R.string.update_title, update.versionName), update.notes.ifEmpty { stringResource(R.string.update_body) },
+                        stringResource(R.string.update_later), { onAction(Action.PutOffUpdate) }, stringResource(R.string.update_get), { openLink(update.url) },
+                    )
                 }
+            }
+            if (!state.timeChosen) item(key = "welcome") {
+                Notice(
+                    stringResource(R.string.welcome_title), stringResource(R.string.welcome_body, time),
+                    stringResource(R.string.keep_time, time), { onAction(Action.SetTime(state.time)) }, stringResource(R.string.change_time), changeTime,
+                )
             }
             items(stories, { it.id }) { story ->
                 val saved = story.id in state.savedIds
@@ -128,6 +131,21 @@ fun BoxScope.NewsScreen(
                     if (topic == null) stringResource(R.string.end_of_edition, time) else stringResource(R.string.end_of_topic, topic), Modifier.readable().padding(24.dp, 16.dp),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
+            }
+        }
+    }
+}
+
+/** A coloured card with something to decide. */
+@Composable
+private fun Notice(title: String, body: String, later: String, onLater: () -> Unit, main: String, onMain: () -> Unit) {
+    Card(Modifier.readable(), colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer), shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)) {
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+            Text(body, Modifier.padding(top = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.align(Alignment.End), Arrangement.spacedBy(8.dp)) {
+                TextButton(onLater) { Text(later) }
+                Button(onMain) { Text(main) }
             }
         }
     }

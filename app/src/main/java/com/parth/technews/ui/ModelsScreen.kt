@@ -86,6 +86,22 @@ fun BoxScope.ModelsScreen(
                 }
             }
         }
+        if (field.free.isNotEmpty() || field.noFree != null) item {
+            Card(Modifier.padding(horizontal = 16.dp).readable(), MaterialTheme.shapes.large, card, CardDefaults.cardElevation(1.dp)) {
+                Text(
+                    stringResource(R.string.free_title), Modifier.padding(16.dp, 16.dp, 16.dp, if (field.free.isEmpty()) 4.dp else 8.dp).semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                if (field.free.isEmpty()) Text(field.noFree.orEmpty(), Modifier.padding(16.dp, 0.dp, 16.dp, 16.dp), style = MaterialTheme.typography.bodyMedium)
+                field.free.forEachIndexed { index, model ->
+                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                    Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { detail = model }.padding(16.dp, 12.dp)) {
+                        Text(model.name, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.free_line, model.cost.orEmpty(), model.rank), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                    }
+                }
+            }
+        }
         field.bestOpen?.let { model ->
             item {
                 Card({ detail = model }, Modifier.padding(horizontal = 16.dp).readable(), shape = MaterialTheme.shapes.large, colors = card, elevation = CardDefaults.cardElevation(1.dp)) {
@@ -113,6 +129,7 @@ fun BoxScope.ModelsScreen(
 
 @Composable
 private fun costLine(model: AiModel): String = when {
+    model.cost != null -> stringResource(R.string.cost_line, model.maker, model.cost)
     model.open -> stringResource(R.string.cost_open, model.maker)
     model.freePlan == true && model.app != null -> stringResource(R.string.cost_free_plan, model.maker, model.app)
     else -> stringResource(R.string.cost_unknown, model.maker)
@@ -125,9 +142,11 @@ private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> 
         Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp, 0.dp, 24.dp, 24.dp).navigationBarsPadding(), Arrangement.spacedBy(8.dp)) {
             Text(model.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.detail_maker, model.maker), style = MaterialTheme.typography.bodyLarge)
+            if (model.cost != null) Text(model.cost, style = MaterialTheme.typography.titleMedium)
             if (model.open) Text(stringResource(R.string.detail_licence, model.license), style = MaterialTheme.typography.bodyLarge)
             Text(
                 when {
+                    model.costNote != null -> model.costNote
                     model.open -> stringResource(R.string.open_body)
                     model.freePlan == true && model.app != null && model.plansChecked != null ->
                         stringResource(R.string.detail_free_plan, model.app, dayText(model.plansChecked))
@@ -135,6 +154,12 @@ private fun ModelSheet(model: AiModel, openLink: (String) -> Unit, close: () -> 
                 },
                 Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (model.cost != null && model.plansChecked != null) {
+                Text(
+                    stringResource(R.string.detail_checked, dayText(model.plansChecked)), Modifier.padding(bottom = 8.dp),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (model.app != null && model.appUrl != null) {
                 Button({ openLink(model.appUrl) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.open_app, model.app)) }
             }

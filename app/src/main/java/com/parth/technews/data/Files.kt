@@ -46,6 +46,10 @@ data class ModelField(
     @SerialName("source_url") val sourceUrl: String,
     val top: List<AiModel>,
     @SerialName("best_open") val bestOpen: AiModel? = null,
+    /** The best ranked models known to be in an app's free plan. */
+    val free: List<AiModel> = emptyList(),
+    /** Said when [free] is empty. */
+    @SerialName("no_free") val noFree: String? = null,
 )
 
 @Serializable
@@ -61,6 +65,19 @@ data class AiModel(
     /** Null means nobody has checked. Never show that as "paid". */
     @SerialName("free_plan") val freePlan: Boolean? = null,
     @SerialName("plans_checked") val plansChecked: String? = null,
+    /** What using this model costs, such as "ChatGPT Plus, ₹1,999 a month". Null when nobody has checked. */
+    val cost: String? = null,
+    @SerialName("cost_note") val costNote: String? = null,
+)
+
+/** The newest version of this app. [url] is where to download it. */
+@Serializable
+data class AppUpdate(
+    val schema: Int,
+    @SerialName("version_code") val versionCode: Int,
+    @SerialName("version_name") val versionName: String,
+    val url: String,
+    val notes: String = "",
 )
 
 /** The topics these stories cover, in the order they first appear, with "Other" last. */

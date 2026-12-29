@@ -2,6 +2,7 @@ package com.parth.technews.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.parth.technews.data.AppUpdate
 import com.parth.technews.data.Edition
 import com.parth.technews.data.ModelGuide
 import com.parth.technews.data.NewsRepository
@@ -38,6 +39,8 @@ data class MainState(
     val guide: ModelGuide? = null,
     val time: LocalTime = LocalTime.of(7, 0),
     val timeChosen: Boolean = true,
+    /** A newer version of the app, unless the reader put it off today. */
+    val update: AppUpdate? = null,
 ) {
     val savedIds: Set<String> = saved.mapTo(HashSet()) { it.id }
 }
@@ -49,6 +52,7 @@ sealed interface Action {
     data class Unsave(val story: Story) : Action
     data class SetTime(val time: LocalTime) : Action
     data class Shown(val edition: Edition) : Action
+    data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
 }
 
@@ -77,8 +81,10 @@ class MainViewModel @Inject constructor(
 
     private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
     private val choices = combine(settings.revealTime, settings.timeChosen) { time, chosen -> time to chosen }
+    private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
+    private val files = combine(news.guide, update) { guide, update -> guide to update }
 
-    val state = combine(page, news.saved, news.guide, choices, work) { (edition, hasAny, now), saved, guide, (time, chosen), work ->
+    val state = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update), (time, chosen), work ->
         MainState(
             loaded = true,
             refreshing = work.running && work.byUser,
@@ -90,6 +96,7 @@ class MainViewModel @Inject constructor(
             guide = guide,
             time = time,
             timeChosen = chosen,
+            update = update,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainState())
 
@@ -103,6 +110,7 @@ class MainViewModel @Inject constructor(
                 alarm.set()
             }
             is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
+            Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }
         }
     }
