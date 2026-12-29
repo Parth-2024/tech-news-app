@@ -42,6 +42,17 @@
     <string name="headlines_title">Tech headlines</string>
     <string name="listen_play">Play</string>
     <string name="listen_pause">Pause</string>
+    <plurals name="listen_all">
+        <item quantity="one">Play all %1$d stories, %2$d minute</item>
+        <item quantity="other">Play all %1$d stories, %2$d minutes</item>
+    </plurals>
+    <string name="listen_position">Story %1$d of %2$d</string>
+    <string name="open_playing">Open this story</string>
+    <string name="listen_next">Next story</string>
+    <string name="listen_previous">Start again, or previous story</string>
+    <string name="listen_stop">Stop playing</string>
+    <string name="listen_speed">Speed, %s</string>
+    <string name="speed_times">%s×</string>
     <string name="listen_restart">Restart</string>
     <string name="listen_loading">Loading the recording</string>
     <string name="listen_failed">Couldn\'t play this. Check your connection.</string>
@@ -53,6 +64,16 @@
     <string name="end_of_edition">That\'s the whole edition. The next one arrives at %s.</string>
     <string name="end_of_topic">That\'s all the %s news in this edition.</string>
     <string name="end_of_past_day">That\'s the whole edition for this day.</string>
+    <string name="week_title">Your week in tech</string>
+    <string name="week_card">The %1$d biggest stories from %2$s to %3$s, and the AI models that moved.</string>
+    <string name="week_open">Read the recap</string>
+    <string name="week_days">%1$s to %2$s</string>
+    <string name="week_stories">The biggest stories</string>
+    <string name="week_models">AI models that moved</string>
+    <string name="week_moves_body">The best ranked model that moved in each field, if it\'s in the top 10.</string>
+    <string name="week_no_moves">No model in the AI Models tab moved within the top 10.</string>
+    <string name="week_move">%1$s, rank %2$d</string>
+    <string name="week_all_models">See all AI models</string>
     <string name="past_day">Past day</string>
     <string name="past_days">Past days</string>
     <string name="past_body">Each edition stays here for %d days.</string>

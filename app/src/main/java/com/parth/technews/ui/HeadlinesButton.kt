@@ -21,7 +21,7 @@ import com.parth.technews.audio.Listening
 import com.parth.technews.data.Edition
 
 /** Room at the end of a list, so the floating button never hides the last item. */
-val FloatingButtonSpace = 96.dp
+val FloatingButtonSpace = 136.dp
 
 /** Floats above the tabs and reads only the headlines of [edition]. While they are on, it holds play or pause, and restart. */
 @Composable

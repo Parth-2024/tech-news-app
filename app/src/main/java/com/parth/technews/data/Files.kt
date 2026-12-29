@@ -1,5 +1,6 @@
 package com.parth.technews.data
 
+import java.time.LocalDate
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -110,6 +111,20 @@ val ModelField.paidModels: List<AiModel>
 /** Models in the top three that nobody could confirm as paid or free, so the best ranked ones never vanish. */
 val ModelField.unconfirmed: List<AiModel>
     get() = top.filter { it.access == null }
+
+/** The biggest stories from Monday to the Sunday [week], in order. */
+@Serializable
+data class WeekRecap(val schema: Int, val week: String, val stories: List<WeekStory>) {
+    val monday: String get() = LocalDate.parse(week).minusDays(6).toString()
+}
+
+@Serializable
+data class WeekStory(val day: String, val recap: String, val story: Story)
+
+/** The best ranked model in the top 10 that moved in each field, from the ranking a week or more earlier. */
+fun ModelGuide.moves(): List<Pair<ModelField, AiModel>> = fields.mapNotNull { field ->
+    (field.top + field.paid + field.free).filter { it.rank <= 10 && (it.isNew || (it.change ?: 0) != 0) }.minByOrNull { it.rank }?.let { field to it }
+}
 
 /** The newest version of this app. [url] is where to download it. */
 @Serializable

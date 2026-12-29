@@ -31,6 +31,7 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - One recording a night reads only the headlines. The floating Listen now button plays it.
 - Readers can follow companies and products. Their stories come first, and a separate alert at the reader's time says which names are in the news.
 - Prices are rechecked every night on the makers' own pages. A new price is shown once it was seen on two days. Which plan includes which model is still checked by hand.
+- Every Sunday a recap retells the week's 5 to 7 biggest stories from editions already published, with no new sources. A week with fewer than 3 editions gets none. The model rankings refresh on Sundays too, so the recap and the AI Models tab agree.
 - The voice is Aiden from Qwen3-TTS, a free open model that runs on GitHub, so it has no daily limit.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.
 - Saved stories stay on the phone and work offline.

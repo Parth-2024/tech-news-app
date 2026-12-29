@@ -164,7 +164,7 @@ private fun ModelList(title: String, models: List<AiModel>, body: String, open: 
 
 /** "Up 2", "Down 1" or "New". Null when the model hasn't moved or nobody knows. */
 @Composable
-private fun changeText(model: AiModel): String? {
+fun changeText(model: AiModel): String? {
     val change = model.change ?: 0
     return when {
         model.isNew -> stringResource(R.string.change_new)

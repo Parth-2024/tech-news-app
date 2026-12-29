@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pipeline import prices
 from pipeline.news import INDIA, OUT, save
+from pipeline.week import last_sunday
 
 # (id, name shown, Arena board, what the board measures)
 FIELDS = [
@@ -30,7 +31,6 @@ NO_FREE = {
 API = "https://datasets-server.huggingface.co/filter?"
 CREDIT = {"name": "Arena leaderboard dataset", "license": "CC BY 4.0",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
-MAX_AGE = timedelta(days=6)
 COMPARE_DAYS = 7  # "what changed" looks back at least this far
 FORMAT = 3  # raise it when the guide gets new fields, so it is rebuilt straight away
 
@@ -149,11 +149,11 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
 
 
 def is_fresh(path: Path, now: datetime, makers: dict) -> bool:
-    """Under a week old and made with the current makers.json."""
+    """Made since Sunday began in India, with the current makers.json. So the weekly recap has new rankings."""
     if not path.exists():
         return False
     guide = json.loads(path.read_text(encoding="utf-8"))
-    return guide.get("makers") == digest(makers) and now - datetime.fromisoformat(guide["checked_at"]) < MAX_AGE
+    return guide.get("makers") == digest(makers) and datetime.fromisoformat(guide["checked_at"]).astimezone(INDIA).date() >= last_sunday(now.astimezone(INDIA).date())
 
 
 def main() -> None:
@@ -161,7 +161,7 @@ def main() -> None:
     makers = json.loads(Path(__file__).with_name("makers.json").read_text(encoding="utf-8"))
     makers = prices.update(makers, OUT / "prices.json", now.astimezone(INDIA).date(), save)
     if is_fresh(path, now, makers):
-        print("the model guide is less than a week old")
+        print("the model guide is from this week")
         return
     save(path, build(now, makers))
     print("wrote the model guide")

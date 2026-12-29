@@ -10,6 +10,7 @@ import com.parth.technews.data.ModelGuide
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Story
+import com.parth.technews.data.WeekRecap
 import com.parth.technews.data.minutes
 import com.parth.technews.work.MorningAlarm
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,6 +21,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -47,6 +49,10 @@ data class MainState(
     val timeChosen: Boolean = true,
     /** A newer version of the app, unless the reader put it off today. */
     val update: AppUpdate? = null,
+    /** The weekly recap, or null before the first one. */
+    val week: WeekRecap? = null,
+    /** The reader hasn't opened or put away [week]. */
+    val weekNew: Boolean = false,
     /** What is being read aloud, or null. */
     val listening: Listening? = null,
 ) {
@@ -68,6 +74,14 @@ sealed interface Action {
     data class Listen(val story: Story) : Action
     /** The same for only the headlines of [edition]. */
     data class ListenToHeadlines(val edition: Edition) : Action
+    /** Reads [stories] in a row, or pauses or resumes if [key] is already on. */
+    data class ListenToAll(val key: String, val stories: List<Story>) : Action
+    data object PlayOrPause : Action
+    data object NextStory : Action
+    data object PreviousStory : Action
+    data object StopListening : Action
+    data class SetSpeed(val speed: Float) : Action
+    data class WeekSeen(val week: String) : Action
     data object RestartListening : Action
     data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
@@ -99,13 +113,15 @@ class MainViewModel @Inject constructor(
     private val clock = minutes()
 
     private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
-    private data class Choices(val time: LocalTime, val timeChosen: Boolean, val favourites: Set<String>, val followed: Set<String>)
+    private data class Choices(val time: LocalTime, val timeChosen: Boolean, val favourites: Set<String>, val followed: Set<String>, val weekSeen: String?)
 
-    private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites, settings.followed, ::Choices)
+    private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites, settings.followed, settings.weekSeen, ::Choices)
     private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
-    private val files = combine(news.guide, update, news.editions) { guide, update, editions -> Triple(guide, update, editions) }
+    private data class Files(val guide: ModelGuide?, val update: AppUpdate?, val editions: List<Edition>, val week: WeekRecap?)
 
-    private val content = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites, followed), work ->
+    private val files = combine(news.guide, update, news.editions, news.week(clock), ::Files)
+
+    private val content = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions, week), (time, chosen, favourites, followed, weekSeen), work ->
         MainState(
             loaded = true,
             refreshing = work.running && work.byUser,
@@ -121,6 +137,8 @@ class MainViewModel @Inject constructor(
             time = time,
             timeChosen = chosen,
             update = update,
+            week = week,
+            weekNew = week != null && week.week != weekSeen,
         )
     }
 
@@ -143,6 +161,16 @@ class MainViewModel @Inject constructor(
             is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
             is Action.Listen -> player.toggle(action.story)
             is Action.ListenToHeadlines -> player.toggle(action.edition)
+            is Action.ListenToAll -> viewModelScope.launch { player.toggleAll(action.key, action.stories, settings.speed.first()) }
+            Action.PlayOrPause -> player.playOrPause()
+            Action.NextStory -> player.next()
+            Action.PreviousStory -> player.previous()
+            Action.StopListening -> player.stop()
+            is Action.SetSpeed -> {
+                player.setSpeed(action.speed)
+                viewModelScope.launch { settings.setSpeed(action.speed) }
+            }
+            is Action.WeekSeen -> viewModelScope.launch { settings.setWeekSeen(action.week) }
             Action.RestartListening -> player.restart()
             Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }

@@ -107,6 +107,13 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(storyOpened) { storyOpened.collect { openStory = FileJson.encodeToString(it) } }
+    var weekOpen by rememberSaveable { mutableStateOf(false) }
+    val weekList = rememberLazyListState()
+    val openWeek: () -> Unit = {
+        weekList.requestScrollToItem(0)
+        weekOpen = true
+        state.week?.let { onAction(Action.WeekSeen(it.week)) }
+    }
     val latestList = rememberLazyListState()
     val pastList = rememberSaveable(day, saver = LazyListState.Saver) { LazyListState() }
     val newsList = if (pastDay == null) latestList else pastList
@@ -125,10 +132,14 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
     }
 
     SharedTransitionLayout {
-        AnimatedContent(openStory, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
+        AnimatedContent(openStory ?: WEEK.takeIf { weekOpen && state.week != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
             val visibility = this
             val photo: PhotoModifier = { Modifier.sharedElement(rememberSharedContentState(it.id), visibility) }
-            if (json != null) {
+            val week = state.week
+            if (json == WEEK) {
+                BackHandler { weekOpen = false }
+                if (week != null) WeekScreen(week, state.guide, weekList, { openStory = FileJson.encodeToString(it) }, { weekOpen = false; tab = Tab.Models }) { weekOpen = false }
+            } else if (json != null) {
                 val story = remember(json) { FileJson.decodeFromString<Story>(json) }
                 BackHandler { openStory = null }
                 StoryScreen(story, story.id in state.savedIds, state.listening, snackbar, photo, openLink, { openStory = null }, onAction)
@@ -136,19 +147,22 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
                     { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
-                    pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true },
+                    pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true }, openWeek,
                     query, { query = it; searchList.requestScrollToItem(0) }, searchList,
                 )
             }
         }
     }
     if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
-    if (daysOpen) DaysSheet(state, pastDay, { day = it }) { daysOpen = false }
+    if (daysOpen) DaysSheet(state, pastDay, { day = it }, openWeek) { daysOpen = false }
     if (topicsOpen) FollowSheet(state.followed, state.favourites, onAction) {
         topicsOpen = false
         newsList.requestScrollToItem(0)
     }
 }
+
+/** Stands in for a story while the weekly recap is open. */
+private const val WEEK = "week"
 
 /** The two tabs and the saved list. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -175,6 +189,7 @@ private fun Pages(
     toLatest: () -> Unit,
     openDays: () -> Unit,
     openTopics: () -> Unit,
+    openWeek: () -> Unit,
     query: String?,
     setQuery: (String?) -> Unit,
     searchList: LazyListState,
@@ -250,7 +265,11 @@ private fun Pages(
                 }
             },
             snackbarHost = { SnackbarHost(snackbar) },
-            floatingActionButton = { if (spoken != null) HeadlinesButton(spoken, state.listening, onAction) },
+            floatingActionButton = {
+                val queue = state.listening?.queue
+                if (queue != null) { if (!searching) EditionPlayer(state.listening, queue, onAction) }
+                else if (spoken != null) HeadlinesButton(spoken, state.listening, onAction)
+            },
             // In the middle, where it covers neither a card's Listen now nor its share and save buttons.
             floatingActionButtonPosition = FabPosition.Center,
         ) { padding ->
@@ -268,7 +287,7 @@ private fun Pages(
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openTime, openDays, openTopics, openLink, onAction)
+                            Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openTime, openDays, openTopics, openWeek, openLink, onAction)
                             Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
                         }
                     }

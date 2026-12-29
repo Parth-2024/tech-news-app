@@ -27,13 +27,17 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 
 /** What is being read aloud. [id] is a story's id or an edition's headlinesId. */
-data class Listening(val id: String, val playing: Boolean, val loading: Boolean)
+data class Listening(val id: String, val playing: Boolean, val loading: Boolean, val queue: Queue? = null)
 
-/** Starts, pauses and restarts recordings in [ListenService]. One story plays at a time. Call it on the main thread. */
+/** Stories being read in a row. [key] says which ones, and [title] is the headline of the story that is on, number [number]. */
+data class Queue(val key: String, val title: String, val number: Int, val count: Int, val speed: Float)
+
+/** Starts, pauses and restarts recordings in [ListenService]. Plays one recording, or an edition's stories in a row. Call it on the main thread. */
 @Singleton
 class StoryPlayer @Inject constructor(@ApplicationContext private val context: Context) {
     private val now = MutableStateFlow<Listening?>(null)
     private val problems = Channel<Unit>(Channel.CONFLATED)
+    private var queueKey: String? = null
     private var connection: ListenableFuture<MediaController>? = null
 
     val listening: StateFlow<Listening?> = now.asStateFlow()
@@ -41,8 +45,37 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
     /** One item each time a recording can't be played. */
     val failed = problems.receiveAsFlow()
 
-    /** Plays [story], or pauses or resumes it if it's the current one. */
-    fun toggle(story: Story) = toggle(story.id, story.headline, PhonePhotos.recording(context, story), story.image?.toUri())
+    /** Plays [story], or pauses or resumes it if it's the current one. If it's in the row being read, skips to it. */
+    fun toggle(story: Story) {
+        if (queueKey == null || now.value == null) return toggle(story.id, story.headline, PhonePhotos.recording(context, story), story.image?.toUri())
+        if (now.value?.id == story.id) return playOrPause()
+        control { player ->
+            val index = (0 until player.mediaItemCount).find { player.getMediaItemAt(it).mediaId == story.id }
+            if (index == null) start(story.id, story.headline, PhonePhotos.recording(context, story) ?: return@control, story.image?.toUri())
+            else {
+                player.seekToDefaultPosition(index)
+                player.play()
+            }
+        }
+    }
+
+    /** Reads [stories] one after another, or pauses or resumes if [key] is already on. */
+    fun toggleAll(key: String, stories: List<Story>, speed: Float) {
+        if (queueKey == key && now.value != null) return playOrPause()
+        val items = stories.mapNotNull { story -> PhonePhotos.recording(context, story)?.let { item(story.id, story.headline, it, story.image?.toUri()) } }
+        if (items.isNotEmpty()) start(items, key, stories.first().headline, speed)
+    }
+
+    fun playOrPause() = control { if (it.playWhenReady) it.pause() else it.play() }
+
+    fun next() = control { it.seekToNextMediaItem() }
+
+    /** Back to the start of this story, or to the one before if it has only just begun. */
+    fun previous() = control { it.seekToPrevious() }
+
+    fun setSpeed(speed: Float) = control { it.setPlaybackSpeed(speed) }
+
+    fun stop() = control { it.clearMediaItems() }
 
     /** The same for the headlines of [edition]. */
     fun toggle(edition: Edition) =
@@ -50,7 +83,7 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
 
     private fun toggle(id: String, title: String, recording: Uri?, picture: Uri?) {
         if (now.value?.id != id) return start(id, title, recording ?: return, picture)
-        control { if (it.playWhenReady) it.pause() else it.play() }
+        playOrPause()
     }
 
     fun restart() = control {
@@ -58,15 +91,23 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
         it.play()
     }
 
-    private fun start(id: String, title: String, recording: Uri, picture: Uri?) {
-        now.value = Listening(id, playing = true, loading = true)
-        val about = MediaMetadata.Builder().setTitle(title).setArtist(context.getString(R.string.app_name)).setArtworkUri(picture).build()
-        val request = MediaItem.RequestMetadata.Builder().setMediaUri(recording).build()
+    private fun start(id: String, title: String, recording: Uri, picture: Uri?) = start(listOf(item(id, title, recording, picture)), null, title, 1f)
+
+    private fun start(items: List<MediaItem>, key: String?, title: String, speed: Float) {
+        queueKey = key
+        now.value = Listening(items[0].mediaId, playing = true, loading = true, key?.let { Queue(it, title, 1, items.size, speed) })
         control {
-            it.setMediaItem(MediaItem.Builder().setMediaId(id).setMediaMetadata(about).setRequestMetadata(request).build())
+            it.setMediaItems(items)
+            it.setPlaybackSpeed(speed)
             it.prepare()
             it.play()
         }
+    }
+
+    private fun item(id: String, title: String, recording: Uri, picture: Uri?): MediaItem {
+        val about = MediaMetadata.Builder().setTitle(title).setArtist(context.getString(R.string.app_name)).setArtworkUri(picture).build()
+        val request = MediaItem.RequestMetadata.Builder().setMediaUri(recording).build()
+        return MediaItem.Builder().setMediaId(id).setMediaMetadata(about).setRequestMetadata(request).build()
     }
 
     private fun control(command: (MediaController) -> Unit) {
@@ -99,14 +140,18 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
         override fun onEvents(player: Player, events: Player.Events) {
             val item = player.currentMediaItem
             now.value = when {
-                item == null || player.playbackState == Player.STATE_ENDED || player.playerError != null -> null
-                else -> Listening(item.mediaId, player.playWhenReady, player.playbackState != Player.STATE_READY)
+                item == null || player.playbackState == Player.STATE_ENDED || player.playerError?.let(player::canSkip) == false -> null
+                else -> Listening(item.mediaId, player.playWhenReady, player.playbackState != Player.STATE_READY, queueKey?.let {
+                    Queue(it, item.mediaMetadata.title?.toString().orEmpty(), player.currentMediaItemIndex + 1, player.mediaItemCount, player.playbackParameters.speed)
+                })
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            val player = connection?.get()
+            if (player?.canSkip(error) == true) return  // the service goes on with the next story
             fail()
-            connection?.get()?.clearMediaItems()
+            player?.clearMediaItems()
         }
     }
 }

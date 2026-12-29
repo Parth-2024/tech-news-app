@@ -3,6 +3,7 @@ package com.parth.technews.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -26,6 +27,11 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     /** The day the reader put off an update. It is offered again the next day. */
     val updatePutOff: Flow<LocalDate?> = store.data.map { it[UPDATE_PUT_OFF]?.let(LocalDate::parse) }
 
+    /** How fast stories in a row are read, 1 being normal. */
+    val speed: Flow<Float> = store.data.map { it[SPEED] ?: 1f }
+    /** The last weekly recap the reader opened or put away. */
+    val weekSeen: Flow<String?> = store.data.map { it[WEEK_SEEN] }
+
     /** Topics whose stories come first. */
     val favourites: Flow<Set<String>> = store.data.map { it[FAVOURITES].orEmpty() }
 
@@ -46,6 +52,14 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
 
     suspend fun setFavourite(topic: String, on: Boolean) {
         store.edit { it[FAVOURITES] = if (on) it[FAVOURITES].orEmpty() + topic else it[FAVOURITES].orEmpty() - topic }
+    }
+
+    suspend fun setSpeed(speed: Float) {
+        store.edit { it[SPEED] = speed }
+    }
+
+    suspend fun setWeekSeen(week: String) {
+        store.edit { it[WEEK_SEEN] = week }
     }
 
     suspend fun setAppFile(text: String) {
@@ -71,6 +85,8 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val UPDATE_PUT_OFF = stringPreferencesKey("update_put_off")
         val FAVOURITES = stringSetPreferencesKey("favourite_topics")
         val FOLLOWED = stringSetPreferencesKey("followed_names")
+        val SPEED = floatPreferencesKey("listen_speed")
+        val WEEK_SEEN = stringPreferencesKey("week_seen")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }

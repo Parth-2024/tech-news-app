@@ -46,7 +46,8 @@ def test_guide_is_refreshed_weekly(tmp_path):
     path = tmp_path / "models.json"
     assert not models.is_fresh(path, NOW, MAKERS)
     path.write_text(json.dumps({"checked_at": NOW.isoformat(), "makers": models.digest(MAKERS)}))
-    assert models.is_fresh(path, NOW + timedelta(days=5), MAKERS) and not models.is_fresh(path, NOW + timedelta(days=7), MAKERS)
+    assert models.is_fresh(path, NOW + timedelta(days=4), MAKERS), "Tuesday to Saturday"
+    assert not models.is_fresh(path, NOW + timedelta(days=5), MAKERS), "Sunday, before the weekly recap"
     assert not models.is_fresh(path, NOW, {}), "changed prices are published straight away"
 
 

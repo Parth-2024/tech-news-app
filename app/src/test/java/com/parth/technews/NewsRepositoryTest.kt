@@ -16,6 +16,7 @@ import com.parth.technews.data.Source
 import com.parth.technews.data.Story
 import com.parth.technews.data.paidModels
 import com.parth.technews.data.unconfirmed
+import com.parth.technews.data.moves
 import com.parth.technews.data.readEdition
 import java.io.IOException
 import java.time.LocalTime
@@ -228,6 +229,50 @@ class NewsRepositoryTest {
         assertEquals(listOf(story), news.saved.first())
     }
 
+    private fun week(url: String = "https://a.com/1") = """{"schema":1,"week":"2026-12-27","stories":[{"day":"2026-12-26","recap":"R","story":
+        {"id":"1","headline":"H","summary":"S","why":"W","topic":"AI","source":"A","url":"$url","published_at":"x"}}]}"""
+
+    @Test fun `the weekly recap waits for the reader's time on Sunday`() = runTest {
+        files["week.json"] = week()
+        val news = repository()
+        val now = MutableStateFlow(ZonedDateTime.parse("2026-12-27T06:59:00+05:30[Asia/Kolkata]"))
+        assertNull("nothing downloaded", news.week(now).first())
+        assertTrue(news.refresh())
+        assertNull(news.week(now).first())
+        now.value = now.value.plusMinutes(1)
+        assertEquals("2026-12-21", news.week(now).first()!!.monday)
+    }
+
+    @Test fun `a recap story gets the recording made after the recap`() = runTest {
+        val own = BuildConfig.RELEASES_URL + "download/audio/1.mp3"
+        files["week.json"] = week()
+        files["news.json"] = news("2026-12-29").replaceFirst(""""id":"1"""", """"id":"1","audio":"$own"""")
+        val news = repository().apply { refresh() }
+        assertEquals(own, news.week(MutableStateFlow(morning)).first()!!.stories.single().story.audio)
+    }
+
+    @Test fun `a missing or broken recap changes nothing else`() = runTest {
+        val news = repository()
+        assertTrue("no recap has been made yet", news.refresh())
+        for (bad in listOf("<html>", week("javascript:alert(1)"), week().replace("2026-12-27", "soon"))) {
+            files["week.json"] = bad
+            assertTrue(news.refresh())
+            assertNull(news.week(MutableStateFlow(morning)).first())
+        }
+        assertNotNull(news.guide.first())
+    }
+
+    @Test fun `each field names its best ranked model that moved`() = runTest {
+        val news = repository().apply { refresh() }
+        val guide = news.guide.first()!!
+        val field = guide.fields.first()
+        fun model(name: String, rank: Int, change: Int? = null, isNew: Boolean = false) = field.top[0].copy(name = name, rank = rank, change = change, isNew = isNew)
+        val still = field.copy(top = listOf(model("a", 1, 0), model("b", 2)), paid = emptyList(), free = emptyList())
+        val moved = still.copy(paid = listOf(model("c", 5, isNew = true), model("d", 4, -2)))
+        val low = still.copy(free = listOf(model("e", 11, isNew = true)))
+        assertEquals(listOf("d"), guide.copy(fields = listOf(still, moved, low)).moves().map { it.second.name })
+    }
+
     @Test fun `an older story still links to its source`() = runTest {
         val news = repository().apply { refresh() }
         assertEquals(listOf(Source("A", "https://a.com/1")), news.editionAt(morning)!!.stories.first().links)
@@ -249,7 +294,9 @@ private class FakeDao : NewsDao {
     override suspend fun putEdition(row: EditionRow) = editions.update { it + (row.date to row) }
     override suspend fun dropOldEditions() = Unit
     override fun guide() = guide
-    override suspend fun putGuide(row: GuideRow) { guide.value = row.json }
+    private val week = MutableStateFlow<String?>(null)
+    override fun week() = week
+    override suspend fun putGuide(row: GuideRow) { (if (row.key == 0) guide else week).value = row.json }
     override fun saved() = saved.map { all -> all.values.sortedByDescending { it.savedAt } }
     override suspend fun save(row: SavedRow) = saved.update { it + (row.story.id to row) }
     override suspend fun addRecording(id: String, audio: String, seconds: Int?) =

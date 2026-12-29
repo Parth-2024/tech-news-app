@@ -81,6 +81,7 @@ fun BoxScope.NewsScreen(
     changeTime: () -> Unit,
     openDays: () -> Unit,
     openTopics: () -> Unit,
+    openWeek: () -> Unit,
     openLink: (String) -> Unit,
     onAction: (Action) -> Unit,
 ) {
@@ -135,6 +136,17 @@ fun BoxScope.NewsScreen(
                         Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     TextButton(openDays) { Text(stringResource(R.string.past_days)) }
+                }
+            }
+            item(key = "play") {
+                Box(Modifier.readable()) { PlayAllButton("${edition.edition}/${topic.orEmpty()}", stories, state.listening, onAction) }
+            }
+            if (pastDay == null && state.weekNew) state.week?.let { week ->
+                item(key = "week") {
+                    Notice(
+                        stringResource(R.string.week_title), stringResource(R.string.week_card, week.stories.size, dayText(week.monday), dayText(week.week)),
+                        stringResource(R.string.update_later), { onAction(Action.WeekSeen(week.week)) }, stringResource(R.string.week_open), openWeek,
+                    )
                 }
             }
             if (pastDay == null && state.late) item(key = "late") {
@@ -218,7 +230,7 @@ fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) ->
         return
     }
     LazyColumn(
-        Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
+        Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, if (state.listening?.queue == null) 24.dp else FloatingButtonSpace),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         items(state.saved, { it.id }) { story -> StoryCard(story, true, emptySet(), state.listening, open, photo, onAction, Modifier.animateItem()) { remove(story) } }

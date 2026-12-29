@@ -1,6 +1,7 @@
 package com.parth.technews.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -56,9 +57,17 @@ import com.parth.technews.data.cleanName
 
 /** Picks the latest edition or a past one. [pick] gets null for the latest. */
 @Composable
-fun DaysSheet(state: MainState, pastDay: Edition?, pick: (String?) -> Unit, close: () -> Unit) {
+fun DaysSheet(state: MainState, pastDay: Edition?, pick: (String?) -> Unit, openWeek: () -> Unit, close: () -> Unit) {
     val body = if (state.past.isEmpty()) stringResource(R.string.past_none, KEPT_DAYS) else stringResource(R.string.past_body, KEPT_DAYS)
     Sheet(stringResource(R.string.past_days), body, close) {
+        state.week?.let { week ->
+            ListItem(
+                { Text(stringResource(R.string.week_title)) }, Modifier.clickable { openWeek(); close() },
+                supportingContent = { Text(stringResource(R.string.week_days, dayText(week.monday), dayText(week.week))) },
+                leadingContent = { Icon(painterResource(R.drawable.ic_news), null, Modifier.size(20.dp)) },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            )
+        }
         for (edition in listOfNotNull(state.edition) + state.past) {
             val latest = edition === state.edition
             val selected = if (pastDay == null) latest else edition.edition == pastDay.edition

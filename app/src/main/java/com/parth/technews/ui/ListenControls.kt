@@ -43,6 +43,12 @@ fun ListenControls(story: Story, listening: Listening?, onAction: (Action) -> Un
 /** Play or pause, and restart. */
 @Composable
 fun PlayButtons(on: Listening, toggle: () -> Unit, onAction: (Action) -> Unit) {
+    PlayButton(on, toggle)
+    IconButton({ onAction(Action.RestartListening) }) { Icon(painterResource(R.drawable.ic_restart), stringResource(R.string.listen_restart)) }
+}
+
+@Composable
+fun PlayButton(on: Listening, toggle: () -> Unit) {
     FilledTonalIconButton(toggle) {
         if (on.playing && on.loading) {
             val loading = stringResource(R.string.listen_loading)
@@ -51,5 +57,4 @@ fun PlayButtons(on: Listening, toggle: () -> Unit, onAction: (Action) -> Unit) {
             Icon(painterResource(if (on.playing) R.drawable.ic_pause else R.drawable.ic_play), stringResource(if (on.playing) R.string.listen_pause else R.string.listen_play))
         }
     }
-    IconButton({ onAction(Action.RestartListening) }) { Icon(painterResource(R.drawable.ic_restart), stringResource(R.string.listen_restart)) }
 }

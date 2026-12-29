@@ -38,6 +38,9 @@ data class StoryColumns(
     val audioSeconds: Int?,
 )
 
+/** The [GuideRow.key] of the weekly recap. */
+const val WEEK_KEY = 1
+
 /** How many editions stay on the phone. */
 const val KEPT_DAYS = 14
 
@@ -55,6 +58,10 @@ interface NewsDao {
     fun guide(): Flow<String?>
 
     @Upsert suspend fun putGuide(row: GuideRow)
+
+    /** The weekly recap, next to the guide. */
+    @Query("SELECT json FROM guide WHERE `key` = $WEEK_KEY")
+    fun week(): Flow<String?>
 
     @Query("SELECT * FROM saved ORDER BY savedAt DESC")
     fun saved(): Flow<List<SavedRow>>

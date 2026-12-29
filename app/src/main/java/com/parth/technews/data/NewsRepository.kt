@@ -42,6 +42,15 @@ class NewsRepository @Inject constructor(
             visible(rows, at, time, lastShown)
         }
 
+    /** The newest weekly recap, once its Sunday's time has come. */
+    fun week(now: Flow<ZonedDateTime>): Flow<WeekRecap?> =
+        combine(dao.week().map { it?.let(::readWeek) }, editions, settings.revealTime, settings.lastShown, now) { week, editions, time, lastShown, at ->
+            if (week == null || RevealClock.newestVisible(listOf(LocalDate.parse(week.week)), at, time, lastShown) == null) return@combine null
+            // The recap is written before Sunday's stories are recorded, so take the edition's own copy.
+            val here = editions.flatMap { it.stories }.associateBy { it.id }
+            week.copy(stories = week.stories.map { it.copy(story = here[it.story.id] ?: it.story) })
+        }.distinctUntilChanged()
+
     /** The edition to announce at [now], with what the reader follows first. */
     suspend fun editionAt(now: ZonedDateTime): Edition? =
         visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
@@ -84,6 +93,11 @@ class NewsRepository @Inject constructor(
             val text = downloads.get("models.json")
             readGuide(text)
             dao.putGuide(GuideRow(json = text))
+        }
+        attempt {
+            val text = downloads.get("week.json")
+            readWeek(text)
+            dao.putGuide(GuideRow(WEEK_KEY, text))
         }
         attempt {
             val text = downloads.get("app.json")
@@ -138,14 +152,23 @@ class NewsRepository @Inject constructor(
 /** Reads an edition and keeps only safe links. */
 fun readEdition(text: String): Edition {
     val edition = FileJson.decodeFromString<Edition>(text)
-    val stories = edition.stories.filter { it.url.startsWith("https://") }.map { story ->
-        story.copy(
-            image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.let(::ownRecording),
-            sources = story.sources.filter { it.url.startsWith("https://") },
-        )
-    }
+    val stories = edition.stories.mapNotNull(::safe)
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
     return edition.copy(stories = stories, headlinesAudio = edition.headlinesAudio?.let(::ownRecording))
+}
+
+/** The story with only safe links, or null if its own link isn't. */
+private fun safe(story: Story): Story? = if (!story.url.startsWith("https://")) null else story.copy(
+    image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.let(::ownRecording),
+    sources = story.sources.filter { it.url.startsWith("https://") },
+)
+
+fun readWeek(text: String): WeekRecap {
+    val week = FileJson.decodeFromString<WeekRecap>(text)
+    LocalDate.parse(week.week)
+    val stories = week.stories.mapNotNull { pick -> safe(pick.story)?.let { pick.copy(story = it) } }
+    require(week.schema == 1 && stories.isNotEmpty()) { "not a recap this app can read" }
+    return week.copy(stories = stories)
 }
 
 private fun ownRecording(url: String): String? = url.takeIf { it.startsWith(BuildConfig.RELEASES_URL) }

@@ -51,6 +51,14 @@ def numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text)}
 
 
+def problem_in(written: str, source: str) -> str:
+    """Why this text can't be published, or an empty string."""
+    if re.search(r"https?://|www\.|<[a-z/]", written, re.I):
+        return "contains a link or markup"
+    extra = numbers(written) - numbers(source)
+    return f"numbers not in the source: {sorted(extra)}" if extra else ""
+
+
 def problem(story: dict, group: list) -> str:
     """Why this story can't be published, or an empty string."""
     if not group:
@@ -60,11 +68,7 @@ def problem(story: dict, group: list) -> str:
         return "missing text"
     if len(fields[0]) > 140 or len(fields[1]) > 3000 or len(fields[2]) > 300:
         return "too long"
-    written = " ".join(fields)
-    if re.search(r"https?://|www\.|<[a-z/]", written, re.I):
-        return "contains a link or markup"
-    extra = numbers(written) - numbers(" ".join(f"{i.title} {i.text}" for i in group))
-    return f"numbers not in the source: {sorted(extra)}" if extra else ""
+    return problem_in(" ".join(fields), " ".join(f"{i.title} {i.text}" for i in group))
 
 
 def check(answer: dict, items: list) -> list[dict]:

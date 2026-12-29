@@ -41,6 +41,10 @@ What changed: under the rank, "Up 2", "Down 1" or "New" in plain ink. No mark me
 
 Prices: after a change, the cost line ends with "Was ₹1,999." for a month. When a page shows something the check can't trust, it ends with "This price may have changed." The model sheet says when the price and the plan's contents were each checked.
 
+Playing everything: an outlined "Play all 14 stories, 13 minutes" under the date plays what the list shows, in its order. While it plays, a bar floats above the tabs in place of the headlines button: which story is on (tap to open it), speed, back, pause, next, and a cross to stop. Speed is remembered, and applies only here.
+
+Weekly recap: "Your week in tech" is a page of its own, numbered because the order means importance, without photos. A card on News offers it until it is opened or put away. After that it is the first row in Past days.
+
 Search: a magnifier in the News top bar opens a page with the field in the bar. Results are text rows grouped by day, with the matching sentence when the headline lacks the word. Older saved stories come last.
 
 Home screen widget: text only, on the app's ground colour. The app name and date stay at the top, and every headline in the edition scrolls below with its topic. It shows the same edition as the News tab, in the same order, and never before the reader's time. A headline opens its story. Anywhere else opens the app.
