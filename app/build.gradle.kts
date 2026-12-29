@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,6 +9,10 @@ plugins {
     alias(libs.plugins.room)
 }
 
+// The permanent key stays outside this public repo. Without it, release builds are left unsigned.
+val signingFolder = File(System.getProperty("user.home"), "tech-news-signing")
+val signingFile = File(signingFolder, "signing.properties")
+
 android {
     namespace = "com.parth.technews"
     compileSdk = 36
@@ -14,18 +20,26 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.3.1"
         buildConfigField("String", "FILES_URL", "\"https://raw.githubusercontent.com/Parth-2024/tech-news-app/main/public/v1/\"")
     }
     buildFeatures {
         compose = true
         buildConfig = true
     }
+    signingConfigs {
+        if (signingFile.exists()) create("permanent") {
+            val signing = Properties().apply { signingFile.inputStream().use { load(it) } }
+            storeFile = File(signingFolder, signing.getProperty("storeFile"))
+            keyAlias = signing.getProperty("keyAlias")
+            storePassword = signing.getProperty("password")
+            keyPassword = signing.getProperty("password")
+        }
+    }
     buildTypes {
         release {
-            // Test key for now. The app needs its own key before it is shared widely.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("permanent")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
