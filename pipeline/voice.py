@@ -1,32 +1,29 @@
-"""Record today's stories being read aloud. Run after pipeline.news: python -m pipeline.voice
+"""Record today's stories being read aloud, after the edition is out. The nightly workflow runs these in turn:
 
+python -m pipeline.voice missing    prints the ids of the stories that have no recording
+python -m pipeline.voice speak ID   reads one story aloud into recordings/ID.pcm (slow, so one machine per story)
+python -m pipeline.voice attach     publishes what is in recordings/ and links it from the edition
+
+The voice is Aiden from Qwen3-TTS (Apache 2.0). It runs on the job's own machine, so it has no daily limit.
 The recordings go on the "audio" release, not into git, which would keep every one of them forever."""
-import base64
 import json
 import os
 import subprocess
 import sys
 import tempfile
-import time
-import urllib.error
-import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.gemini import URL
 from pipeline.news import INDIA, KEPT_DAYS, OUT, save
 
-VOICE = "Kore"
-STYLE = "calm, warm newsreader at a natural pace"
-# Each has its own free allowance of 10 recordings a day (checked 2026-12-29). An edition has up to 15 stories.
-MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
-GAP = 21  # seconds between requests, for the free limit per minute
+MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+REVISION = "0c0e3051f131929182e2c023b9537f8b1c68adfe"
+VOICE = "Aiden"
+STYLE = "Calm, warm newsreader at a natural pace."
+PAUSE = 0.45  # seconds between paragraphs
 RATE = 24_000  # samples a second, 2 bytes each
 RELEASE = "audio"
-
-
-class Unavailable(Exception):
-    """This model can't record any more for now."""
+FOLDER = Path("recordings")
 
 
 def script(story: dict) -> str:
@@ -41,49 +38,49 @@ def plausible(text: str, pcm: bytes) -> bool:
     return seconds > 0 and 8 <= len(text) / seconds <= 25
 
 
-def record(text: str, model: str, key: str) -> bytes:
-    """The raw sound. Raises Unavailable if the model is out of its allowance or down."""
-    body = {
-        "model": model, "store": False,
-        "input": [{"type": "user_input", "content": [
-            {"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": STYLE}]}]}],
-        "response_format": {"type": "audio", "mime_type": "audio/l16", "sample_rate": RATE},
-        "generation_config": {"speech_config": [{"voice": VOICE}]},
-    }
-    request = urllib.request.Request(URL, json.dumps(body).encode(), {"x-goog-api-key": key, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=240) as response:
-            answer = json.load(response)
-    except urllib.error.HTTPError as error:
-        raise Unavailable(f"HTTP {error.code}: {error.read(300).decode(errors='replace')}") from error
-    except (OSError, ValueError) as error:
-        raise Unavailable(f"{type(error).__name__}: {error}") from error
-    parts = [p["data"] for s in answer.get("steps", []) if s.get("type") == "model_output"
-             for p in s.get("content", []) if p.get("type") == "audio" and p.get("data")]
-    return base64.b64decode(parts[-1]) if parts else b""
+def today() -> date:
+    return datetime.now(timezone.utc).astimezone(INDIA).date()
 
 
-def record_all(stories: list[dict], keep, speak, wait=time.sleep) -> int:
-    """Records every story that has no recording yet. [keep] stores one and returns its address."""
-    models, made = list(MODELS), 0
-    for story in [s for s in stories if not s.get("audio")]:
-        text = script(story)
-        while models:
-            try:
-                pcm = speak(text, models[0])
-            except Unavailable as error:
-                print(f"{models[0]}: {error}", file=sys.stderr)
-                models.pop(0)
-                continue
-            wait(GAP)
-            if plausible(text, pcm):
-                story["audio"] = keep(story["id"], pcm)
-                story["audio_seconds"] = round(len(pcm) / 2 / RATE)
-                made += 1
-            else:
-                print(f"{story['id']}: the recording has the wrong length", file=sys.stderr)
-            break
-    return made
+def edition_path() -> Path:
+    return OUT / "editions" / f"{today()}.json"
+
+
+def read_edition() -> dict | None:
+    path = edition_path()
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def missing(edition: dict | None) -> list[str]:
+    return [s["id"] for s in edition["stories"] if not s.get("audio")] if edition else []
+
+
+def load_voice():
+    """A function that turns a paragraph into sound. Needs the qwen-tts package, which only the recording job has."""
+    import numpy as np
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    model = Qwen3TTSModel.from_pretrained(MODEL, revision=REVISION, device_map="cpu", dtype=torch.float32)
+
+    def say(paragraph: str) -> bytes:
+        waves, rate = model.generate_custom_voice(text=paragraph, language="English", speaker=VOICE, instruct=STYLE)
+        if rate != RATE:
+            raise SystemExit(f"the voice came out at {rate} samples a second")
+        return (np.clip(np.asarray(waves[0], dtype=np.float32), -1, 1) * 32767).astype("<i2").tobytes()
+
+    return say
+
+
+def speak(text: str, say, tries: int = 2) -> bytes:
+    """The raw sound of [text], or nothing if every try came out with the wrong length."""
+    silence = bytes(2 * int(RATE * PAUSE))
+    for _ in range(tries):
+        pcm = silence.join(say(p) for p in text.split("\n\n") if p.strip())
+        if plausible(text, pcm):
+            return pcm
+        print("the recording has the wrong length", file=sys.stderr)
+    return b""
 
 
 def gh(*command: str) -> str:
@@ -101,49 +98,61 @@ def publish(day: str, story_id: str, pcm: bytes) -> str:
     return f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{RELEASE}/{name}"
 
 
-def outdated(names: list[str], today: date) -> list[str]:
+def outdated(names: list[str], now: date) -> list[str]:
     """Recordings of editions the app no longer keeps."""
-    oldest = (today - timedelta(days=KEPT_DAYS)).isoformat()
+    oldest = (now - timedelta(days=KEPT_DAYS)).isoformat()
     return [n for n in names if n.endswith(".mp3") and n[:10] < oldest]
 
 
-def main() -> None:
-    today = datetime.now(timezone.utc).astimezone(INDIA).date()
-    path = OUT / "editions" / f"{today}.json"
-    if not path.exists():
-        print("there is no edition today")
-        return
-    edition = json.loads(path.read_text(encoding="utf-8"))
-    missing = sum(not s.get("audio") for s in edition["stories"])
-    if not missing:
+def attach(folder: Path) -> None:
+    edition = read_edition()
+    wanted = missing(edition)
+    if not wanted:
         print("every story already has a recording")
         return
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise SystemExit("GEMINI_API_KEY is not set")
     try:
         gh("release", "view", RELEASE)
     except subprocess.CalledProcessError:
         gh("release", "create", RELEASE, "--prerelease", "--title", "Recordings", "--notes", "Stories read by an AI voice. The app plays these.")
-
-    def keep(story_id: str, pcm: bytes) -> str:
-        return publish(str(today), story_id, pcm)
-
+    made = 0
     try:
-        made = record_all(edition["stories"], keep, lambda text, model: record(text, model, key))
+        for story in edition["stories"]:
+            file = folder / f"{story['id']}.pcm"
+            if story["id"] in wanted and file.exists():
+                pcm = file.read_bytes()
+                story["audio"] = publish(edition["edition"], story["id"], pcm)
+                story["audio_seconds"] = round(len(pcm) / 2 / RATE)
+                made += 1
     finally:
         # Even if something breaks halfway, the recordings made so far are used.
-        save(path, edition)
+        save(edition_path(), edition)
         latest = OUT / "news.json"
         if json.loads(latest.read_text(encoding="utf-8")).get("edition") == edition["edition"]:
             save(latest, edition)
     names = [a["name"] for a in json.loads(gh("release", "view", RELEASE, "--json", "assets"))["assets"]]
-    for name in outdated(names, today):
+    for name in outdated(names, today()):
         gh("release", "delete-asset", RELEASE, name, "--yes")
-    print(f"recorded {made} of {missing} stories")
-    if made < missing:
+    print(f"recorded {made} of {len(wanted)} stories")
+    if made < len(wanted):
         raise SystemExit("some stories have no recording yet")
 
 
+def main(args: list[str]) -> None:
+    match args:
+        case ["missing"]:
+            print(json.dumps(missing(read_edition())))
+        case ["speak", story_id]:
+            story = next(s for s in read_edition()["stories"] if s["id"] == story_id)
+            pcm = speak(script(story), load_voice())
+            if not pcm:
+                raise SystemExit("no usable recording")
+            FOLDER.mkdir(exist_ok=True)
+            (FOLDER / f"{story_id}.pcm").write_bytes(pcm)
+        case ["attach"]:
+            attach(FOLDER)
+        case _:
+            raise SystemExit(__doc__)
+
+
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

@@ -21,7 +21,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 30
+    outputs:
+      missing: ${{ steps.voice.outputs.missing }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -51,24 +53,81 @@ jobs:
           git commit -m "Publish edition"
           git pull --rebase
           git push
-      # The text is already out, so a slow or failed recording never holds up the news.
-      - name: Recordings
+      - name: Find stories without a recording
         id: voice
-        # Not after a code change, because that would use up the free allowance the night needs.
-        if: github.event_name != 'push'
-        timeout-minutes: 20
+        run: echo "missing=$(python -m pipeline.voice missing)" >> "$GITHUB_OUTPUT"
+      - name: Report a failed step
+        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure'
+        run: exit 1
+
+  # The text is already out, so a slow or failed recording never holds up the news.
+  # This job runs other people's packages, so it gets no key and can't change the repository.
+  speak:
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.outputs.missing != '' && needs.publish.outputs.missing != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        story: ${{ fromJSON(needs.publish.outputs.missing) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the voice
+        run: |
+          for n in 1 2 3; do
+            command -v sox >/dev/null && break
+            sudo timeout 60 apt-get -qq update && sudo timeout 90 apt-get -qq -y install --no-install-recommends sox >/dev/null || true
+          done
+          pip install --quiet torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet qwen-tts==0.1.1
+      - name: Read the story aloud
+        env:
+          STORY: ${{ matrix.story }}
+        run: python -m pipeline.voice speak "$STORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recording-${{ matrix.story }}
+          path: recordings/*.pcm
+          retention-days: 1
+
+  attach:
+    needs: [publish, speak]
+    if: ${{ !cancelled() && needs.speak.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          path: recordings
+          merge-multiple: true
+      - name: Attach the recordings
+        id: attach
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
           for n in 1 2 3; do
             command -v ffmpeg >/dev/null && break
             sudo timeout 60 apt-get -qq update && sudo timeout 90 apt-get -qq -y install --no-install-recommends ffmpeg >/dev/null || true
           done
-          python -m pipeline.voice
-      - name: Publish the recordings
+          python -m pipeline.voice attach
+      - name: Publish what changed
         run: *publish
       - name: Report a failed step
-        if: steps.news.outcome == 'failure' || steps.models.outcome == 'failure' || steps.voice.outcome == 'failure'
+        if: steps.attach.outcome == 'failure'
         run: exit 1
