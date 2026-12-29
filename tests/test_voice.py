@@ -20,8 +20,15 @@ def test_the_script_ends_the_headline_once():
 
 
 def test_only_stories_without_a_recording_are_missing():
-    assert voice.missing({"stories": [story(1, audio="https://x/1.mp3"), story(2)]}) == ["s2"]
+    stories = [story(1, audio="https://x/1.mp3"), story(2)]
+    assert voice.missing({"stories": stories, "headlines_audio": "https://x/h.mp3"}) == ["s2"]
+    assert voice.missing({"stories": stories}) == ["s2", "headlines"]
     assert voice.missing(None) == []
+
+
+def test_the_headlines_recording_has_nothing_but_headlines():
+    text = voice.headlines({"edition": "2026-12-29", "stories": [story(1), story(2, headline="Really?")]})
+    assert text == "Here are the headlines for Tuesday, December 29.\n\nHeadline 1.\n\nReally?"
 
 
 def test_each_paragraph_is_read_with_a_pause_between():
@@ -55,6 +62,7 @@ def edition(tmp_path, monkeypatch):
     files = [voice.edition_path(), tmp_path / "news.json"]
     for file in files:
         voice.save(file, {"schema": 1, "edition": str(voice.today()), "stories": stories})
+    (tmp_path / "headlines.pcm").write_bytes(sound("Headline 0. Headline 1. Headline 2."))
     for s in stories[1:]:
         (tmp_path / f"{s['id']}.pcm").write_bytes(sound(voice.script(s)))
     return lambda: [[s.get("audio") for s in json.loads(f.read_text())["stories"]] for f in files]
@@ -63,6 +71,11 @@ def edition(tmp_path, monkeypatch):
 def test_recordings_are_linked_from_both_files(edition, tmp_path):
     voice.attach(tmp_path)
     assert edition() == [["https://x/old.mp3", "https://x/s1.mp3", "https://x/s2.mp3"]] * 2
+
+
+def test_the_headlines_are_linked_from_the_edition(edition, tmp_path):
+    voice.attach(tmp_path)
+    assert json.loads((tmp_path / "news.json").read_text())["headlines_audio"] == "https://x/headlines.mp3"
 
 
 def test_a_story_whose_recording_failed_waits_for_the_next_run(edition, tmp_path):

@@ -1,7 +1,7 @@
 """Record today's stories being read aloud, after the edition is out. The nightly workflow runs these in turn:
 
-python -m pipeline.voice missing    prints the ids of the stories that have no recording
-python -m pipeline.voice speak ID   reads one story aloud into recordings/ID.pcm (slow, so one machine per story)
+python -m pipeline.voice missing    prints the ids of the stories that have no recording, and "headlines" for the headlines
+python -m pipeline.voice speak ID   reads one of them aloud into recordings/ID.pcm (slow, so one machine each)
 python -m pipeline.voice attach     publishes what is in recordings/ and links it from the edition
 
 The voice is Aiden from Qwen3-TTS (Apache 2.0). It runs on the job's own machine, so it has no daily limit.
@@ -24,12 +24,22 @@ PAUSE = 0.45  # seconds between paragraphs
 RATE = 24_000  # samples a second, 2 bytes each
 RELEASE = "audio"
 FOLDER = Path("recordings")
+HEADLINES = "headlines"  # stands in for a story id
+
+
+def sentence(headline: str) -> str:
+    headline = headline.rstrip()
+    return headline if headline[-1:] in ".?!" else headline + "."
+
+
+def headlines(edition: dict) -> str:
+    """Only the headlines, one after another."""
+    day = date.fromisoformat(edition["edition"])
+    return "\n\n".join([f"Here are the headlines for {day:%A}, {day:%B} {day.day}.", *(sentence(s["headline"]) for s in edition["stories"])])
 
 
 def script(story: dict) -> str:
-    headline = story["headline"].rstrip()
-    stop = "" if headline[-1:] in ".?!" else "."
-    return f"{headline}{stop}\n\n{story['summary']}\n\nWhy it matters. {story['why']}"
+    return f"{sentence(story['headline'])}\n\n{story['summary']}\n\nWhy it matters. {story['why']}"
 
 
 def plausible(text: str, pcm: bytes) -> bool:
@@ -52,7 +62,9 @@ def read_edition() -> dict | None:
 
 
 def missing(edition: dict | None) -> list[str]:
-    return [s["id"] for s in edition["stories"] if not s.get("audio")] if edition else []
+    if not edition:
+        return []
+    return [s["id"] for s in edition["stories"] if not s.get("audio")] + ([] if edition.get("headlines_audio") else [HEADLINES])
 
 
 def load_voice():
@@ -108,7 +120,7 @@ def attach(folder: Path) -> None:
     edition = read_edition()
     wanted = missing(edition)
     if not wanted:
-        print("every story already has a recording")
+        print("everything already has a recording")
         return
     try:
         gh("release", "view", RELEASE)
@@ -116,13 +128,18 @@ def attach(folder: Path) -> None:
         gh("release", "create", RELEASE, "--prerelease", "--title", "Recordings", "--notes", "Stories read by an AI voice. The app plays these.")
     made = 0
     try:
-        for story in edition["stories"]:
-            file = folder / f"{story['id']}.pcm"
-            if story["id"] in wanted and file.exists():
-                pcm = file.read_bytes()
-                story["audio"] = publish(edition["edition"], story["id"], pcm)
-                story["audio_seconds"] = round(len(pcm) / 2 / RATE)
-                made += 1
+        stories = {s["id"]: s for s in edition["stories"]}
+        for name in wanted:
+            file = folder / f"{name}.pcm"
+            if not file.exists():
+                continue
+            pcm = file.read_bytes()
+            url = publish(edition["edition"], name, pcm)
+            if name == HEADLINES:
+                edition["headlines_audio"] = url
+            else:
+                stories[name] |= {"audio": url, "audio_seconds": round(len(pcm) / 2 / RATE)}
+            made += 1
     finally:
         # Even if something breaks halfway, the recordings made so far are used.
         save(edition_path(), edition)
@@ -132,9 +149,9 @@ def attach(folder: Path) -> None:
     names = [a["name"] for a in json.loads(gh("release", "view", RELEASE, "--json", "assets"))["assets"]]
     for name in outdated(names, today()):
         gh("release", "delete-asset", RELEASE, name, "--yes")
-    print(f"recorded {made} of {len(wanted)} stories")
+    print(f"recorded {made} of {len(wanted)}")
     if made < len(wanted):
-        raise SystemExit("some stories have no recording yet")
+        raise SystemExit("some recordings are still missing")
 
 
 def main(args: list[str]) -> None:
@@ -142,8 +159,9 @@ def main(args: list[str]) -> None:
         case ["missing"]:
             print(json.dumps(missing(read_edition())))
         case ["speak", story_id]:
-            story = next(s for s in read_edition()["stories"] if s["id"] == story_id)
-            pcm = speak(script(story), load_voice())
+            edition = read_edition()
+            text = headlines(edition) if story_id == HEADLINES else script(next(s for s in edition["stories"] if s["id"] == story_id))
+            pcm = speak(text, load_voice())
             if not pcm:
                 raise SystemExit("no usable recording")
             FOLDER.mkdir(exist_ok=True)
