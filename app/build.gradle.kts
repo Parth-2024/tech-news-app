@@ -14,8 +14,8 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         buildConfigField("String", "FILES_URL", "\"https://raw.githubusercontent.com/Parth-2024/tech-news-app/main/public/v1/\"")
     }
     buildFeatures {

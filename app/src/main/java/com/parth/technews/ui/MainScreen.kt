@@ -37,6 +37,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -146,6 +147,7 @@ private fun Pages(
 ) {
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
     BackHandler(savedOpen || tab == Tab.Models) { if (savedOpen) setSavedOpen(false) else setTab(Tab.News) }
     val select: (Tab) -> Unit = {
         if (it == tab && it == Tab.News && !savedOpen) scope.launch { newsList.animateScrollToItem(0) }
@@ -196,7 +198,14 @@ private fun Pages(
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 when {
-                    savedOpen -> SavedScreen(state, savedList, open, photo)
+                    savedOpen -> SavedScreen(state, savedList, open, photo) { story ->
+                        onAction(Action.Unsave(story))
+                        scope.launch {
+                            snackbar.currentSnackbarData?.dismiss()
+                            val result = snackbar.showSnackbar(resources.getString(R.string.removed), resources.getString(R.string.undo))
+                            if (result == SnackbarResult.ActionPerformed) onAction(Action.Save(story))
+                        }
+                    }
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {

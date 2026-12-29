@@ -1,5 +1,6 @@
 package com.parth.technews.ui
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,10 +19,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,19 +36,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
 import com.parth.technews.R
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.delay
 
 @Composable
 fun BoxScope.NewsScreen(
@@ -91,7 +101,10 @@ fun BoxScope.NewsScreen(
                 }
             }
         }
-        items(edition.stories, { it.id }) { StoryCard(it, open, photo) }
+        items(edition.stories, { it.id }) { story ->
+            val saved = story.id in state.savedIds
+            StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+        }
         item(key = "end") {
             Text(
                 stringResource(R.string.end_of_edition, time), Modifier.readable().padding(24.dp, 16.dp),
@@ -102,7 +115,7 @@ fun BoxScope.NewsScreen(
 }
 
 @Composable
-fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) -> Unit, photo: PhotoModifier) {
+fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) -> Unit, photo: PhotoModifier, remove: (Story) -> Unit) {
     if (state.saved.isEmpty()) {
         if (state.loaded) Message(R.string.saved_empty_title, stringResource(R.string.saved_empty_body))
         return
@@ -111,7 +124,7 @@ fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) ->
         Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        items(state.saved, { it.id }) { StoryCard(it, open, photo) }
+        items(state.saved, { it.id }) { story -> StoryCard(story, true, open, photo, Modifier.animateItem()) { remove(story) } }
     }
 }
 
@@ -119,26 +132,71 @@ fun BoxScope.SavedScreen(state: MainState, list: LazyListState, open: (Story) ->
 typealias PhotoModifier = @Composable (Story) -> Modifier
 
 @Composable
-private fun StoryCard(story: Story, open: (Story) -> Unit, photo: PhotoModifier) {
+private fun StoryCard(
+    story: Story,
+    saved: Boolean,
+    open: (Story) -> Unit,
+    photo: PhotoModifier,
+    modifier: Modifier = Modifier,
+    toggleSaved: () -> Unit,
+) {
     Card(
-        { open(story) }, Modifier.readable(), shape = MaterialTheme.shapes.large,
+        { open(story) }, modifier.readable(), shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLowest), elevation = CardDefaults.cardElevation(1.dp),
     ) {
         StoryPhoto(story, photo(story))
-        Text(story.headline, Modifier.padding(16.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        Text(story.headline, Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        Row(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(story.topic, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ShareButton(story)
+            SaveButton(saved, toggleSaved)
+        }
     }
+}
+
+@Composable
+fun SaveButton(saved: Boolean, toggle: () -> Unit) {
+    IconToggleButton(saved, { toggle() }) {
+        Icon(
+            painterResource(if (saved) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark),
+            stringResource(if (saved) R.string.unsave_story else R.string.save_story),
+        )
+    }
+}
+
+/** Opens Android's share menu with the headline and the article's link. */
+@Composable
+fun ShareButton(story: Story) {
+    val context = LocalContext.current
+    IconButton({
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_SUBJECT, story.headline)
+            .putExtra(Intent.EXTRA_TEXT, "${story.headline}\n${story.url}")
+        context.startActivity(Intent.createChooser(send, null))
+    }) { Icon(painterResource(R.drawable.ic_share), stringResource(R.string.share_story)) }
 }
 
 /** The publisher's photo. Takes no space when there is none or it can't be loaded. */
 @Composable
-fun StoryPhoto(story: Story, modifier: Modifier = Modifier, onMissing: () -> Unit = {}) {
+fun StoryPhoto(story: Story, modifier: Modifier = Modifier, onShown: (Boolean) -> Unit = {}) {
     val context = LocalContext.current
     val source = remember(story.id, story.image) { PhonePhotos.source(context, story) }
     var failed by remember(source) { mutableStateOf(source == null) }
+    // A photo often fails just because the connection was slow to start, so try a few more times.
+    LaunchedEffect(source, failed) {
+        if (failed && source != null) repeat(3) {
+            delay(5_000)
+            if (SingletonImageLoader.get(context).execute(ImageRequest.Builder(context).data(source).build()) is SuccessResult) {
+                failed = false
+                onShown(true)
+                return@LaunchedEffect
+            }
+        }
+    }
     if (failed) return
     AsyncImage(
         source, null, modifier.fillMaxWidth().aspectRatio(16 / 9f).background(MaterialTheme.colorScheme.surfaceContainerHighest),
-        contentScale = ContentScale.Crop, onError = { failed = true; onMissing() },
+        contentScale = ContentScale.Crop, onError = { failed = true; onShown(false) },
     )
 }
 

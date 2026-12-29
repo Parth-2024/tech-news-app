@@ -29,7 +29,7 @@ Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. 
 16 dp page margins and 12 dp between cards. Content is at most 640 dp wide. From 600 dp the bottom bar becomes a rail.
 
 ## Components
-Story card: the publisher's photo and the headline, nothing else. Without a photo, the headline alone. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.
+Story card: the publisher's photo, the headline, then a row with the topic, share and the bookmark. Without a photo, the rest stays the same. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and share and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.
 
 ## Do's and Don'ts
 - Say when something is old, missing or not checked.

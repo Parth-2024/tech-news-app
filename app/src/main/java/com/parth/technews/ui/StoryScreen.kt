@@ -12,7 +12,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -59,12 +58,8 @@ fun StoryScreen(
                 title = {},
                 navigationIcon = { IconButton(close) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) } },
                 actions = {
-                    IconToggleButton(saved, { onAction(if (it) Action.Save(story) else Action.Unsave(story)) }) {
-                        Icon(
-                            painterResource(if (saved) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark),
-                            stringResource(if (saved) R.string.unsave_story else R.string.save_story),
-                        )
-                    }
+                    ShareButton(story)
+                    SaveButton(saved) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
             )
@@ -74,7 +69,7 @@ fun StoryScreen(
         Box(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.readable()) {
                 var hasPhoto by remember(story.id) { mutableStateOf(story.image != null) }
-                StoryPhoto(story, photo(story)) { hasPhoto = false }
+                StoryPhoto(story, photo(story)) { hasPhoto = it }
                 Column(Modifier.padding(16.dp, 8.dp, 16.dp, 32.dp)) {
                     if (hasPhoto) Text(stringResource(R.string.photo_from, story.source), style = type.bodySmall, color = quiet)
                     Text(story.headline, Modifier.padding(top = 12.dp).semantics { heading() }, style = type.headlineSmall)
