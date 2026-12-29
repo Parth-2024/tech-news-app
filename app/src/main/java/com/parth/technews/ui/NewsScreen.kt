@@ -180,7 +180,7 @@ fun ShareButton(story: Story) {
 @Composable
 fun StoryPhoto(story: Story, modifier: Modifier = Modifier, onShown: (Boolean) -> Unit = {}) {
     val context = LocalContext.current
-    val source = remember(story.id, story.image) { PhonePhotos.source(context, story) }
+    var source by remember(story.id, story.image) { mutableStateOf(PhonePhotos.source(context, story)) }
     var failed by remember(source) { mutableStateOf(source == null) }
     // A photo often fails just because the connection was slow to start, so try a few more times.
     LaunchedEffect(source, failed) {
@@ -196,7 +196,10 @@ fun StoryPhoto(story: Story, modifier: Modifier = Modifier, onShown: (Boolean) -
     if (failed) return
     AsyncImage(
         source, null, modifier.fillMaxWidth().aspectRatio(16 / 9f).background(MaterialTheme.colorScheme.surfaceContainerHighest),
-        contentScale = ContentScale.Crop, onError = { failed = true; onShown(false) },
+        contentScale = ContentScale.Crop, onError = {
+            // If the kept copy is damaged, use the publisher's.
+            if (source != story.image && story.image != null) source = story.image else { failed = true; onShown(false) }
+        },
     )
 }
 

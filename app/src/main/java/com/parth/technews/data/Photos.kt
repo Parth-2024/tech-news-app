@@ -31,7 +31,7 @@ class PhonePhotos @Inject constructor(@ApplicationContext private val context: C
 
     override suspend fun keep(story: Story): Unit = withContext(Dispatchers.IO) {
         val file = file(context, story.id)
-        if (story.image == null || file.exists()) return@withContext
+        if (story.image == null || file.length() > 0) return@withContext
         val partial = File(file.path + ".part")
         try {
             val connection = URL(story.image).openConnection() as HttpURLConnection
@@ -40,7 +40,7 @@ class PhonePhotos @Inject constructor(@ApplicationContext private val context: C
                 connection.readTimeout = 20_000
                 if (connection.responseCode != 200 || connection.contentLengthLong > MAX_BYTES) return@withContext
                 file.parentFile!!.mkdirs()
-                connection.inputStream.use { input -> partial.outputStream().use { input.copyTo(it) } }
+                connection.inputStream.use { input -> partial.outputStream().use { input.copyTo(it); it.fd.sync() } }
                 partial.renameTo(file)
             } finally {
                 connection.disconnect()
@@ -60,6 +60,6 @@ class PhonePhotos @Inject constructor(@ApplicationContext private val context: C
         private fun file(context: Context, id: String) = File(context.filesDir, "photos/" + id.filter(Char::isLetterOrDigit))
 
         /** What to show: the kept file if there is one, else the publisher's address. */
-        fun source(context: Context, story: Story): Any? = file(context, story.id).takeIf { it.exists() } ?: story.image
+        fun source(context: Context, story: Story): Any? = file(context, story.id).takeIf { it.length() > 0 } ?: story.image
     }
 }
