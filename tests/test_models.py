@@ -17,7 +17,9 @@ def row(name, rank, org="openai", licence="Proprietary"):
 ROWS = [row("B (High)", 3), row("A (Max)", 1), row("A (Low)", 2), row("kling-4.0-20261103", 4, "kling"), row("D", 5)]
 
 
-def get(board, where):
+def get(board, where, split="latest", **more):
+    if split == "full":
+        return []
     return [row("Open-20260101 (Max)", 20, "new", "MIT")] if "license" in where else ROWS
 
 
@@ -35,9 +37,9 @@ def test_guide_has_every_field_with_sources():
 
 
 def test_no_open_model_is_allowed_but_an_empty_ranking_is_not():
-    assert models.build(NOW, MAKERS, lambda b, w: [] if "license" in w else ROWS)["fields"][0]["best_open"] is None
+    assert models.build(NOW, MAKERS, lambda b, w, **more: [] if "license" in w or more else ROWS)["fields"][0]["best_open"] is None
     with pytest.raises(SystemExit):
-        models.build(NOW, MAKERS, lambda b, w: [])
+        models.build(NOW, MAKERS, lambda b, w, **more: [])
 
 
 def test_guide_is_refreshed_weekly(tmp_path):
@@ -71,3 +73,43 @@ def test_the_real_price_rules():
         for rule in maker.get("models", []):
             assert rule["cost"] and rule["cost_note"] and rule.get("access") in (None, "free", "paid")
             assert rule.get("access") != "free" or rule.get("app", maker.get("app"))
+
+
+def old_ranking(rows, asked=None):
+    def answer(board, where, split="latest", order="", offset=0, attempts=6):
+        if split == "latest":
+            return get(board, where)
+        if asked is not None:
+            asked.append((where, offset))
+        page = rows if "<=" not in where else rows[:1]
+        return [{**r, "leaderboard_publish_date": "2026-12-15"} for r in page[offset:offset + 100]]
+    return answer
+
+
+def test_models_say_how_they_moved_since_the_week_before():
+    asked = []
+    field = models.build(NOW, MAKERS, old_ranking([row("B", 1), row("A (Max)", 4), row("A (Low)", 6), row("Open", 20)], asked))["fields"][0]
+    assert field["compared_to"] == "2026-12-15" and "<='2026-12-17'" in asked[0][0]
+    assert [(m["name"], m.get("change"), m.get("new")) for m in field["top"]] == [("A", 3, None), ("B", -2, None), ("kling-4.0", None, True)]
+    assert field["best_open"]["change"] == 0
+
+
+def test_a_model_is_new_only_after_the_whole_old_ranking_was_read():
+    old = [row(f"X{i}", i) for i in range(1, 131)] + [row("A", 131), row("B", 132), row("kling-4.0", 133), row("Open", 134)]
+    field = models.build(NOW, MAKERS, old_ranking(old))["fields"][0]
+    assert [m["change"] for m in field["top"]] == [130, 129, 129]
+
+
+def test_a_restyled_name_is_not_a_new_model():
+    assert models.same_name("Gemini Omni Flash") == models.same_name("gemini-omni-flash")
+    assert models.same_name("Kling 4.0") == models.same_name("kling-4.0-20261103") != models.same_name("Kling 4.1")
+
+
+def test_no_old_ranking_means_no_marks():
+    def broken(board, where, split="latest", **more):
+        if split == "full":
+            raise OSError("503")
+        return get(board, where)
+    for source in (broken, old_ranking([])):
+        field = models.build(NOW, MAKERS, source)["fields"][0]
+        assert field["compared_to"] is None and not any("change" in m or "new" in m for m in field["top"])

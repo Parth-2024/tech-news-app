@@ -95,6 +95,9 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
     val pastDay = remember(day, state.past) { state.past.find { it.edition == day } }
     var daysOpen by rememberSaveable { mutableStateOf(false) }
     var topicsOpen by rememberSaveable { mutableStateOf(false) }
+    // What is typed in the search. Null while search is closed.
+    var query by rememberSaveable { mutableStateOf<String?>(null) }
+    val searchList = rememberLazyListState()
     // Each edition starts on every story.
     var topic by rememberSaveable((pastDay ?: state.edition)?.edition) { mutableStateOf<String?>(null) }
     // The whole story is kept, so its page survives a new edition or being unsaved.
@@ -129,6 +132,7 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
                     { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
                     pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true },
+                    query, { query = it; searchList.requestScrollToItem(0) }, searchList,
                 )
             }
         }
@@ -166,21 +170,30 @@ private fun Pages(
     toLatest: () -> Unit,
     openDays: () -> Unit,
     openTopics: () -> Unit,
+    query: String?,
+    setQuery: (String?) -> Unit,
+    searchList: LazyListState,
 ) {
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
-    val inPast = pastDay != null && tab == Tab.News && !savedOpen
-    BackHandler(savedOpen || tab == Tab.Models || inPast) {
+    val searching = query != null
+    // Pages that cover the tabs.
+    val covered = savedOpen || searching
+    val inPast = pastDay != null && tab == Tab.News && !covered
+    val goBack = {
         when {
+            searching -> setQuery(null)
             savedOpen -> setSavedOpen(false)
-            tab == Tab.Models -> setTab(Tab.News)
-            else -> toLatest()
+            inPast -> toLatest()
+            else -> setTab(Tab.News)
         }
     }
+    BackHandler(covered || tab == Tab.Models || inPast) { goBack() }
     val select: (Tab) -> Unit = {
-        if (it == tab && it == Tab.News && !savedOpen) { if (inPast) toLatest() else scope.launch { newsList.animateScrollToItem(0) } }
+        if (it == tab && it == Tab.News && !covered) { if (inPast) toLatest() else scope.launch { newsList.animateScrollToItem(0) } }
         setSavedOpen(false)
+        setQuery(null)
         setTab(it)
     }
 
@@ -189,7 +202,7 @@ private fun Pages(
             NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                 Tab.entries.forEach {
                     NavigationRailItem(
-                        selected = it == tab && !savedOpen, onClick = { select(it) },
+                        selected = it == tab && !covered, onClick = { select(it) },
                         icon = { Icon(painterResource(it.icon), null) }, label = { Text(stringResource(it.label)) },
                     )
                 }
@@ -198,14 +211,18 @@ private fun Pages(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(if (savedOpen) R.string.saved else if (inPast) R.string.past_day else tab.title), Modifier.semantics { heading() }) },
+                    title = {
+                        if (query != null) SearchField(query, setQuery)
+                        else Text(stringResource(if (savedOpen) R.string.saved else if (inPast) R.string.past_day else tab.title), Modifier.semantics { heading() })
+                    },
                     navigationIcon = {
-                        if (savedOpen || inPast) IconButton({ if (savedOpen) setSavedOpen(false) else toLatest() }) {
+                        if (covered || inPast) IconButton(goBack) {
                             Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
                         }
                     },
                     actions = {
-                        if (!savedOpen) {
+                        if (!covered) {
+                            if (tab == Tab.News) IconButton({ setQuery("") }) { Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search)) }
                             IconButton(openTime) { Icon(painterResource(R.drawable.ic_clock), stringResource(R.string.morning_time)) }
                             IconButton({ setSavedOpen(true) }) { Icon(painterResource(R.drawable.ic_bookmark), stringResource(R.string.saved)) }
                         }
@@ -214,7 +231,7 @@ private fun Pages(
                 )
             },
             bottomBar = {
-                if (!wide && !savedOpen) {
+                if (!wide && !covered) {
                     NavigationBar {
                         Tab.entries.forEach {
                             NavigationBarItem(
@@ -229,6 +246,7 @@ private fun Pages(
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 when {
+                    query != null -> SearchScreen(state, query, searchList, open)
                     savedOpen -> SavedScreen(state, savedList, open, photo) { story ->
                         onAction(Action.Unsave(story))
                         scope.launch {

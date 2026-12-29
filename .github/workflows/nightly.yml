@@ -33,6 +33,7 @@ jobs:
           python -m pytest -q tests
       - name: AI model guide
         id: models
+        timeout-minutes: 15
         continue-on-error: true
         run: python -m pipeline.models
       - name: News

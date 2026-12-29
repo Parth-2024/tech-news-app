@@ -61,6 +61,19 @@
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_body">Tap the bookmark on a story to keep it here. Saved stories work offline.</string>
 
+    <string name="search">Search</string>
+    <string name="search_hint">Search the news</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_title">Find a story</string>
+    <string name="search_body">Type a word or a name. This looks through the last %d days and your saved stories.</string>
+    <string name="search_none">No stories found</string>
+    <string name="search_none_body">Nothing matches \u201C%1$s\u201D in the last %2$d days or your saved stories.</string>
+    <string name="search_saved">Older saved stories</string>
+
+    <string name="change_new">New</string>
+    <string name="change_up">Up %d</string>
+    <string name="change_down">Down %d</string>
+    <string name="compared_to">Up, Down and New compare with the ranking of %s.</string>
     <string name="tab_paid">Paid</string>
     <string name="tab_free">Free</string>
     <string name="paid_for">Paid models for %s</string>

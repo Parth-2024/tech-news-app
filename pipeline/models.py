@@ -6,7 +6,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline.news import OUT, save
@@ -30,19 +30,21 @@ API = "https://datasets-server.huggingface.co/filter?"
 CREDIT = {"name": "Arena leaderboard dataset", "license": "CC BY 4.0",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
 MAX_AGE = timedelta(days=6)
+COMPARE_DAYS = 7  # "what changed" looks back at least this far
+FORMAT = 2  # raise it when the guide gets new fields, so it is rebuilt straight away
 
 
-def fetch(board: str, where: str) -> list[dict]:
+def fetch(board: str, where: str, split: str = "latest", order: str = '"rank"', offset: int = 0, attempts: int = 6) -> list[dict]:
     query = urllib.parse.urlencode({
-        "dataset": "lmarena-ai/leaderboard-dataset", "config": board, "split": "latest",
-        "where": f"\"category\"='overall' AND {where}", "orderby": '"rank"', "length": 100})
-    for attempt in range(6):
+        "dataset": "lmarena-ai/leaderboard-dataset", "config": board, "split": split,
+        "where": f"\"category\"='overall' AND {where}", "orderby": order, "length": 100, "offset": offset})
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(API + query, timeout=30) as response:
                 return [row["row"] for row in json.load(response)["rows"]]
         except (OSError, ValueError, KeyError) as error:
             print(f"{board}: {type(error).__name__}: {error}", file=sys.stderr)
-            if attempt == 5:
+            if attempt == attempts - 1:
                 raise
             time.sleep(10 * (attempt + 1))  # the service can need a few minutes to load a board
 
@@ -50,6 +52,11 @@ def fetch(board: str, where: str) -> list[dict]:
 def base_name(name: str) -> str:
     """'GPT-6.3 Astra (Max)' and 'kling-4.0-20261103' are settings or dates of one model."""
     return re.sub(r"-20\d{6}$", "", re.sub(r"\s*\([^)]*\)\s*$", "", name)).strip()
+
+
+def same_name(name: str) -> str:
+    """Arena restyles names, so 'gemini-omni-flash' and 'Gemini Omni Flash' are one model."""
+    return re.sub(r"[^a-z0-9]", "", base_name(name).lower())
 
 
 def distinct(rows: list[dict], count: int) -> list[dict]:
@@ -73,8 +80,39 @@ def with_access(models: list[dict], access: str, count: int = 5) -> list[dict]:
     return [m for m in models if m.get("access") == access][:count]
 
 
+def mark_changes(board: str, ranking_date: str, shown: list[dict], get) -> str | None:
+    """Says how each shown model moved since the ranking a week or more earlier. Returns that ranking's date.
+    A ranking that can't be read means no marks, never a wrong one."""
+    try:
+        before = (date.fromisoformat(ranking_date[:10]) - timedelta(days=COMPARE_DAYS)).isoformat()
+        newest = get(board, f"\"leaderboard_publish_date\"<='{before}'", split="full", order='"leaderboard_publish_date" DESC', attempts=3)
+        if not newest:
+            return None
+        then = newest[0]["leaderboard_publish_date"]
+        old, offset = {}, 0
+        # Read on until every shown model is found, or the old ranking ends and the rest really are new.
+        while any(same_name(m["name"]) not in old for m in shown):
+            rows = get(board, f"\"leaderboard_publish_date\"='{then}'", split="full", offset=offset, attempts=3)
+            for row in rows:
+                old.setdefault(same_name(row["model_name"]), int(row["rank"]))
+            offset += len(rows)
+            if len(rows) < 100:
+                break
+    except (OSError, ValueError, KeyError) as error:
+        print(f"{board}: no comparison: {type(error).__name__}: {error}", file=sys.stderr)
+        return None
+    if not old:
+        return None
+    for model in shown:
+        if same_name(model["name"]) in old:
+            model["change"] = old[same_name(model["name"])] - model["rank"]
+        else:
+            model["new"] = True
+    return then[:10]
+
+
 def digest(makers: dict) -> str:
-    return hashlib.sha256(json.dumps(makers, sort_keys=True).encode() + str(NO_FREE).encode()).hexdigest()[:12]
+    return hashlib.sha256(json.dumps(makers, sort_keys=True).encode() + f"{NO_FREE}{FORMAT}".encode()).hexdigest()[:12]
 
 
 def build(now: datetime, makers: dict, get=fetch) -> dict:
@@ -92,15 +130,18 @@ def build(now: datetime, makers: dict, get=fetch) -> dict:
         if unknown:
             print(f"{board}: add to makers.json: {sorted(unknown)}", file=sys.stderr)
         best = distinct(open_rows, 1)
+        ranking_date = max(r["leaderboard_publish_date"] for r in rows)
+        lists = {"top": costed[:3], "paid": with_access(costed, "paid"), "free": with_access(costed, "free")}
+        best_open = with_maker(best[0], makers) if best else None
+        shown = {id(m): m for models in lists.values() for m in models}
+        compared_to = mark_changes(board, ranking_date, [*shown.values(), *filter(None, [best_open])], get)
         fields.append({
             "id": field_id, "name": name, "about": about,
-            "ranking_date": max(r["leaderboard_publish_date"] for r in rows),
+            "ranking_date": ranking_date, "compared_to": compared_to,
             "source_url": "https://arena.ai/leaderboard",
-            "top": costed[:3],
-            "paid": with_access(costed, "paid"),
-            "free": with_access(costed, "free"),
+            **lists,
             "no_free": NO_FREE.get(field_id),
-            "best_open": with_maker(best[0], makers) if best else None})
+            "best_open": best_open})
     return {"schema": 1, "checked_at": now.isoformat(timespec="seconds"), "makers": digest(makers), "credit": CREDIT, "fields": fields}
 
 

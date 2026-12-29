@@ -106,7 +106,13 @@ fun BoxScope.ModelsScreen(
                     Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(R.string.open_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                         Text(model.name, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.open_rank, model.maker, model.rank), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(
+                                stringResource(R.string.open_rank, model.maker, model.rank), Modifier.weight(1f).alignByBaseline(),
+                                style = MaterialTheme.typography.bodyMedium, color = quiet,
+                            )
+                            changeText(model)?.let { Text(it, Modifier.alignByBaseline(), style = MaterialTheme.typography.labelLarge) }
+                        }
                         Text(stringResource(R.string.open_body), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
@@ -116,6 +122,10 @@ fun BoxScope.ModelsScreen(
             Column(Modifier.padding(horizontal = 16.dp).readable()) {
                 Text(
                     stringResource(R.string.ranking_from, guide.credit.name, dayText(field.rankingDate), guide.credit.license),
+                    style = MaterialTheme.typography.bodyMedium, color = quiet,
+                )
+                if (field.comparedTo != null) Text(
+                    stringResource(R.string.compared_to, dayText(field.comparedTo)), Modifier.padding(top = 4.dp),
                     style = MaterialTheme.typography.bodyMedium, color = quiet,
                 )
                 TextButton({ openLink(field.sourceUrl) }, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.see_ranking)) }
@@ -143,9 +153,24 @@ private fun ModelList(title: String, models: List<AiModel>, body: String, open: 
                     Text(model.name, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.rank, model.rank), Modifier.alignByBaseline(), style = MaterialTheme.typography.bodyMedium, color = quiet)
                 }
-                Text(costLine(model), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(costLine(model), Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                    changeText(model)?.let { Text(it, Modifier.alignByBaseline(), style = MaterialTheme.typography.labelLarge) }
+                }
             }
         }
+    }
+}
+
+/** "Up 2", "Down 1" or "New". Null when the model hasn't moved or nobody knows. */
+@Composable
+private fun changeText(model: AiModel): String? {
+    val change = model.change ?: 0
+    return when {
+        model.isNew -> stringResource(R.string.change_new)
+        change > 0 -> stringResource(R.string.change_up, change)
+        change < 0 -> stringResource(R.string.change_down, -change)
+        else -> null
     }
 }
 

@@ -49,6 +49,8 @@ data class ModelField(
     @SerialName("ranking_date") val rankingDate: String,
     @SerialName("source_url") val sourceUrl: String,
     val top: List<AiModel>,
+    /** The date of the older ranking that the changes are measured from. */
+    @SerialName("compared_to") val comparedTo: String? = null,
     @SerialName("best_open") val bestOpen: AiModel? = null,
     /** The best ranked models known to cost money, or sold in paid plans with free use not promised. */
     val paid: List<AiModel> = emptyList(),
@@ -76,6 +78,10 @@ data class AiModel(
     /** What using this model costs, such as "ChatGPT Plus, ₹1,999 a month". Null when nobody has checked. */
     val cost: String? = null,
     @SerialName("cost_note") val costNote: String? = null,
+    /** Places gained since [ModelField.comparedTo], or lost if negative. Null when unknown. */
+    val change: Int? = null,
+    /** Not in the ranking of [ModelField.comparedTo]. */
+    @SerialName("new") val isNew: Boolean = false,
 )
 
 /** The paid list. A guide saved by an older version has none, so its top three fill in until the next download. */
