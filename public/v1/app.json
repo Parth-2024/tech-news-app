@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version_code": 9,
-  "version_name": "0.8.0",
-  "url": "https://github.com/Parth-2024/tech-news-app/releases/download/v0.8.0/tech-news-0.8.0.apk",
-  "notes": "Search past days and saved stories, and see which AI models moved up, dropped or are new."
+  "version_code": 12,
+  "version_name": "0.11.0",
+  "url": "https://github.com/Parth-2024/tech-news-app/releases/download/v0.11.0/tech-news-0.11.0.apk",
+  "notes": "Listen to any story, or to just the headlines, read by an AI voice. There is also a home screen widget with the day's headlines."
 }
