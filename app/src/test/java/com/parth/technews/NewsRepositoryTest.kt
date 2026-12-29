@@ -16,6 +16,7 @@ import com.parth.technews.data.Source
 import com.parth.technews.data.Story
 import com.parth.technews.data.paidModels
 import com.parth.technews.data.unconfirmed
+import com.parth.technews.data.readEdition
 import java.io.IOException
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -118,6 +119,13 @@ class NewsRepositoryTest {
         assertEquals(listOf(own, null), stories.map { it.audio })
         news.save(stories[0], 1)
         assertEquals("a saved story keeps its recording", stories[0], news.saved.first().single())
+    }
+
+    @Test fun `the headlines recording must come from the app's own releases too`() {
+        fun edition(audio: String) = news("2026-12-29").replaceFirst("{", """{"headlines_audio":"$audio",""")
+        val own = BuildConfig.RELEASES_URL + "download/audio/h.mp3"
+        assertEquals(own, readEdition(edition(own)).headlinesAudio)
+        assertEquals(null, readEdition(edition("https://evil.example/h.mp3")).headlinesAudio)
     }
 
     @Test fun `a story saved before its recording was ready gets it later`() = runTest {

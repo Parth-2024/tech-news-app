@@ -2,6 +2,7 @@ package com.parth.technews.audio
 
 import android.content.ComponentName
 import android.content.Context
+import android.net.Uri
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
@@ -12,6 +13,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.parth.technews.R
+import com.parth.technews.data.Edition
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -24,8 +26,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 
-/** The story being read aloud. */
-data class Listening(val storyId: String, val playing: Boolean, val loading: Boolean)
+/** What is being read aloud. [id] is a story's id or an edition's headlinesId. */
+data class Listening(val id: String, val playing: Boolean, val loading: Boolean)
 
 /** Starts, pauses and restarts recordings in [ListenService]. One story plays at a time. Call it on the main thread. */
 @Singleton
@@ -40,8 +42,14 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
     val failed = problems.receiveAsFlow()
 
     /** Plays [story], or pauses or resumes it if it's the current one. */
-    fun toggle(story: Story) {
-        if (now.value?.storyId != story.id) return start(story)
+    fun toggle(story: Story) = toggle(story.id, story.headline, PhonePhotos.recording(context, story), story.image?.toUri())
+
+    /** The same for the headlines of [edition]. */
+    fun toggle(edition: Edition) =
+        toggle(edition.headlinesId, context.getString(R.string.headlines_title), edition.headlinesAudio?.toUri(), null)
+
+    private fun toggle(id: String, title: String, recording: Uri?, picture: Uri?) {
+        if (now.value?.id != id) return start(id, title, recording ?: return, picture)
         control { if (it.playWhenReady) it.pause() else it.play() }
     }
 
@@ -50,13 +58,12 @@ class StoryPlayer @Inject constructor(@ApplicationContext private val context: C
         it.play()
     }
 
-    private fun start(story: Story) {
-        val recording = PhonePhotos.recording(context, story) ?: return
-        now.value = Listening(story.id, playing = true, loading = true)
-        val about = MediaMetadata.Builder().setTitle(story.headline).setArtist(context.getString(R.string.app_name)).setArtworkUri(story.image?.toUri()).build()
+    private fun start(id: String, title: String, recording: Uri, picture: Uri?) {
+        now.value = Listening(id, playing = true, loading = true)
+        val about = MediaMetadata.Builder().setTitle(title).setArtist(context.getString(R.string.app_name)).setArtworkUri(picture).build()
         val request = MediaItem.RequestMetadata.Builder().setMediaUri(recording).build()
         control {
-            it.setMediaItem(MediaItem.Builder().setMediaId(story.id).setMediaMetadata(about).setRequestMetadata(request).build())
+            it.setMediaItem(MediaItem.Builder().setMediaId(id).setMediaMetadata(about).setRequestMetadata(request).build())
             it.prepare()
             it.play()
         }

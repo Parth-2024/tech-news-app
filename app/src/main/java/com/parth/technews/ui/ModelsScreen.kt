@@ -69,7 +69,7 @@ fun BoxScope.ModelsScreen(
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
 
     LazyColumn(
-        Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp),
+        Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = FloatingButtonSpace),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {

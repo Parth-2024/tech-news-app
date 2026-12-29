@@ -8,7 +8,16 @@ import kotlinx.serialization.json.Json
 val FileJson = Json { ignoreUnknownKeys = true }
 
 @Serializable
-data class Edition(val schema: Int, val edition: String, val stories: List<Story>)
+data class Edition(
+    val schema: Int,
+    val edition: String,
+    val stories: List<Story>,
+    /** A recording of only the headlines being read aloud. */
+    @SerialName("headlines_audio") val headlinesAudio: String? = null,
+) {
+    /** Names the headlines recording in the player. */
+    val headlinesId: String get() = "headlines-$edition"
+}
 
 /** The dates of the editions that can still be downloaded. */
 @Serializable

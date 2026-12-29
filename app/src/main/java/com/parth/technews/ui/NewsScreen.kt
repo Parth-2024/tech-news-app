@@ -119,7 +119,7 @@ fun BoxScope.NewsScreen(
             }
         }
         LazyColumn(
-            Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
+            Modifier.fillMaxSize(), list, PaddingValues(16.dp, 0.dp, 16.dp, FloatingButtonSpace),
             verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item(key = "date") {

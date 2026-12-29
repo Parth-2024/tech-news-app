@@ -134,13 +134,15 @@ fun readEdition(text: String): Edition {
     val edition = FileJson.decodeFromString<Edition>(text)
     val stories = edition.stories.filter { it.url.startsWith("https://") }.map { story ->
         story.copy(
-            image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.takeIf { it.startsWith(BuildConfig.RELEASES_URL) },
+            image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.let(::ownRecording),
             sources = story.sources.filter { it.url.startsWith("https://") },
         )
     }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
-    return edition.copy(stories = stories)
+    return edition.copy(stories = stories, headlinesAudio = edition.headlinesAudio?.let(::ownRecording))
 }
+
+private fun ownRecording(url: String): String? = url.takeIf { it.startsWith(BuildConfig.RELEASES_URL) }
 
 private fun readEditionOrNull(text: String): Edition? = try {
     readEdition(text)

@@ -43,6 +43,8 @@ Home screen widget: text only, on the app's ground colour. The app name and date
 
 Listen now: a tonal button with a play icon, on the card's bottom row and under the date on the story page. While its story is on, it becomes play or pause, and restart. One story plays at a time. The topic moves above the headline to make room. Without a recording there is no button and the topic stays on the bottom row. The story page gives the length and says it is read by an AI voice.
 
+Headlines button: a floating "Listen now" in the middle, just above the two tabs, on both of them. It reads only the headlines of the edition on screen, or of the latest one on AI Models. While they are on, it holds play or pause, and restart. It is hidden on Saved, search and the story page, and when there is no recording. Lists end with 96 dp of space so it never hides the last item.
+
 Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.
 
 Story card: the publisher's photo, the headline, then a row with the topic, share and the bookmark. Without a photo, the rest stays the same. Tapping it opens the story page: photo with credit, headline, topic and date, full summary, why it matters, a button for every source, and share and the bookmark at the top. The photo grows from the card into the page. Model details and settings open in bottom sheets.

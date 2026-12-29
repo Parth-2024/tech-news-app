@@ -45,7 +45,7 @@ data class MainState(
     val timeChosen: Boolean = true,
     /** A newer version of the app, unless the reader put it off today. */
     val update: AppUpdate? = null,
-    /** The story being read aloud, or null. */
+    /** What is being read aloud, or null. */
     val listening: Listening? = null,
 ) {
     val savedIds: Set<String> = saved.mapTo(HashSet()) { it.id }
@@ -62,6 +62,8 @@ sealed interface Action {
     data class OpenStory(val id: String) : Action
     /** Plays the story, or pauses or resumes it if it's already on. */
     data class Listen(val story: Story) : Action
+    /** The same for only the headlines of [edition]. */
+    data class ListenToHeadlines(val edition: Edition) : Action
     data object RestartListening : Action
     data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
@@ -131,6 +133,7 @@ class MainViewModel @Inject constructor(
             is Action.SetFavourite -> viewModelScope.launch { settings.setFavourite(action.topic, action.on) }
             is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
             is Action.Listen -> player.toggle(action.story)
+            is Action.ListenToHeadlines -> player.toggle(action.edition)
             Action.RestartListening -> player.restart()
             Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }

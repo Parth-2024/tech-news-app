@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -185,6 +186,8 @@ private fun Pages(
     // Pages that cover the tabs.
     val covered = savedOpen || searching
     val inPast = pastDay != null && tab == Tab.News && !covered
+    // The edition whose headlines the floating button reads.
+    val spoken = (pastDay.takeIf { inPast } ?: state.edition)?.takeIf { !covered && it.headlinesAudio != null }
     val goBack = {
         when {
             searching -> setQuery(null)
@@ -247,6 +250,9 @@ private fun Pages(
                 }
             },
             snackbarHost = { SnackbarHost(snackbar) },
+            floatingActionButton = { if (spoken != null) HeadlinesButton(spoken, state.listening, onAction) },
+            // In the middle, where it covers neither a card's Listen now nor its share and save buttons.
+            floatingActionButtonPosition = FabPosition.Center,
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 when {
