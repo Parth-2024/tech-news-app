@@ -36,6 +36,9 @@ data class StoryColumns(
     @ColumnInfo(defaultValue = "[]") val sources: String,
 )
 
+/** How many editions stay on the phone. */
+const val KEPT_DAYS = 14
+
 @Dao
 interface NewsDao {
     @Query("SELECT * FROM editions ORDER BY date DESC")
@@ -43,7 +46,7 @@ interface NewsDao {
 
     @Upsert suspend fun putEdition(row: EditionRow)
 
-    @Query("DELETE FROM editions WHERE date NOT IN (SELECT date FROM editions ORDER BY date DESC LIMIT 7)")
+    @Query("DELETE FROM editions WHERE date NOT IN (SELECT date FROM editions ORDER BY date DESC LIMIT $KEPT_DAYS)")
     suspend fun dropOldEditions()
 
     @Query("SELECT json FROM guide WHERE `key` = 0")

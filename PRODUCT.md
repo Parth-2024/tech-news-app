@@ -20,6 +20,8 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 
 ## Capabilities and Constraints
 - Two tabs: News and AI Models. Saved opens from an icon in the top bar.
+- The last 14 editions can be read again, including days the phone was off.
+- Stories on the reader's favourite topics come first, also in the morning notification.
 - 10 to 15 stories per edition, each with a short summary and a link to its source.
 - AI Models refresh weekly and show a "last checked" date.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.

@@ -31,6 +31,10 @@ data class MainState(
     /** The last download failed. */
     val failed: Boolean = false,
     val edition: Edition? = null,
+    /** Earlier editions, newest first. */
+    val past: List<Edition> = emptyList(),
+    /** Topics whose stories come first. */
+    val favourites: Set<String> = emptySet(),
     /** Today's edition is due but isn't on the phone. */
     val late: Boolean = false,
     /** An edition is on the phone but its time hasn't come. */
@@ -52,6 +56,7 @@ sealed interface Action {
     data class Unsave(val story: Story) : Action
     data class SetTime(val time: LocalTime) : Action
     data class Shown(val edition: Edition) : Action
+    data class SetFavourite(val topic: String, val on: Boolean) : Action
     data object PutOffUpdate : Action
     data object AlarmAccessChanged : Action
 }
@@ -80,16 +85,18 @@ class MainViewModel @Inject constructor(
     }
 
     private val page = combine(news.edition(clock), news.hasEdition, clock) { edition, hasAny, now -> Triple(edition, hasAny, now) }
-    private val choices = combine(settings.revealTime, settings.timeChosen) { time, chosen -> time to chosen }
+    private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites) { time, chosen, favourites -> Triple(time, chosen, favourites) }
     private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
-    private val files = combine(news.guide, update) { guide, update -> guide to update }
+    private val files = combine(news.guide, update, news.editions) { guide, update, editions -> Triple(guide, update, editions) }
 
-    val state = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update), (time, chosen), work ->
+    val state = combine(page, news.saved, files, choices, work) { (edition, hasAny, now), saved, (guide, update, editions), (time, chosen, favourites), work ->
         MainState(
             loaded = true,
             refreshing = work.running && work.byUser,
             failed = work.failed,
             edition = edition,
+            past = edition?.let { shown -> editions.filter { it.edition < shown.edition } }.orEmpty(),
+            favourites = favourites,
             late = edition != null && now.toLocalTime() >= time && LocalDate.parse(edition.edition) < now.toLocalDate(),
             waiting = edition == null && hasAny,
             saved = saved,
@@ -110,6 +117,7 @@ class MainViewModel @Inject constructor(
                 alarm.set()
             }
             is Action.Shown -> viewModelScope.launch { news.markShown(action.edition) }
+            is Action.SetFavourite -> viewModelScope.launch { settings.setFavourite(action.topic, action.on) }
             Action.PutOffUpdate -> viewModelScope.launch { settings.putOffUpdate(LocalDate.now()) }
             Action.AlarmAccessChanged -> viewModelScope.launch { alarm.set() }
         }

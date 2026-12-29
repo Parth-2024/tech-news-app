@@ -84,6 +84,40 @@ class NewsRepositoryTest {
         }
     }
 
+    @Test fun `missed days are fetched and one bad day doesn't stop the rest`() = runTest {
+        files["editions/index.json"] = """{"schema":1,"editions":["2026-12-29","2026-12-28","2026-12-27","2026-12-26","2026-12-25"]}"""
+        files["editions/2026-12-28.json"] = news("2026-12-28")
+        files["editions/2026-12-27.json"] = "<html>"
+        files["editions/2026-12-26.json"] = news("2026-12-01")
+        files["editions/2026-12-25.json"] = news("2026-12-25")
+        val news = repository()
+        assertTrue(news.refresh())
+        assertEquals(listOf("2026-12-29", "2026-12-28", "2026-12-25"), news.editions.first().map { it.edition })
+        assertEquals("2026-12-29", news.editionAt(morning)!!.edition)
+    }
+
+    @Test fun `a broken list of days changes nothing`() = runTest {
+        for (bad in listOf("<html>", """{"schema":1,"editions":["../models"]}""")) {
+            files["editions/index.json"] = bad
+            val news = repository()
+            assertTrue(news.refresh())
+            assertEquals(1, news.editions.first().size)
+        }
+    }
+
+    @Test fun `the announced edition starts with a favourite topic`() = runTest {
+        files["news.json"] = """{"schema":1,"edition":"2026-12-29","stories":[${listOf("Security", "AI", "Security", "Science").mapIndexed { i, topic ->
+            """{"id":"$i","headline":"H","summary":"S","why":"W","topic":"$topic","source":"A","url":"https://a.com/$i","published_at":"x"}"""
+        }.joinToString()}]}"""
+        val settings = settings()
+        val news = repository(settings).apply { refresh() }
+        settings.setFavourite("AI", true)
+        settings.setFavourite("Science", true)
+        assertEquals(listOf("1", "3", "0", "2"), news.editionAt(morning)!!.stories.map { it.id })
+        settings.setFavourite("AI", false)
+        assertEquals(setOf("Science"), settings.favourites.first())
+    }
+
     @Test fun `only https stories are kept`() = runTest {
         val news = repository().apply { refresh() }
         assertEquals(listOf("1"), news.editionAt(morning)!!.stories.map { it.id })

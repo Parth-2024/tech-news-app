@@ -29,7 +29,9 @@ Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. 
 16 dp page margins and 12 dp between cards. Content is at most 640 dp wide. From 600 dp the bottom bar becomes a rail.
 
 ## Components
-News tab: a row of filter chips stays above the list: All, then the topics in that edition. Each new edition starts on All, and the row is hidden when there is only one topic.
+News tab: a row of filter chips stays above the list: All, then the topics in that edition. Each edition starts on All, and the chips are hidden when there is only one topic. A star at the end of the row opens Favourite topics, a sheet of tick boxes. Ticked topics come first under "Your topics", the rest under "More news". The star is filled and blue when any are ticked.
+
+Past days: a text button beside the date opens a sheet of editions. A past day looks like the latest edition, but the title says "Past day" and Back returns to the latest. Notices never show on a past day.
 
 AI Models tab: for each use, a Paid tab and a Free tab. Each lists up to five models with the cost and overall rank. The choice of tab stays when the use changes. Top three models with no confirmed cost get their own card at the end of Paid. The best open model is at the end of Free. Tapping a model opens a sheet with the cost, who it is for, and the date it was checked.
 

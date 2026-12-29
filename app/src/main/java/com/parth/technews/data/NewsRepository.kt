@@ -7,9 +7,11 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.SerializationException
 
@@ -22,6 +24,8 @@ class NewsRepository @Inject constructor(
 ) {
     val guide: Flow<ModelGuide?> = dao.guide().map { it?.let(::readGuide) }
     val hasEdition: Flow<Boolean> = dao.editions().map { it.isNotEmpty() }
+    /** Every edition on the phone, newest first. Some may still be waiting for their time. */
+    val editions: Flow<List<Edition>> = dao.editions().map { rows -> rows.mapNotNull { readEditionOrNull(it.json) } }.flowOn(Dispatchers.Default)
     val saved: Flow<List<Story>> = dao.saved().map { rows -> rows.map { it.story.toStory() } }
 
     /** A newer version of the app than [installed], or null. */
@@ -34,8 +38,10 @@ class NewsRepository @Inject constructor(
             visible(rows, at, time, lastShown)
         }
 
+    /** The edition to announce at [now], with the reader's favourite topics first. */
     suspend fun editionAt(now: ZonedDateTime): Edition? =
         visible(dao.editions().first(), now, settings.revealTime.first(), settings.lastShown.first())
+            ?.let { it.copy(stories = favouritesFirst(it.stories, settings.favourites.first())) }
 
     suspend fun markShown(edition: Edition) {
         val date = LocalDate.parse(edition.edition)
@@ -49,9 +55,9 @@ class NewsRepository @Inject constructor(
             val text = downloads.get("news.json")
             val edition = readEdition(text)
             dao.putEdition(EditionRow(LocalDate.parse(edition.edition).toString(), text))
-            dao.dropOldEditions()
             photos.warm(edition.stories)
         }
+        attempt { fetchMissedDays() }
         val guide = attempt {
             val text = downloads.get("models.json")
             readGuide(text)
@@ -63,6 +69,19 @@ class NewsRepository @Inject constructor(
         }
         saved.first().forEach { photos.keep(it) }
         return news && guide
+    }
+
+    /** Gets the past days this phone doesn't have, for example because it was off. */
+    private suspend fun fetchMissedDays() {
+        val index = FileJson.decodeFromString<EditionIndex>(downloads.get("editions/index.json"))
+        val here = dao.editions().first().map { it.date }.toSet()
+        for (date in index.editions.map { LocalDate.parse(it).toString() }.sortedDescending().take(KEPT_DAYS) - here) {
+            attempt {
+                val text = downloads.get("editions/$date.json")
+                if (readEdition(text).edition == date) dao.putEdition(EditionRow(date, text))
+            }
+        }
+        dao.dropOldEditions()
     }
 
     suspend fun save(story: Story, at: Long) {
@@ -102,6 +121,12 @@ fun readEdition(text: String): Edition {
     }
     require(edition.schema == 1 && stories.isNotEmpty()) { "not an edition this app can read" }
     return edition.copy(stories = stories)
+}
+
+private fun readEditionOrNull(text: String): Edition? = try {
+    readEdition(text)
+} catch (_: IllegalArgumentException) {
+    null
 }
 
 /** Reads the update file. Null if it is broken or points anywhere but this app's own releases. */

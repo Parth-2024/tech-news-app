@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.parth.technews.R
+import com.parth.technews.data.Edition
 import com.parth.technews.data.FileJson
 import com.parth.technews.data.Story
 import kotlinx.coroutines.launch
@@ -89,11 +90,18 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
     var savedOpen by rememberSaveable { mutableStateOf(false) }
     var timeOpen by rememberSaveable { mutableStateOf(false) }
     var fieldId by rememberSaveable { mutableStateOf<String?>(null) }
-    // Each new edition starts on every story.
-    var topic by rememberSaveable(state.edition?.edition) { mutableStateOf<String?>(null) }
+    // The past day being read, or null for the latest edition.
+    var day by rememberSaveable { mutableStateOf<String?>(null) }
+    val pastDay = remember(day, state.past) { state.past.find { it.edition == day } }
+    var daysOpen by rememberSaveable { mutableStateOf(false) }
+    var topicsOpen by rememberSaveable { mutableStateOf(false) }
+    // Each edition starts on every story.
+    var topic by rememberSaveable((pastDay ?: state.edition)?.edition) { mutableStateOf<String?>(null) }
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
-    val newsList = rememberLazyListState()
+    val latestList = rememberLazyListState()
+    val pastList = rememberSaveable(day, saver = LazyListState.Saver) { LazyListState() }
+    val newsList = if (pastDay == null) latestList else pastList
     val savedList = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
@@ -120,11 +128,17 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, onA
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
                     { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
+                    pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true },
                 )
             }
         }
     }
     if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
+    if (daysOpen) DaysSheet(state, pastDay, { day = it }) { daysOpen = false }
+    if (topicsOpen) TopicsSheet(state.favourites, onAction) {
+        topicsOpen = false
+        newsList.requestScrollToItem(0)
+    }
 }
 
 /** The two tabs and the saved list. */
@@ -148,13 +162,24 @@ private fun Pages(
     openTime: () -> Unit,
     openLink: (String) -> Unit,
     onAction: (Action) -> Unit,
+    pastDay: Edition?,
+    toLatest: () -> Unit,
+    openDays: () -> Unit,
+    openTopics: () -> Unit,
 ) {
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
-    BackHandler(savedOpen || tab == Tab.Models) { if (savedOpen) setSavedOpen(false) else setTab(Tab.News) }
+    val inPast = pastDay != null && tab == Tab.News && !savedOpen
+    BackHandler(savedOpen || tab == Tab.Models || inPast) {
+        when {
+            savedOpen -> setSavedOpen(false)
+            tab == Tab.Models -> setTab(Tab.News)
+            else -> toLatest()
+        }
+    }
     val select: (Tab) -> Unit = {
-        if (it == tab && it == Tab.News && !savedOpen) scope.launch { newsList.animateScrollToItem(0) }
+        if (it == tab && it == Tab.News && !savedOpen) { if (inPast) toLatest() else scope.launch { newsList.animateScrollToItem(0) } }
         setSavedOpen(false)
         setTab(it)
     }
@@ -173,9 +198,11 @@ private fun Pages(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(if (savedOpen) R.string.saved else tab.title), Modifier.semantics { heading() }) },
+                    title = { Text(stringResource(if (savedOpen) R.string.saved else if (inPast) R.string.past_day else tab.title), Modifier.semantics { heading() }) },
                     navigationIcon = {
-                        if (savedOpen) IconButton({ setSavedOpen(false) }) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                        if (savedOpen || inPast) IconButton({ if (savedOpen) setSavedOpen(false) else toLatest() }) {
+                            Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+                        }
                     },
                     actions = {
                         if (!savedOpen) {
@@ -213,7 +240,7 @@ private fun Pages(
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, newsList, topic, setTopic, open, photo, openTime, openLink, onAction)
+                            Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openTime, openDays, openTopics, openLink, onAction)
                             Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, onAction)
                         }
                     }

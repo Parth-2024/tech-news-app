@@ -1,6 +1,7 @@
 package com.parth.technews.ui
 
 import android.content.Intent
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -25,6 +27,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,8 +55,10 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import com.parth.technews.R
+import com.parth.technews.data.Edition
 import com.parth.technews.data.PhonePhotos
 import com.parth.technews.data.Story
+import com.parth.technews.data.favouritesFirst
 import com.parth.technews.data.topicsOf
 import java.time.LocalDate
 import java.time.LocalTime
@@ -63,16 +68,19 @@ import kotlinx.coroutines.delay
 @Composable
 fun BoxScope.NewsScreen(
     state: MainState,
+    pastDay: Edition?,
     list: LazyListState,
     pickedTopic: String?,
     pickTopic: (String?) -> Unit,
     open: (Story) -> Unit,
     photo: PhotoModifier,
     changeTime: () -> Unit,
+    openDays: () -> Unit,
+    openTopics: () -> Unit,
     openLink: (String) -> Unit,
     onAction: (Action) -> Unit,
 ) {
-    val edition = state.edition
+    val edition = pastDay ?: state.edition
     val time = clockText(state.time)
     if (edition == null) {
         when {
@@ -83,16 +91,30 @@ fun BoxScope.NewsScreen(
         }
         return
     }
-    val topics = remember(edition) { topicsOf(edition.stories) }
+    val ordered = remember(edition, state.favourites) { favouritesFirst(edition.stories, state.favourites) }
+    val topics = remember(ordered) { topicsOf(ordered) }
     // A refresh can drop the picked topic, so fall back to every story.
     val topic = pickedTopic?.takeIf { it in topics }
-    val stories = if (topic == null) edition.stories else edition.stories.filter { it.topic == topic }
+    val stories = if (topic == null) ordered else ordered.filter { it.topic == topic }
+    // Labels are only worth showing when they split the list.
+    val mine = if (topic == null) stories.count { it.topic in state.favourites } else 0
+    val split = mine in 1..<stories.size
     val count = stories.size
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (topics.size > 1) key(edition.edition) {
-            TopicFilter(topics, topic) {
-                pickTopic(it)
-                list.requestScrollToItem(0)
+        Row(Modifier.readable(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                if (topics.size > 1) key(edition.edition) {
+                    TopicFilter(topics, topic) {
+                        pickTopic(it)
+                        list.requestScrollToItem(0)
+                    }
+                }
+            }
+            IconButton(openTopics, Modifier.padding(end = 4.dp)) {
+                Icon(
+                    painterResource(if (state.favourites.isEmpty()) R.drawable.ic_star else R.drawable.ic_star_filled), stringResource(R.string.favourite_topics),
+                    tint = if (state.favourites.isEmpty()) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                )
             }
         }
         LazyColumn(
@@ -100,15 +122,18 @@ fun BoxScope.NewsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item(key = "date") {
-                Text(
-                    pluralStringResource(R.plurals.edition_line, count, count, dayText(edition.edition)),
-                    Modifier.readable(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Row(Modifier.readable(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                    Text(
+                        pluralStringResource(R.plurals.edition_line, count, count, dayText(edition.edition)),
+                        Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TextButton(openDays) { Text(stringResource(R.string.past_days)) }
+                }
             }
-            if (state.late) item(key = "late") {
+            if (pastDay == null && state.late) item(key = "late") {
                 Text(stringResource(R.string.old_edition), Modifier.readable(), style = MaterialTheme.typography.bodyMedium)
             }
-            state.update?.let { update ->
+            if (pastDay == null) state.update?.let { update ->
                 item(key = "update") {
                     Notice(
                         stringResource(R.string.update_title, update.versionName), update.notes.ifEmpty { stringResource(R.string.update_body) },
@@ -116,25 +141,42 @@ fun BoxScope.NewsScreen(
                     )
                 }
             }
-            if (!state.timeChosen) item(key = "welcome") {
+            if (pastDay == null && !state.timeChosen) item(key = "welcome") {
                 Notice(
                     stringResource(R.string.welcome_title), stringResource(R.string.welcome_body, time),
                     stringResource(R.string.keep_time, time), { onAction(Action.SetTime(state.time)) }, stringResource(R.string.change_time), changeTime,
                 )
             }
-            items(stories, { it.id }) { story ->
-                val saved = story.id in state.savedIds
-                StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+            val cards: LazyListScope.(List<Story>) -> Unit = { some ->
+                items(some, { it.id }) { story ->
+                    val saved = story.id in state.savedIds
+                    StoryCard(story, saved, open, photo) { onAction(if (saved) Action.Unsave(story) else Action.Save(story)) }
+                }
             }
+            if (split) {
+                item(key = "mine") { SectionTitle(R.string.your_topics) }
+                cards(stories.take(mine))
+                item(key = "rest") { SectionTitle(R.string.more_news) }
+            }
+            cards(if (split) stories.drop(mine) else stories)
             item(key = "end") {
                 Text(
-                    if (topic == null) stringResource(R.string.end_of_edition, time) else stringResource(R.string.end_of_topic, topic), Modifier.readable().padding(24.dp, 16.dp),
+                    when {
+                        topic != null -> stringResource(R.string.end_of_topic, topic)
+                        pastDay != null -> stringResource(R.string.end_of_past_day)
+                        else -> stringResource(R.string.end_of_edition, time)
+                    },
+                    Modifier.readable().padding(24.dp, 16.dp),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
             }
         }
     }
 }
+
+@Composable
+private fun SectionTitle(@StringRes title: Int) =
+    Text(stringResource(title), Modifier.readable().padding(top = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
 
 /** A coloured card with something to decide. */
 @Composable
@@ -156,7 +198,7 @@ private fun Notice(title: String, body: String, later: String, onLater: () -> Un
 private fun TopicFilter(topics: List<String>, topic: String?, pick: (String?) -> Unit) {
     // Coming back from a story, start near the picked topic so it's in view.
     val row = rememberLazyListState(initialFirstVisibleItemIndex = topics.indexOf(topic).coerceAtLeast(0))
-    LazyRow(Modifier.readable(), row, PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyRow(Modifier.fillMaxWidth(), row, PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         item { FilterChip(topic == null, { pick(null) }, { Text(stringResource(R.string.all_topics)) }) }
         items(topics, { it }) { FilterChip(it == topic, { pick(it) }, { Text(it) }) }
     }

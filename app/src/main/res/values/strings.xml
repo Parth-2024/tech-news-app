@@ -29,6 +29,16 @@
     <string name="unsave_story">Remove from saved</string>
     <string name="end_of_edition">That\'s the whole edition. The next one arrives at %s.</string>
     <string name="end_of_topic">That\'s all the %s news in this edition.</string>
+    <string name="end_of_past_day">That\'s the whole edition for this day.</string>
+    <string name="past_day">Past day</string>
+    <string name="past_days">Past days</string>
+    <string name="past_body">Each edition stays here for %d days.</string>
+    <string name="past_none">Earlier editions will appear here, and each stays for %d days. So far there\'s only this one.</string>
+    <string name="latest">Latest</string>
+    <string name="favourite_topics">Favourite topics</string>
+    <string name="favourite_body">Stories on the topics you tick come first.</string>
+    <string name="your_topics">Your topics</string>
+    <string name="more_news">More news</string>
     <string name="all_topics">All</string>
     <string name="old_edition">Today\'s edition isn\'t here yet, so this is the latest one. Pull down to check again.</string>
     <string name="first_title">Your first edition is on its way</string>

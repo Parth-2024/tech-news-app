@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import java.time.LocalDate
 import java.time.LocalTime
 import javax.inject.Inject
@@ -24,6 +25,13 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     val appFile: Flow<String?> = store.data.map { it[APP_FILE] }
     /** The day the reader put off an update. It is offered again the next day. */
     val updatePutOff: Flow<LocalDate?> = store.data.map { it[UPDATE_PUT_OFF]?.let(LocalDate::parse) }
+
+    /** Topics whose stories come first. */
+    val favourites: Flow<Set<String>> = store.data.map { it[FAVOURITES].orEmpty() }
+
+    suspend fun setFavourite(topic: String, on: Boolean) {
+        store.edit { it[FAVOURITES] = if (on) it[FAVOURITES].orEmpty() + topic else it[FAVOURITES].orEmpty() - topic }
+    }
 
     suspend fun setAppFile(text: String) {
         store.edit { it[APP_FILE] = text }
@@ -46,6 +54,7 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val MINUTE = intPreferencesKey("reveal_minute")
         val APP_FILE = stringPreferencesKey("app_file")
         val UPDATE_PUT_OFF = stringPreferencesKey("update_put_off")
+        val FAVOURITES = stringSetPreferencesKey("favourite_topics")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }

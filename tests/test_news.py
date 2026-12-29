@@ -136,3 +136,13 @@ def test_gemini_answer_is_read_and_problems_are_errors():
     for bad in (reply("nope"), reply("[]"), reply("{}", "failed"), {}):
         with pytest.raises(gemini.GeminiError):
             gemini.read_answer(bad)
+
+
+def test_index_lists_the_newest_days_first_and_never_itself(tmp_path):
+    for day in range(1, 21):
+        (tmp_path / f"2026-12-{day:02}.json").write_text('{"stories": []}')
+    news.save_index(tmp_path)
+    news.save_index(tmp_path)
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert index["editions"][0] == "2026-12-20" and len(index["editions"]) == 14
+    assert news.seen_ids(tmp_path) == set()

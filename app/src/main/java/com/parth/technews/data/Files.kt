@@ -10,6 +10,10 @@ val FileJson = Json { ignoreUnknownKeys = true }
 @Serializable
 data class Edition(val schema: Int, val edition: String, val stories: List<Story>)
 
+/** The dates of the editions that can still be downloaded. */
+@Serializable
+data class EditionIndex(val schema: Int, val editions: List<String>)
+
 @Serializable
 data class Story(
     val id: String,
@@ -91,6 +95,12 @@ data class AppUpdate(
     val url: String,
     val notes: String = "",
 )
+
+/** Every topic the nightly job uses, for picking favourites. */
+val AllTopics = listOf("AI", "Security", "Gadgets", "Software", "Business", "Policy", "Science", "Energy", "Other")
+
+/** Stories on the reader's favourite topics first. Otherwise the order stays. */
+fun favouritesFirst(stories: List<Story>, favourites: Set<String>): List<Story> = stories.sortedByDescending { it.topic in favourites }
 
 /** The topics these stories cover, in the order they first appear, with "Other" last. */
 fun topicsOf(stories: List<Story>): List<String> = stories.map { it.topic }.distinct().sortedBy { it == "Other" }
