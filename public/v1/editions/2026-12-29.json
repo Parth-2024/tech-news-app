@@ -506,7 +506,9 @@
      "term": "cloud testing environment",
      "meaning": "A private workspace on remote computers reached over the internet, used to try out unfinished software before releasing it."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-29-61e898a4bad8.mp3",
+   "audio_seconds": 33
   }
  ]
 }
