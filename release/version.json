@@ -1,5 +1,5 @@
 {
-  "version_code": 19,
-  "version_name": "0.18.0",
-  "notes": "Ask about any story: open it, type a question, and AI answers from that story in a few seconds. You can also report a problem with a story, or send feedback from Settings."
+  "version_code": 20,
+  "version_name": "0.19.0",
+  "notes": "Follow a story over time. When news continues an earlier story, its page now shows \"The story so far\" with every part and its date. Tap one to read it."
 }
