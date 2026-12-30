@@ -16,6 +16,8 @@ import com.parth.technews.data.Edition
 import com.parth.technews.data.Mention
 import com.parth.technews.data.Story
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 class Notifier @Inject constructor(@ApplicationContext private val context: Context) {
@@ -72,7 +74,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(LATE, context.getString(R.string.late_title), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(context, 4, Intent(Intent.ACTION_VIEW, JOB.toUri()), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val body = if (latest == null) context.getString(R.string.late_unknown_body) else context.getString(R.string.late_body, latest)
+        val body = if (latest == null) context.getString(R.string.late_unknown_body) else context.getString(R.string.late_body, LocalDate.parse(latest).format(DateTimeFormatter.ofPattern("d MMMM")))
         val notification = NotificationCompat.Builder(context, LATE)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(if (latest == null) R.string.late_unknown else R.string.late_now))

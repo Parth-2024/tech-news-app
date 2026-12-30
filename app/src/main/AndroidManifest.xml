@@ -46,6 +46,9 @@
             </intent-filter>
         </service>
 
+        <!-- Send crash reports only, not a message each time the app opens. -->
+        <meta-data android:name="firebase_sessions_enabled" android:value="false" />
+
         <!-- Hilt supplies the workers, so WorkManager must not start itself. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
