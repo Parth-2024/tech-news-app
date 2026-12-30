@@ -36,7 +36,14 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-721e1da85e2b.mp3",
-   "audio_seconds": 50
+   "audio_seconds": 50,
+   "earlier": [
+    {
+     "id": "61e898a4bad8",
+     "day": "2026-12-29",
+     "headline": "Hackers steal code from two Google Gemini 4 AI models in breach"
+    }
+   ]
   },
   {
    "id": "5fd91c8bcba7",
@@ -76,7 +83,14 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-5fd91c8bcba7.mp3",
-   "audio_seconds": 55
+   "audio_seconds": 55,
+   "earlier": [
+    {
+     "id": "e5ab1b481c73",
+     "day": "2026-12-29",
+     "headline": "Anthropic pulls Claude Desktop device scanner after privacy backlash"
+    }
+   ]
   },
   {
    "id": "410813efb31a",
@@ -102,7 +116,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-410813efb31a.mp3",
-   "audio_seconds": 42
+   "audio_seconds": 42,
+   "earlier": []
   },
   {
    "id": "1e753c59111c",
@@ -138,7 +153,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-1e753c59111c.mp3",
-   "audio_seconds": 44
+   "audio_seconds": 44,
+   "earlier": []
   },
   {
    "id": "eaf74871c5d0",
@@ -176,7 +192,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-eaf74871c5d0.mp3",
-   "audio_seconds": 50
+   "audio_seconds": 50,
+   "earlier": []
   },
   {
    "id": "4366badecf79",
@@ -214,7 +231,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-4366badecf79.mp3",
-   "audio_seconds": 34
+   "audio_seconds": 34,
+   "earlier": []
   },
   {
    "id": "86f0d9a90acb",
@@ -245,7 +263,8 @@
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0%2C10.774015657569%2C100%2C78.451968684863&w=1200",
    "terms": [],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-86f0d9a90acb.mp3",
-   "audio_seconds": 43
+   "audio_seconds": 43,
+   "earlier": []
   },
   {
    "id": "ce969faaa208",
@@ -275,7 +294,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-ce969faaa208.mp3",
-   "audio_seconds": 52
+   "audio_seconds": 52,
+   "earlier": []
   },
   {
    "id": "c72f9d0df8ea",
@@ -305,7 +325,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-c72f9d0df8ea.mp3",
-   "audio_seconds": 44
+   "audio_seconds": 44,
+   "earlier": []
   },
   {
    "id": "b6d56cd2c3f3",
@@ -339,7 +360,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-b6d56cd2c3f3.mp3",
-   "audio_seconds": 40
+   "audio_seconds": 40,
+   "earlier": []
   },
   {
    "id": "db2e38410652",
@@ -369,7 +391,8 @@
     }
    ],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-db2e38410652.mp3",
-   "audio_seconds": 45
+   "audio_seconds": 45,
+   "earlier": []
   },
   {
    "id": "790adafd56fa",
@@ -390,7 +413,8 @@
    "image": "https://images.macrumors.com/t/-CV6eWobN2rZ-9lCcbnibyTCe2I=/1794x/article-new/2021/05/app-store-blue-banner-epic-1.jpg",
    "terms": [],
    "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-790adafd56fa.mp3",
-   "audio_seconds": 42
+   "audio_seconds": 42,
+   "earlier": []
   }
  ],
  "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-headlines.mp3"
