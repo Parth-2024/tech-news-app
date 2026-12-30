@@ -1,5 +1,5 @@
 {
-  "version_code": 17,
-  "version_name": "0.16.0",
-  "notes": "A settings page for your news time, alerts, dark mode and listening speed. Sign in with Google if you want your settings and saved stories on every phone. It's optional, and nothing on your phone is lost."
+  "version_code": 18,
+  "version_name": "0.17.0",
+  "notes": "If the app crashes, it now sends a report so the problem can be fixed. The report doesn't say who you are, and you can turn this off in Settings. Deleting your account is also more reliable if you use more than one phone."
 }
