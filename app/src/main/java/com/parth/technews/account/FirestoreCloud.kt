@@ -26,7 +26,11 @@ import kotlinx.serialization.json.putJsonObject
  * Firestore, over its web interface. Each reader has users/ID and users/ID/stories/STORY, both with one text called "data".
  * The rules in firebase/firestore.rules let a reader reach only their own.
  */
-class FirestoreCloud @Inject constructor() : Cloud {
+class FirestoreCloud(private val place: String, project: String) : Cloud {
+    @Inject constructor() : this("https://firestore.googleapis.com/v1", BuildConfig.FIREBASE_PROJECT)
+
+    private val database = "projects/$project/databases/(default)/documents"
+
     override suspend fun read(pass: Pass): Stored? {
         val found = batchGet(pass, listOf(home(pass))).singleOrNull()?.get("found")?.jsonObject ?: return null
         return Stored(data(found), found.getValue("updateTime").jsonPrimitive.content)
@@ -65,7 +69,7 @@ class FirestoreCloud @Inject constructor() : Cloud {
 
     override suspend fun erase(pass: Pass) {
         while (true) {
-            val (code, answer) = call(pass, "$PLACE/${home(pass)}/stories?pageSize=300&mask.fieldPaths=none")
+            val (code, answer) = call(pass, "$place/${home(pass)}/stories?pageSize=300&mask.fieldPaths=none")
             if (code != 200) throw IOException("list: HTTP $code")
             val names = read(answer).jsonObject["documents"]?.jsonArray.orEmpty().map { it.jsonObject.getValue("name").jsonPrimitive.content }
             if (names.isEmpty()) break
@@ -91,7 +95,7 @@ class FirestoreCloud @Inject constructor() : Cloud {
         throw IOException(error)
     }
 
-    private suspend fun post(pass: Pass, method: String, body: JsonElement) = call(pass, "$PLACE/$DATABASE:$method", body)
+    private suspend fun post(pass: Pass, method: String, body: JsonElement) = call(pass, "$place/$database:$method", body)
 
     /** Sends [body], or only asks if there is none. Returns the HTTP code and the answer. */
     private suspend fun call(pass: Pass, address: String, body: JsonElement? = null): Pair<Int, String> = withContext(Dispatchers.IO) {
@@ -113,13 +117,10 @@ class FirestoreCloud @Inject constructor() : Cloud {
         }
     }
 
+    private fun home(pass: Pass) = "$database/users/${pass.reader}"
+    private fun story(pass: Pass, id: String) = "${home(pass)}/stories/$id"
+
     private companion object {
-        const val PLACE = "https://firestore.googleapis.com/v1"
-        const val DATABASE = "projects/${BuildConfig.FIREBASE_PROJECT}/databases/(default)/documents"
-
-        fun home(pass: Pass) = "$DATABASE/users/${pass.reader}"
-        fun story(pass: Pass, id: String) = "${home(pass)}/stories/$id"
-
         /** An id becomes part of an address, so it may hold nothing that changes where that leads. */
         fun safeId(id: String) = id.isNotEmpty() && id.length <= 64 && id.all { it.isLetterOrDigit() && it.code < 128 || it == '-' || it == '_' }
 

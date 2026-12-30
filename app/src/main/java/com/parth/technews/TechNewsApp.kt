@@ -9,6 +9,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.room.Room
 import androidx.work.Configuration
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.parth.technews.account.Account
 import com.parth.technews.account.AccountSync
 import com.parth.technews.account.Cloud
@@ -25,6 +26,7 @@ import com.parth.technews.data.Settings
 import com.parth.technews.data.minutes
 import com.parth.technews.widget.updateWidgets
 import com.parth.technews.work.DownloadWorker
+import com.parth.technews.work.LateNews
 import com.parth.technews.work.MorningAlarm
 import dagger.Module
 import dagger.Provides
@@ -36,6 +38,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -45,6 +48,7 @@ class TechNewsApp : Application(), Configuration.Provider {
     @Inject lateinit var alarm: MorningAlarm
     @Inject lateinit var news: NewsRepository
     @Inject lateinit var settings: Settings
+    @Inject lateinit var late: LateNews
     @Inject lateinit var account: AccountSync
 
     override val workManagerConfiguration get() = Configuration.Builder().setWorkerFactory(workers).build()
@@ -54,8 +58,11 @@ class TechNewsApp : Application(), Configuration.Provider {
         DownloadWorker.schedule(this)
         val scope = CoroutineScope(Dispatchers.Default)
         // Also when the time came from the reader's account.
-        scope.launch { settings.revealTime.distinctUntilChanged().collect { alarm.set() } }
+        scope.launch { combine(settings.revealTime, late.wanted, ::Pair).distinctUntilChanged().collect { alarm.set() } }
         scope.launch { account.keepUp() }
+        if (BuildConfig.FIREBASE_PROJECT.isNotEmpty()) scope.launch {
+            settings.crashReports.collect { FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(it) }
+        }
         // Keeps the widget the same as the News tab, for example after picking a favourite topic.
         scope.launch { news.headlines(minutes()).collect { updateWidgets(this@TechNewsApp) } }
     }

@@ -21,16 +21,22 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Rings at the reader's time. Exact if they allowed "Alarms & reminders", otherwise about then. */
-class MorningAlarm @Inject constructor(@ApplicationContext private val context: Context, private val settings: Settings) {
+class MorningAlarm @Inject constructor(@ApplicationContext private val context: Context, private val settings: Settings, private val late: LateNews) {
     private val manager = context.getSystemService(AlarmManager::class.java)
 
     fun canBeExact(): Boolean = Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms()
 
     suspend fun set() {
-        val at = RevealClock.next(ZonedDateTime.now(), settings.revealTime.first()).toInstant().toEpochMilli()
-        val intent = PendingIntent.getBroadcast(
-            context, 0, Intent(context, MorningReceiver::class.java).setAction(RING), PendingIntent.FLAG_IMMUTABLE
-        )
+        ring(RING, RevealClock.next(ZonedDateTime.now(), settings.revealTime.first()))
+        if (late.wanted.first()) ring(CHECK, LateNews.next(ZonedDateTime.now())) else manager.cancel(intent(CHECK))
+    }
+
+    private fun intent(action: String) =
+        PendingIntent.getBroadcast(context, 0, Intent(context, MorningReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE)
+
+    private fun ring(action: String, time: ZonedDateTime) {
+        val at = time.toInstant().toEpochMilli()
+        val intent = intent(action)
         if (canBeExact()) {
             try {
                 manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
@@ -44,6 +50,7 @@ class MorningAlarm @Inject constructor(@ApplicationContext private val context: 
 
     companion object {
         const val RING = "com.parth.technews.RING"
+        const val CHECK = "com.parth.technews.CHECK"
     }
 }
 
@@ -61,6 +68,7 @@ class MorningReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 alarm.set()
+                if (intent.action == MorningAlarm.CHECK) LateNewsWorker.start(context)
                 updateWidgets(context)
                 if (rang) {
                     val edition = news.editionAt(ZonedDateTime.now())

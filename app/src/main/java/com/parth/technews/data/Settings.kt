@@ -33,6 +33,10 @@ data class Choices(
     val morning: Boolean? = null,
     val evening: Boolean? = null,
     val names: Boolean? = null,
+    /** Whether crash reports are sent. */
+    val crashes: Boolean? = null,
+    /** Whether the owner is warned about late news. */
+    val late: Boolean? = null,
 )
 
 @Singleton
@@ -69,6 +73,9 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
     val eveningAlerts: Flow<Boolean> = store.data.map { it[EVENING] ?: true }
     val nameAlerts: Flow<Boolean> = store.data.map { it[NAMES] ?: true }
 
+    val crashReports: Flow<Boolean> = store.data.map { it[CRASHES] ?: true }.distinctUntilChanged()
+    val lateAlert: Flow<Boolean> = store.data.map { it[LATE] ?: true }
+
     val choices: Flow<Choices> = store.data.map(::read).distinctUntilChanged()
 
     /** The record of the last account sync, as JSON. */
@@ -89,12 +96,14 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
             now.put(MORNING, new.morning)
             now.put(EVENING, new.evening)
             now.put(NAMES, new.names)
+            now.put(CRASHES, new.crashes)
+            now.put(LATE, new.late)
         }
         return done
     }
 
     private fun read(now: Preferences) = Choices(
-        now[MINUTE], now[FAVOURITES].orEmpty(), now[FOLLOWED].orEmpty(), now[SPEED], now[LOOK], now[MORNING], now[EVENING], now[NAMES],
+        now[MINUTE], now[FAVOURITES].orEmpty(), now[FOLLOWED].orEmpty(), now[SPEED], now[LOOK], now[MORNING], now[EVENING], now[NAMES], now[CRASHES], now[LATE],
     )
 
     private fun <T : Any> MutablePreferences.put(key: Preferences.Key<T>, value: T?) {
@@ -119,6 +128,14 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
 
     suspend fun setNameAlerts(on: Boolean) {
         store.edit { it[NAMES] = on }
+    }
+
+    suspend fun setCrashReports(on: Boolean) {
+        store.edit { it[CRASHES] = on }
+    }
+
+    suspend fun setLateAlert(on: Boolean) {
+        store.edit { it[LATE] = on }
     }
 
     /** Follows [name] unless it is followed already, however it was typed. */
@@ -179,6 +196,8 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val MORNING = booleanPreferencesKey("alert_morning")
         val EVENING = booleanPreferencesKey("alert_evening")
         val NAMES = booleanPreferencesKey("alert_names")
+        val CRASHES = booleanPreferencesKey("crash_reports")
+        val LATE = booleanPreferencesKey("alert_late")
         val LAST_SYNC = stringPreferencesKey("last_sync")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }

@@ -1,10 +1,14 @@
 package com.parth.technews.account
 
+import com.parth.technews.BuildConfig
 import java.io.IOException
 import kotlinx.coroutines.flow.StateFlow
 
 /** The signed-in reader. */
-data class Reader(val id: String, val name: String?, val email: String?)
+data class Reader(val id: String, val name: String?, val email: String?) {
+    /** Whoever runs the news job. */
+    val owner: Boolean get() = id == BuildConfig.OWNER
+}
 
 /** Lets one reader reach their own data for about an hour. */
 class Pass(val reader: String, val token: String)

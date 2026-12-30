@@ -34,6 +34,7 @@ fun merge(phone: AccountData, base: AccountData?, account: AccountData?, sameAcc
         Choices(
             minute = pick { it.minute }, favourites = names { it.favourites }, followed = names { it.followed }.distinctBy { it.lowercase() }.toSet(),
             speed = pick { it.speed }, look = pick { it.look }, morning = pick { it.morning }, evening = pick { it.evening }, names = pick { it.names },
+            crashes = pick { it.crashes }, late = pick { it.late },
         ),
         kept.associateWith { there.saved[it] ?: phone.saved.getValue(it) },
     )

@@ -141,6 +141,7 @@ fun SettingsScreen(
                     SwitchRow(R.string.channel_name, R.string.alert_morning, state.alerts.morning, access.allowed) { onAction(SettingsAction.SetMorning(it)) }
                     SwitchRow(R.string.evening_title, R.string.alert_evening, state.alerts.evening, access.allowed) { onAction(SettingsAction.SetEvening(it)) }
                     SwitchRow(R.string.channel_followed, R.string.alert_names, state.alerts.names, access.allowed) { onAction(SettingsAction.SetNames(it)) }
+                    if (state.account.reader?.owner == true) SwitchRow(R.string.late_title, R.string.late_about, state.alerts.late, access.allowed) { onAction(SettingsAction.SetLate(it)) }
                 }
 
                 Part(R.string.reading) {
@@ -163,6 +164,8 @@ fun SettingsScreen(
                         supportingContent = { Text(if (update == null) stringResource(R.string.version_latest) else stringResource(R.string.update_title, update.versionName)) },
                         trailingContent = update?.let { { TextButton({ openLink(it.url) }) { Text(stringResource(R.string.update_get)) } } }, colors = plain(),
                     )
+                    // The accounts and the crash reports are in the same place, so a build has both or neither.
+                    if (state.account.available) SwitchRow(R.string.crash_title, R.string.crash_about, state.crashReports, true) { onAction(SettingsAction.SetCrashReports(it)) }
                     Choice(stringResource(R.string.privacy), stringResource(R.string.privacy_short)) { asking = Asking.Privacy }
                 }
             }
@@ -192,7 +195,10 @@ fun SettingsScreen(
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.privacy_phone))
-                    if (state.account.available) Text(stringResource(R.string.privacy_account))
+                    if (state.account.available) {
+                        Text(stringResource(R.string.privacy_account))
+                        Text(stringResource(R.string.privacy_crashes))
+                    }
                     Text(stringResource(R.string.privacy_sites))
                 }
             },

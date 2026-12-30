@@ -226,6 +226,15 @@
     <string name="version_latest">This is the newest version.</string>
     <string name="close">Close</string>
 
+    <string name="late_title">Late news</string>
+    <string name="late_about">If the morning edition isn\'t out by 5 AM. Only you see this, because you run the app.</string>
+    <string name="late_now">The morning edition isn\'t out yet</string>
+    <string name="late_body">The newest one is from %s. Tap to see the job that makes it.</string>
+    <string name="late_unknown">Couldn\'t check the morning edition</string>
+    <string name="late_unknown_body">The news files couldn\'t be read. Tap to see the job that makes them.</string>
+    <string name="crash_title">Send crash reports</string>
+    <string name="crash_about">If the app stops working, it reports what went wrong so it can be fixed.</string>
+
     <string name="account">Account</string>
     <string name="signed_out_title">Use the app on more than one phone</string>
     <string name="signed_out_body">Sign in to keep your settings and saved stories the same on each one. Everything else works without an account.</string>
@@ -251,6 +260,7 @@
     <string name="privacy">Privacy</string>
     <string name="privacy_short">What\'s kept, and where</string>
     <string name="privacy_phone">Your settings and saved stories are kept on this phone. The app shows no ads and doesn\'t track what you read.</string>
-    <string name="privacy_account">If you sign in, your name, email address, settings and saved stories are also kept with Firebase, a Google service. Whoever runs this app can see them there. Deleting your account removes them.</string>
+    <string name="privacy_account">If you sign in, your name, email address, settings and saved stories are also kept with Firebase, a Google service. Whoever runs this app can see them there. Deleting your account in Settings removes them all. If you no longer have the app, install it again and sign in to do that.</string>
+    <string name="privacy_crashes">If the app stops working, it sends a report through the same service: what went wrong, the phone\'s model and its Android version. It doesn\'t say who you are or what you read. You can turn this off in Settings.</string>
     <string name="privacy_sites">News, voices and updates come from GitHub, and photos from each publisher\'s site. Like any website, they can see your phone\'s internet address.</string>
 </resources>

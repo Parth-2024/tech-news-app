@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.net.toUri
 import com.parth.technews.MainActivity
 import com.parth.technews.R
 import com.parth.technews.data.Edition
@@ -65,6 +66,24 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         manager.notify(3, notification)
     }
 
+    /** Warns the owner that the job has not made today's edition. [latest] is the newest one, or null if that couldn't be checked. */
+    fun warnOfLateNews(latest: String?) {
+        if (!allowed()) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(NotificationChannel(LATE, context.getString(R.string.late_title), NotificationManager.IMPORTANCE_DEFAULT))
+        val open = PendingIntent.getActivity(context, 4, Intent(Intent.ACTION_VIEW, JOB.toUri()), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val body = if (latest == null) context.getString(R.string.late_unknown_body) else context.getString(R.string.late_body, latest)
+        val notification = NotificationCompat.Builder(context, LATE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(if (latest == null) R.string.late_unknown else R.string.late_now))
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        manager.notify(4, notification)
+    }
+
     private fun allowed() = Build.VERSION.SDK_INT < 33 ||
         context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
@@ -99,5 +118,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         const val CHANNEL = "morning"
         const val EVENING = "evening"
         const val FOLLOWED = "followed"
+        const val LATE = "late"
+        const val JOB = "https://github.com/Parth-2024/tech-news-app/actions/workflows/nightly.yml"
     }
 }
