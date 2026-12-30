@@ -42,8 +42,8 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "0.19.0"
+        versionCode = 21
+        versionName = "0.20.0"
         for (name in listOf("FIREBASE_PROJECT", "GOOGLE_CLIENT")) buildConfigField("String", name, "\"${firebase[name].orEmpty()}\"")
         buildConfigField("String", "OWNER", "\"${local.getProperty("owner").orEmpty()}\"")
         buildConfigField("String", "HELP_URL", "\"${local.getProperty("help").orEmpty()}\"")

@@ -42,7 +42,7 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - An account is optional. Signing in with Google keeps settings and saved stories the same on every phone. The app does everything else without one. Signing in, signing out or deleting the account never removes what is on the phone.
 - One settings page holds the news time, alerts, follows, appearance, listening speed, account and privacy.
 - Inferred: summaries are original wording. Article text and photos are not copied.
-- Undecided: the app's final name. "Tech News" is the working name.
+- The app is called TechDawn, written with a capital D. Parth chose the name and the sunrise icon on 2026-12-30. The package name and the repository keep the old name, so updates and links keep working.
 
 ## Evidence on Hand
 - Live feeds from major tech publications.

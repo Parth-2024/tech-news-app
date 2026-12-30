@@ -28,7 +28,7 @@ jobs:
           notes=$(jq -re .notes release/version.json)
           file="tech-news-$name.apk"
           cp release/tech-news.apk "$file"
-          gh release view "v$name" >/dev/null 2>&1 || gh release create "v$name" "$file" --title "Tech News $name" --notes "$notes" --target "$GITHUB_SHA"
+          gh release view "v$name" >/dev/null 2>&1 || gh release create "v$name" "$file" --title "TechDawn $name" --notes "$notes" --target "$GITHUB_SHA"
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/v$name/$file"
           curl -fsSL -o downloaded.apk "$url"
           cmp downloaded.apk release/tech-news.apk

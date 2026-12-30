@@ -1,4 +1,4 @@
-# Tech News
+# TechDawn
 
 An Android app with one short tech news edition each morning and a weekly guide to the top AI models.
 

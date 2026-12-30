@@ -1,5 +1,5 @@
 ---
-name: Tech News
+name: TechDawn
 description: The usual news app done properly, on a cool pale ground with one clear blue.
 colors:
   primary: "#1A5FD0"
