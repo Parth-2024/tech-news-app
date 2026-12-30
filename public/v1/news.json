@@ -34,7 +34,9 @@
      "term": "cloud",
      "meaning": "A network of remote servers hosted on the internet to store, manage, and process information."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-721e1da85e2b.mp3",
+   "audio_seconds": 50
   },
   {
    "id": "5fd91c8bcba7",
@@ -72,7 +74,9 @@
      "term": "CPU",
      "meaning": "The primary chip inside a computer that carries out instructions and processes information."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-5fd91c8bcba7.mp3",
+   "audio_seconds": 55
   },
   {
    "id": "410813efb31a",
@@ -96,7 +100,9 @@
      "term": "machine learning",
      "meaning": "A type of computer system that learns and improves from experience without being explicitly programmed."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-410813efb31a.mp3",
+   "audio_seconds": 42
   },
   {
    "id": "1e753c59111c",
@@ -130,7 +136,9 @@
      "term": "startup",
      "meaning": "A newly established business designed to grow rapidly."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-1e753c59111c.mp3",
+   "audio_seconds": 44
   },
   {
    "id": "eaf74871c5d0",
@@ -166,7 +174,9 @@
      "term": "patches",
      "meaning": "Software updates meant to fix security flaws or improve performance."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-eaf74871c5d0.mp3",
+   "audio_seconds": 50
   },
   {
    "id": "4366badecf79",
@@ -202,7 +212,9 @@
      "term": "servers",
      "meaning": "Powerful computers that provide functionality and data to other computers over a network."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-4366badecf79.mp3",
+   "audio_seconds": 34
   },
   {
    "id": "86f0d9a90acb",
@@ -231,7 +243,9 @@
     }
    ],
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0%2C10.774015657569%2C100%2C78.451968684863&w=1200",
-   "terms": []
+   "terms": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-86f0d9a90acb.mp3",
+   "audio_seconds": 43
   },
   {
    "id": "ce969faaa208",
@@ -259,7 +273,9 @@
      "term": "orbital",
      "meaning": "Relating to the curved path of an object revolving around a planet or moon in space."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-ce969faaa208.mp3",
+   "audio_seconds": 52
   },
   {
    "id": "c72f9d0df8ea",
@@ -287,7 +303,9 @@
      "term": "viscosity",
      "meaning": "The state of being thick, sticky, and semifluid in consistency due to internal friction."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-c72f9d0df8ea.mp3",
+   "audio_seconds": 44
   },
   {
    "id": "b6d56cd2c3f3",
@@ -319,7 +337,9 @@
      "term": "diffraction gratings",
      "meaning": "Optical components with a periodic structure that split and bend light into several beams."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-b6d56cd2c3f3.mp3",
+   "audio_seconds": 40
   },
   {
    "id": "db2e38410652",
@@ -347,7 +367,9 @@
      "term": "biosignatures",
      "meaning": "Any substance, property, or phenomenon that provides scientific evidence of past or present life."
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-db2e38410652.mp3",
+   "audio_seconds": 45
   },
   {
    "id": "790adafd56fa",
@@ -366,7 +388,10 @@
     }
    ],
    "image": "https://images.macrumors.com/t/-CV6eWobN2rZ-9lCcbnibyTCe2I=/1794x/article-new/2021/05/app-store-blue-banner-epic-1.jpg",
-   "terms": []
+   "terms": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-790adafd56fa.mp3",
+   "audio_seconds": 42
   }
- ]
+ ],
+ "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-30-headlines.mp3"
 }
