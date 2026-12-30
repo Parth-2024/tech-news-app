@@ -59,6 +59,10 @@ Listen now: a tonal button with a play icon, on the card's bottom row and under 
 
 Explain simply: an outlined button above the story's text opens a panel with up to five technical words and their plain meanings, in the order they appear. It says AI wrote them. A story without technical words has no button.
 
+Ask about this story: on the story page after "Why it matters", a text field with Ask inside it, and two ready questions as outlined chips until something has been asked. Answers stay in one panel below, newest first, each under its question in bold, and the panel says AI wrote them and can be wrong. A failed question stays with its reason and, when it helps, Try again.
+
+Feedback: "Report a problem with this story" is a text button at the end of a story, and "Send feedback" is a row in Settings under About. Both open the same sheet with one field and one filled Send button. What was typed stays if sending fails. Only the owner has "Feedback from readers", a plain list with Remove on each.
+
 Headlines button: a floating "Listen now" in the middle, just above the two tabs, on both of them. It reads only the headlines of the edition on screen, or of the latest one on AI Models. While they are on, it holds play or pause, and restart. It is hidden on Saved, search and the story page, and when there is no recording. Lists end with 96 dp of space so it never hides the last item.
 
 Update notice: the same coloured card as the welcome, at the top of the News list. "Not now" hides it until the next day.

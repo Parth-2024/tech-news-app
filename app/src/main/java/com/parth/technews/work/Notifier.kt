@@ -68,6 +68,23 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         manager.notify(3, notification)
     }
 
+    /** Tells the owner that readers wrote. [latest] is the newest message. */
+    fun tellOfFeedback(count: Int, latest: String) {
+        if (!allowed()) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(NotificationChannel(READERS, context.getString(R.string.readers), NotificationManager.IMPORTANCE_DEFAULT))
+        val open = PendingIntent.getActivity(context, 5, MainActivity.openFeedback(context), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val notification = NotificationCompat.Builder(context, READERS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.resources.getQuantityString(R.plurals.readers_wrote, count, count))
+            .setContentText(latest)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(latest))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        manager.notify(5, notification)
+    }
+
     /** Warns the owner that the job has not made today's edition. [latest] is the newest one, or null if that couldn't be checked. */
     fun warnOfLateNews(latest: String?) {
         if (!allowed()) return
@@ -121,6 +138,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         const val EVENING = "evening"
         const val FOLLOWED = "followed"
         const val LATE = "late"
+        const val READERS = "readers"
         const val JOB = "https://github.com/Parth-2024/tech-news-app/actions/workflows/nightly.yml"
     }
 }

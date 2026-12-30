@@ -235,6 +235,45 @@
     <string name="crash_title">Send crash reports</string>
     <string name="crash_about">If the app stops working, it reports what went wrong so it can be fixed.</string>
 
+    <string name="ask_title">Ask about this story</string>
+    <string name="ask_hint">Your question</string>
+    <string name="ask">Ask</string>
+    <string name="ask_simply">Explain this simply</string>
+    <string name="ask_short">Sum it up in one sentence</string>
+    <string name="ask_waiting">Finding an answer</string>
+    <string name="ask_note">AI answered from the story above. It can be wrong, so check the sources for anything important.</string>
+    <string name="ask_failed">Couldn\'t get an answer. Check your connection and try again.</string>
+    <string name="ask_my_limit">You\'ve reached today\'s limit for questions. You can ask again tomorrow.</string>
+    <string name="ask_all_limit">The app has reached today\'s limit for questions. You can ask again tomorrow.</string>
+    <string name="ask_gone">This story is no longer online, so questions about it can\'t be answered.</string>
+
+    <string name="feedback">Send feedback</string>
+    <string name="feedback_about">Report a problem or suggest something</string>
+    <string name="feedback_hint">Your feedback</string>
+    <string name="report">Report a problem with this story</string>
+    <string name="report_hint">What\'s wrong?</string>
+    <string name="feedback_note">This goes to the person who runs the app, with your app and Android version. Your name isn\'t included, so add it if you\'d like a reply.</string>
+    <string name="feedback_failed">Couldn\'t send it. Check your connection and try again.</string>
+    <string name="feedback_limit">Too much feedback was sent today. Please try again tomorrow.</string>
+    <string name="feedback_sent">Thanks. Your feedback was sent.</string>
+    <string name="send">Send</string>
+    <string name="sending">Sending</string>
+    <string name="readers">Feedback from readers</string>
+    <string name="readers_about">Only you see this, because you run the app</string>
+    <string name="readers_none">No feedback yet</string>
+    <string name="readers_none_body">What readers send from Settings or a story shows up here.</string>
+    <string name="readers_failed">Couldn\'t load the feedback</string>
+    <string name="readers_failed_body">Check your connection and try again.</string>
+    <plurals name="readers_wrote">
+        <item quantity="one">New feedback from a reader</item>
+        <item quantity="other">%d new messages from readers</item>
+    </plurals>
+    <string name="about_story">About: %s</string>
+    <string name="sent_from">%1$s, version %2$s</string>
+    <string name="remove">Remove</string>
+    <string name="remove_title">Remove this feedback?</string>
+    <string name="remove_body">You won\'t be able to read it again.</string>
+
     <string name="account">Account</string>
     <string name="signed_out_title">Use the app on more than one phone</string>
     <string name="signed_out_body">Sign in to keep your settings and saved stories the same on each one. Everything else works without an account.</string>
@@ -262,5 +301,6 @@
     <string name="privacy_phone">Your settings and saved stories are kept on this phone. The app shows no ads and doesn\'t track what you read.</string>
     <string name="privacy_account">If you sign in, your name, email address, settings and saved stories are also kept with Firebase, a Google service. Whoever runs this app can see them there. Deleting your account in Settings removes them all. If you no longer have the app, install it again and sign in to do that.</string>
     <string name="privacy_crashes">If the app stops working, it sends a report through the same service: what went wrong, the phone\'s model and its Android version. It doesn\'t say who you are or what you read. You can turn this off in Settings.</string>
+    <string name="privacy_help">If you ask about a story, the question goes to Cloudflare, where an AI answers it, and the app doesn\'t store it there. Feedback you send is stored there until whoever runs this app removes it. To limit how much each phone can send, a scrambled form of its internet address is kept for a short time.</string>
     <string name="privacy_sites">News, voices and updates come from GitHub, and photos from each publisher\'s site. Like any website, they can see your phone\'s internet address.</string>
 </resources>

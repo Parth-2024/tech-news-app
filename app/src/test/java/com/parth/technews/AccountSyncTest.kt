@@ -170,7 +170,7 @@ class AccountSyncTest {
     }
 }
 
-private class FakeAccount(id: String?) : Account {
+class FakeAccount(id: String?) : Account {
     override val available = true
     override val reader = MutableStateFlow(id?.let { Reader(it, null, null) })
     var gone = false

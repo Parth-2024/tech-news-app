@@ -36,11 +36,13 @@ class DownloadWorker @AssistedInject constructor(
     private val notifier: Notifier,
     private val settings: Settings,
     private val account: AccountSync,
+    private val readers: ReaderFeedback,
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         account.sync()
         val complete = news.refresh()
         updateWidgets(context)
+        readers.check()
         if (inputData.getBoolean(NOTIFY, false)) {
             val edition = news.editionAt(ZonedDateTime.now())
             if (edition?.edition == LocalDate.now().toString()) {

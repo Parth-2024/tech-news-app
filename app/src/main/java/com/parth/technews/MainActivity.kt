@@ -15,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.parth.technews.data.Look
 import com.parth.technews.ui.Action
+import com.parth.technews.ui.HelpAction
+import com.parth.technews.ui.HelpViewModel
 import com.parth.technews.ui.MainScreen
 import com.parth.technews.ui.MainViewModel
 import com.parth.technews.ui.NewsTheme
@@ -26,6 +28,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
     private val settings: SettingsViewModel by viewModels()
+    private val help: HelpViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -42,7 +45,7 @@ class MainActivity : ComponentActivity() {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(bars, bars)
             }
-            NewsTheme(dark) { MainScreen(viewModel, settings) }
+            NewsTheme(dark) { MainScreen(viewModel, settings, help) }
         }
         // Turning the phone, or coming back from the recent apps, must not open the story again.
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) openStory(intent)
@@ -56,6 +59,7 @@ class MainActivity : ComponentActivity() {
     /** Only an id is taken from outside. The story itself comes from the phone's own editions. */
     private fun openStory(intent: Intent) {
         intent.getStringExtra(STORY)?.let { viewModel.onAction(Action.OpenStory(it)) }
+        if (intent.getBooleanExtra(FEEDBACK, false)) help.onAction(HelpAction.OpenFeedback)
     }
 
     override fun onStart() {
@@ -66,6 +70,10 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val STORY = "story"
+        private const val FEEDBACK = "feedback"
+
+        /** Opens the list of what readers wrote. */
+        fun openFeedback(context: Context): Intent = open(context).putExtra(FEEDBACK, true)
 
         /** Opens the app, on one story if [storyId] is given. */
         fun open(context: Context, storyId: String? = null): Intent = Intent(context, MainActivity::class.java)

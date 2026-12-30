@@ -16,7 +16,9 @@ import com.parth.technews.account.Cloud
 import com.parth.technews.account.FirebaseAccount
 import com.parth.technews.account.FirestoreCloud
 import com.parth.technews.data.Downloads
+import com.parth.technews.data.Help
 import com.parth.technews.data.HttpDownloads
+import com.parth.technews.data.HttpHelp
 import com.parth.technews.data.NewsDao
 import com.parth.technews.data.NewsDatabase
 import com.parth.technews.data.NewsRepository
@@ -82,6 +84,8 @@ object AppModule {
     @Provides fun account(firebase: FirebaseAccount): Account = firebase
 
     @Provides fun cloud(firestore: FirestoreCloud): Cloud = firestore
+
+    @Provides fun help(http: HttpHelp): Help = http
 
     @Provides fun downloads(http: HttpDownloads): Downloads = http
 

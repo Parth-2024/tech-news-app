@@ -76,7 +76,8 @@ private enum class Tab(@StringRes val label: Int, @StringRes val title: Int, @Dr
 }
 
 @Composable
-fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel) {
+fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel, help: HelpViewModel) {
+    val helping by help.state.collectAsStateWithLifecycle()
     val chosen by settings.state.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -87,7 +88,7 @@ fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel) {
     LaunchedEffect(viewModel) { viewModel.listenFailed.collect { snackbar.showSnackbar(listenFailed) } }
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
     LaunchedEffect(state.edition?.edition, state.edition?.evening?.isEmpty()) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
-    MainScreenContent(state, chosen, snackbar, viewModel.storyOpened, viewModel::onAction, settings::onAction)
+    MainScreenContent(state, chosen, helping, snackbar, viewModel.storyOpened, help.sent, help.feedbackOpened, viewModel::onAction, settings::onAction, help::onAction)
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -95,10 +96,14 @@ fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel) {
 private fun MainScreenContent(
     state: MainState,
     chosen: SettingsState,
+    help: HelpState,
     snackbar: SnackbarHostState,
     storyOpened: Flow<Story>,
+    feedbackSent: Flow<Unit>,
+    feedbackOpened: Flow<Unit>,
     onAction: (Action) -> Unit,
     onSettings: (SettingsAction) -> Unit,
+    onHelp: (HelpAction) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(Tab.News) }
     var savedOpen by rememberSaveable { mutableStateOf(false) }
@@ -117,6 +122,15 @@ private fun MainScreenContent(
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(storyOpened) { storyOpened.collect { openStory = FileJson.encodeToString(it) } }
+    // Writing feedback: about this story, or about the app when it is empty. Null while the sheet is closed.
+    var writing by rememberSaveable { mutableStateOf<String?>(null) }
+    var readingFeedback by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(feedbackOpened) {
+        feedbackOpened.collect {
+            openStory = null
+            readingFeedback = true
+        }
+    }
     var weekOpen by rememberSaveable { mutableStateOf(false) }
     val weekList = rememberLazyListState()
     val openWeek: () -> Unit = {
@@ -133,6 +147,12 @@ private fun MainScreenContent(
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
     val uris = LocalUriHandler.current
+    LaunchedEffect(feedbackSent, resources) {
+        feedbackSent.collect {
+            writing = null
+            scope.launch { snackbar.showSnackbar(resources.getString(R.string.feedback_sent)) }
+        }
+    }
     val openLink: (String) -> Unit = { url ->
         try {
             if (url.startsWith("https://")) uris.openUri(url)
@@ -144,13 +164,16 @@ private fun MainScreenContent(
     }
 
     SharedTransitionLayout {
-        AnimatedContent(openStory ?: SETTINGS.takeIf { settingsOpen } ?: WEEK.takeIf { weekOpen && state.week != null } ?: COMPARE.takeIf { pair != null && state.guide != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
+        AnimatedContent(openStory ?: FEEDBACK.takeIf { readingFeedback && help.owner } ?: SETTINGS.takeIf { settingsOpen } ?: WEEK.takeIf { weekOpen && state.week != null } ?: COMPARE.takeIf { pair != null && state.guide != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
             val visibility = this
             val photo: PhotoModifier = { Modifier.sharedElement(rememberSharedContentState(it.id), visibility) }
             val week = state.week
-            if (json == SETTINGS) {
+            if (json == FEEDBACK) {
+                BackHandler { readingFeedback = false }
+                FeedbackScreen(help, onHelp) { readingFeedback = false }
+            } else if (json == SETTINGS) {
                 BackHandler { settingsOpen = false }
-                SettingsScreen(state, chosen, snackbar, { topicsOpen = true }, openLink, onAction, onSettings) { settingsOpen = false }
+                SettingsScreen(state, chosen, help, snackbar, { topicsOpen = true }, { writing = "" }, { readingFeedback = true }, openLink, onAction, onSettings) { settingsOpen = false }
             } else if (json == WEEK) {
                 BackHandler { weekOpen = false }
                 if (week != null) WeekScreen(week, state.guide, weekList, { openStory = FileJson.encodeToString(it) }, { weekOpen = false; tab = Tab.Models }) { weekOpen = false }
@@ -163,7 +186,7 @@ private fun MainScreenContent(
             } else if (json != null) {
                 val story = remember(json) { FileJson.decodeFromString<Story>(json) }
                 BackHandler { openStory = null }
-                StoryScreen(story, story.id in state.savedIds, state.listening, snackbar, photo, openLink, { openStory = null }, onAction)
+                StoryScreen(story, story.id in state.savedIds, state.listening, help, snackbar, photo, openLink, { openStory = null }, { writing = json }, onHelp, onAction)
             } else {
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
@@ -175,6 +198,13 @@ private fun MainScreenContent(
         }
     }
     if (daysOpen) DaysSheet(state, pastDay, { day = it }, openWeek) { daysOpen = false }
+    writing?.let { about ->
+        val story = remember(about) { if (about.isEmpty()) null else FileJson.decodeFromString<Story>(about) }
+        FeedbackSheet(story, help, onHelp) {
+            writing = null
+            onHelp(HelpAction.Typing)
+        }
+    }
     if (topicsOpen) FollowSheet(state.followed, state.favourites, onAction) {
         topicsOpen = false
         newsList.requestScrollToItem(0)
@@ -189,6 +219,9 @@ private const val COMPARE = "compare"
 
 /** The same for the settings. */
 private const val SETTINGS = "settings"
+
+/** The same for what readers wrote. */
+private const val FEEDBACK = "feedback"
 
 /** The two tabs and the saved list. */
 @OptIn(ExperimentalMaterial3Api::class)

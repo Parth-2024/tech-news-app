@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import java.time.LocalDate
@@ -138,6 +139,13 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         store.edit { it[LATE] = on }
     }
 
+    /** The newest feedback the owner has been told of or has seen. */
+    val feedbackSeen: Flow<Long> = store.data.map { it[FEEDBACK] ?: 0 }
+
+    suspend fun setFeedbackSeen(id: Long) {
+        store.edit { it[FEEDBACK] = maxOf(id, it[FEEDBACK] ?: 0) }
+    }
+
     /** Follows [name] unless it is followed already, however it was typed. */
     suspend fun follow(name: String) {
         store.edit { now ->
@@ -198,6 +206,7 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val NAMES = booleanPreferencesKey("alert_names")
         val CRASHES = booleanPreferencesKey("crash_reports")
         val LATE = booleanPreferencesKey("alert_late")
+        val FEEDBACK = longPreferencesKey("feedback_seen")
         val LAST_SYNC = stringPreferencesKey("last_sync")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }

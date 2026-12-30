@@ -31,8 +31,9 @@ if (firebaseFile.exists()) {
     apply(plugin = "com.google.firebase.crashlytics")
 }
 
-// The account id of whoever runs the news job. Only they get the late news warning.
-val owner = Properties().apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }.getProperty("owner").orEmpty()
+// Kept out of this repo. "owner" is the account id of whoever runs the app: only they get the late news warning and read the
+// feedback. "help" is the address of help/worker.js. Without it, the app builds without questions and feedback.
+val local = Properties().apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
 
 android {
     namespace = "com.parth.technews"
@@ -41,10 +42,11 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.17.0"
+        versionCode = 19
+        versionName = "0.18.0"
         for (name in listOf("FIREBASE_PROJECT", "GOOGLE_CLIENT")) buildConfigField("String", name, "\"${firebase[name].orEmpty()}\"")
-        buildConfigField("String", "OWNER", "\"$owner\"")
+        buildConfigField("String", "OWNER", "\"${local.getProperty("owner").orEmpty()}\"")
+        buildConfigField("String", "HELP_URL", "\"${local.getProperty("help").orEmpty()}\"")
         buildConfigField("String", "FILES_URL", "\"https://raw.githubusercontent.com/Parth-2024/tech-news-app/main/public/v1/\"")
         buildConfigField("String", "RELEASES_URL", "\"https://github.com/Parth-2024/tech-news-app/releases/\"")
     }

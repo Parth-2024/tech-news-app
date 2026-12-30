@@ -86,8 +86,11 @@ private val Look.label: Int
 fun SettingsScreen(
     main: MainState,
     state: SettingsState,
+    help: HelpState,
     snackbar: SnackbarHostState,
     openFollow: () -> Unit,
+    writeFeedback: () -> Unit,
+    readFeedback: () -> Unit,
     openLink: (String) -> Unit,
     onMain: (Action) -> Unit,
     onAction: (SettingsAction) -> Unit,
@@ -164,6 +167,8 @@ fun SettingsScreen(
                         supportingContent = { Text(if (update == null) stringResource(R.string.version_latest) else stringResource(R.string.update_title, update.versionName)) },
                         trailingContent = update?.let { { TextButton({ openLink(it.url) }) { Text(stringResource(R.string.update_get)) } } }, colors = plain(),
                     )
+                    if (help.available) Choice(stringResource(R.string.feedback), stringResource(R.string.feedback_about), writeFeedback)
+                    if (help.owner) Choice(stringResource(R.string.readers), stringResource(R.string.readers_about), readFeedback)
                     // The accounts and the crash reports are in the same place, so a build has both or neither.
                     if (state.account.available) SwitchRow(R.string.crash_title, R.string.crash_about, state.crashReports, true) { onAction(SettingsAction.SetCrashReports(it)) }
                     Choice(stringResource(R.string.privacy), stringResource(R.string.privacy_short)) { asking = Asking.Privacy }
@@ -199,6 +204,7 @@ fun SettingsScreen(
                         Text(stringResource(R.string.privacy_account))
                         Text(stringResource(R.string.privacy_crashes))
                     }
+                    if (help.available) Text(stringResource(R.string.privacy_help))
                     Text(stringResource(R.string.privacy_sites))
                 }
             },

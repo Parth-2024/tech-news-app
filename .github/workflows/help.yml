@@ -1,0 +1,21 @@
+name: Help service
+
+# Tests the service behind "Ask about this story" and feedback. Putting it online is done by hand in Cloudflare.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["help/**", ".github/workflows/help.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: node --test help/worker.test.mjs

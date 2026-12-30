@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,6 +23,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -50,10 +53,13 @@ fun StoryScreen(
     story: Story,
     saved: Boolean,
     listening: Listening?,
+    help: HelpState,
     snackbar: SnackbarHostState,
     photo: PhotoModifier,
     openLink: (String) -> Unit,
     close: () -> Unit,
+    report: () -> Unit,
+    onHelp: (HelpAction) -> Unit,
     onAction: (Action) -> Unit,
 ) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
@@ -72,7 +78,7 @@ fun StoryScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.readable()) {
                 var hasPhoto by remember(story.id) { mutableStateOf(story.image != null) }
                 StoryPhoto(story, photo(story)) { hasPhoto = it }
@@ -96,12 +102,14 @@ fun StoryScreen(
                         Text(stringResource(R.string.why_title), Modifier.padding(top = 28.dp, bottom = 4.dp).semantics { heading() }, style = type.titleMedium)
                         Text(story.why, style = type.bodyLarge)
                     }
+                    if (help.available) AskPart(story, help, onHelp)
                     Text(stringResource(R.string.sources_title), Modifier.padding(top = 28.dp, bottom = 8.dp).semantics { heading() }, style = type.titleMedium)
                     story.links.forEachIndexed { index, link ->
                         val label = @Composable { Text(stringResource(R.string.open_story, link.name)) }
                         if (index == 0) Button({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
                         else OutlinedButton({ openLink(link.url) }, Modifier.fillMaxWidth()) { label() }
                     }
+                    if (help.available) TextButton(report, Modifier.padding(top = 16.dp)) { Text(stringResource(R.string.report)) }
                 }
             }
         }
