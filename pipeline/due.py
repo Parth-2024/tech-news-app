@@ -25,7 +25,7 @@ def due(now: datetime, folder: Path) -> bool:
         return True
     if not any(start <= here.hour < start + RETRY_HOURS for start in (MORNING_HOUR, FROM_HOUR)):
         return False
-    return any("terms" not in s for s in all_stories(edition)) or bool(missing(edition))
+    return any("terms" not in s or "earlier" not in s for s in all_stories(edition)) or bool(missing(edition))
 
 
 if __name__ == "__main__":
