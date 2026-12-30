@@ -5,6 +5,7 @@ on:
     # GitHub started the two nightly runs of 29 December about 6 hours late, and can skip some. So there is one every half
     # hour, and "due" ends it early unless the morning edition (from 02:00 in India) or evening update (from 18:00) is missing.
     - cron: "7,37 * * * *"
+  # The Cloudflare timer in timer/worker.js starts the job this way, on time.
   workflow_dispatch:
   # Try a change to the job straight away.
   push:
@@ -33,7 +34,7 @@ jobs:
 
   publish:
     needs: due
-    if: ${{ github.event_name != 'schedule' || needs.due.outputs.due == 'true' }}
+    if: ${{ github.event_name == 'push' || needs.due.outputs.due == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:

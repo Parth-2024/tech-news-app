@@ -1,7 +1,7 @@
 """Say whether a scheduled run has anything to do. Run: python -m pipeline.due
 
-GitHub can start a scheduled run hours late, or never. So the workflow is scheduled every half hour, and this looks at the
-clock and at what is already published. Prints "due=true" or "due=false" for the workflow."""
+GitHub can start a scheduled run hours late, or never. So a Cloudflare timer (timer/worker.js) starts it on time, with a
+half-hourly GitHub schedule as the backup, and this looks at the clock and at what is already published. Prints "due=true" or "due=false" for the workflow."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
