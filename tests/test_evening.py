@@ -28,8 +28,8 @@ def test_a_story_needs_two_publications():
 
 def test_only_news_since_the_morning_is_offered_next_to_what_was_told():
     asked = []
-    evening.build(edition(), items(), {"id3"}, lambda s, text, schema: asked.append(json.loads(text)) or {"stories": []}, None)
-    assert [i["id"] for i in asked[0]["items"]] == ["id1", "id2"] and asked[0]["morning"][0]["headline"] == "Morning"
+    evening.build(edition(), items(), {"id3"}, lambda s, text, schema: asked.append(json.loads(text)) or {"stories": []}, None, [{"headline": "Morning"}])
+    assert [i["id"] for i in asked[0]["items"]] == ["id1", "id2"] and asked[0]["told"][0]["headline"] == "Morning"
 
 
 def test_nothing_new_asks_nothing_and_a_broken_answer_is_not_a_quiet_day():

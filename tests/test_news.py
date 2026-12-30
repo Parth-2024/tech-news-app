@@ -116,7 +116,7 @@ def test_repeats_and_odd_answers():
 def test_edition_is_dated_in_india_and_skips_seen_stories():
     sent = []
     def ask(system, text, schema):
-        sent.extend(json.loads(text))
+        sent.extend(json.loads(text)["items"])
         return {"stories": [pick(n) for n in range(20)]}
     got = news.build(NOW, [item(n) for n in range(20)], {"id0"}, ask, lambda i: "https://a.com/1.jpg" if i.id == "id1" else "")
     assert got["edition"] == "2026-12-29"
@@ -146,3 +146,16 @@ def test_index_lists_the_newest_days_first_and_never_itself(tmp_path):
     index = json.loads((tmp_path / "index.json").read_text())
     assert index["editions"][0] == "2026-12-20" and len(index["editions"]) == 14
     assert news.seen_ids(tmp_path) == set()
+
+
+def test_the_ai_is_told_what_readers_already_know(tmp_path):
+    story = {"id": "a", "summary": "x" * 900}
+    for day in range(1, 8):
+        news.save(tmp_path / f"2026-12-0{day}.json", {"stories": [{**story, "headline": f"Day {day}"}], "evening": [{**story, "headline": "Late"}]})
+    told = news.told_lately(tmp_path)
+    assert [t["headline"] for t in told] == [h for day in range(3, 8) for h in (f"Day {day}", "Late")]
+    assert told[0]["day"] == "2026-12-03" and len(told[0]["summary"]) == 500
+    asked = []
+    picks = {"stories": [pick(n) for n in range(6)]}
+    news.build(NOW, [item(n) for n in range(6)], set(), lambda s, text, schema: asked.append(json.loads(text)) or picks, lambda i: "", told)
+    assert asked[0]["told"] == told and len(asked[0]["items"]) == 6
