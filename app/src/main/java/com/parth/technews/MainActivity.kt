@@ -2,8 +2,11 @@ package com.parth.technews
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -12,6 +15,7 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.parth.technews.data.Look
 import com.parth.technews.ui.Action
@@ -31,12 +35,22 @@ class MainActivity : ComponentActivity() {
     private val help: HelpViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The opening screen covers reading the phone's own copy of the news, never a download.
+        val latest = SystemClock.uptimeMillis() + LONGEST_OPENING
+        val opening = installSplashScreen()
+        opening.setKeepOnScreenCondition {
+            (!viewModel.state.value.loaded || settings.look.value == null) && SystemClock.uptimeMillis() < latest
+        }
+        opening.setOnExitAnimationListener { screen ->
+            screen.view.animate().alpha(0f).setDuration(150).withEndAction(screen::remove).start()
+        }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            val chosen by settings.state.collectAsStateWithLifecycle()
-            val dark = when (chosen.look) {
-                Look.System -> isSystemInDarkTheme()
+            val look by settings.look.collectAsStateWithLifecycle()
+            LaunchedEffect(look) { look?.let(::matchOpening) }
+            val dark = when (look) {
+                null, Look.System -> isSystemInDarkTheme()
                 Look.Light -> false
                 Look.Dark -> true
             }
@@ -49,6 +63,18 @@ class MainActivity : ComponentActivity() {
         }
         // Turning the phone, or coming back from the recent apps, must not open the story again.
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) openStory(intent)
+    }
+
+    /** Android draws the opening screen before the app runs, so it has to be told now how the next one looks. */
+    private fun matchOpening(look: Look) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        splashScreen.setSplashScreenTheme(
+            when (look) {
+                Look.System -> Resources.ID_NULL
+                Look.Light -> R.style.Opening_Light
+                Look.Dark -> R.style.Opening_Dark
+            }
+        )
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -69,6 +95,8 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        /** In milliseconds. After this the app shows, whatever is still loading. */
+        private const val LONGEST_OPENING = 1_000L
         private const val STORY = "story"
         private const val FEEDBACK = "feedback"
 

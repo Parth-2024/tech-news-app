@@ -64,6 +64,9 @@ class SettingsViewModel @Inject constructor(private val settings: Settings, priv
 
     val state = combine(accountState, alerts, settings.look, settings.speed, settings.crashReports, ::SettingsState).stateIn(viewModelScope, SharingStarted.Eagerly, SettingsState())
 
+    /** The chosen look, or null until it has been read from the phone. */
+    val look = settings.look.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     fun onAction(action: SettingsAction) {
         when (action) {
             is SettingsAction.SignIn -> work(R.string.sign_in_failed) { account.signIn(action.googleToken) }

@@ -42,8 +42,8 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.20.0"
+        versionCode = 22
+        versionName = "0.20.1"
         for (name in listOf("FIREBASE_PROJECT", "GOOGLE_CLIENT")) buildConfigField("String", name, "\"${firebase[name].orEmpty()}\"")
         buildConfigField("String", "OWNER", "\"${local.getProperty("owner").orEmpty()}\"")
         buildConfigField("String", "HELP_URL", "\"${local.getProperty("help").orEmpty()}\"")
@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.compose.preview)
     debugImplementation(libs.compose.tooling)
     implementation(libs.activity.compose)
+    implementation(libs.splashscreen)
     implementation(libs.lifecycle.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

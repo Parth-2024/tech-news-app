@@ -23,4 +23,17 @@
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
     </style>
+    <!-- The opening screen. It follows the phone's light or dark, unless the reader chose one in the app. -->
+    <style name="Opening" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_opening</item>
+        <item name="windowSplashScreenAnimationDuration">600</item>
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
+    </style>
+    <style name="Opening.Light">
+        <item name="windowSplashScreenBackground">#F6F8FC</item>
+    </style>
+    <style name="Opening.Dark">
+        <item name="windowSplashScreenBackground">#101318</item>
+    </style>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's icon with the sun rising from behind the first headline.
+     Its blue is drawn here and not by the theme, because Android would leave that behind as an empty shape at the end. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="@color/launcher" android:pathData="M18,54a36,36 0,1 1,72 0a36,36 0,1 1,-72 0z" />
+            <group>
+                <clip-path android:pathData="M0,0h108v53h-108z" />
+                <group android:name="sun">
+                    <path android:fillColor="#FFD166" android:pathData="M36,51a18,18 0,0 1,36 0z" />
+                </group>
+            </group>
+            <path android:fillColor="#FFFFFF" android:pathData="M27.5,55h53a1.5,1.5 0,0 1,1.5 1.5v3a1.5,1.5 0,0 1,-1.5 1.5h-53a1.5,1.5 0,0 1,-1.5 -1.5v-3a1.5,1.5 0,0 1,1.5 -1.5z M34.5,66h39a1.5,1.5 0,0 1,1.5 1.5v3a1.5,1.5 0,0 1,-1.5 1.5h-39a1.5,1.5 0,0 1,-1.5 -1.5v-3a1.5,1.5 0,0 1,1.5 -1.5z M42.5,77h23a1.5,1.5 0,0 1,1.5 1.5v3a1.5,1.5 0,0 1,-1.5 1.5h-23a1.5,1.5 0,0 1,-1.5 -1.5v-3a1.5,1.5 0,0 1,1.5 -1.5z" />
+        </vector>
+    </aapt:attr>
+    <target android:name="sun">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="20" android:valueTo="0" android:valueType="floatType" android:duration="600" android:interpolator="@android:interpolator/decelerate_cubic" />
+        </aapt:attr>
+    </target>
+</animated-vector>

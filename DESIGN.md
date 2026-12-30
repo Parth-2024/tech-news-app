@@ -29,6 +29,8 @@ Roboto on the Material scale. Headlines are titleLarge at 20 sp, medium weight. 
 16 dp page margins and 12 dp between cards. Content is at most 640 dp wide. From 600 dp the bottom bar becomes a rail.
 
 ## Components
+Opening screen: the app icon on the ground colour, light or dark like the app. The sun rises from behind the first headline in 0.6 seconds. It covers only the wait for news already on the phone, at most one second, and leaves at once when that is read. Before Android 12 the icon stands still.
+
 News tab: a row of filter chips stays above the list: All, then the topics in that edition. Each edition starts on All, and the chips are hidden when there is only one topic. A star at the end of the row opens Follow. The star is filled and blue when anything is followed.
 
 Follow: a sheet with a field to add a company or product, chips for the names, then topics as tick boxes. Followed names are filled chips with a cross, suggestions are outlined. Stories come in groups: "Names you follow", "Your topics", "More news", with headings only when there is more than one group. A card in the first group says which name it is about, next to its topic.
