@@ -4,42 +4,42 @@
   "chatgpt-go": {
    "base": "₹399",
    "price": "₹399",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "chatgpt-plus": {
    "base": "₹1,999",
    "price": "₹1,999",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "claude-pro": {
    "base": "$20",
    "price": "$20",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "claude-max": {
    "base": "$100",
    "price": "$100",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "google-plus": {
    "base": "₹399",
    "price": "₹399",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "google-pro": {
    "base": "₹1,950",
    "price": "₹1,950",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "google-ultra": {
    "base": "₹6,500",
    "price": "₹6,500",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "dreamina-basic": {
    "base": "$15",
    "price": "$15",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   }
  }
 }
