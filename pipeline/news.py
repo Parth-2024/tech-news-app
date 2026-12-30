@@ -13,6 +13,7 @@ OUT = Path("public/v1")
 INDIA = timezone(timedelta(hours=5, minutes=30))
 TOPICS = ["AI", "Security", "Gadgets", "Software", "Business", "Policy", "Science", "Energy", "Other"]
 MOST, FEWEST = 15, 5
+MORNING_HOUR = 2  # in India. Before this, too little of the night has passed for a new edition.
 KEPT_DAYS = 14  # the app keeps the same number
 
 SYSTEM = """You edit a short morning edition of technology news for general readers.
@@ -144,6 +145,9 @@ def save_index(folder: Path) -> None:
 def main() -> None:
     now = datetime.now(timezone.utc)
     archive = OUT / "editions"
+    if now.astimezone(INDIA).hour < MORNING_HOUR:
+        print("too early for the next edition")
+        return
     today = archive / f"{now.astimezone(INDIA).date()}.json"
     if today.exists():
         print("today's edition already exists")

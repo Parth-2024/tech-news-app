@@ -2,12 +2,9 @@ name: Nightly edition
 
 on:
   schedule:
-    # 02:17 in India, and a second try at 04:17 that stops early if the edition exists.
-    - cron: "47 20 * * *"
-    - cron: "47 22 * * *"
-    # 18:17 in India for the evening update, and a second try at 19:17 in case the first one failed.
-    - cron: "47 12 * * *"
-    - cron: "47 13 * * *"
+    # GitHub started the two nightly runs of 29 December about 6 hours late, and can skip some. So there is one every half
+    # hour, and "due" ends it early unless the morning edition (from 02:00 in India) or evening update (from 18:00) is missing.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
   # Try a change to the job straight away.
   push:
@@ -22,13 +19,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - id: due
+        run: python3 -m pipeline.due >> "$GITHUB_OUTPUT"
+
   publish:
+    needs: due
+    if: ${{ github.event_name != 'schedule' || needs.due.outputs.due == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
       missing: ${{ steps.voice.outputs.missing }}
     steps:
+      # The newest files, because an earlier run may have published while this one waited.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
