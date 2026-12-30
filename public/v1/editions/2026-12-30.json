@@ -1,0 +1,372 @@
+{
+ "schema": 1,
+ "edition": "2026-12-30",
+ "generated_at": "2026-12-30T00:54:23+00:00",
+ "stories": [
+  {
+   "id": "721e1da85e2b",
+   "headline": "Hacker steals code from Google Gemini AI models",
+   "summary": "Google reported that an attacker exploited a vulnerability involving an employee credential to access a cloud testing environment on Christmas Eve and Day. The hacker stole code from two already-released Gemini models, Gemini 4 Hydrogen and Carbon, before security teams blocked access.\n\nGoogle stated there are no signs of model tampering, insider involvement, or unauthorized access to user or training data. The company is working with law enforcement to investigate the breach, which marks the first disclosed theft of AI technology from a major Silicon Valley firm.",
+   "why": "This incident highlights major security vulnerabilities in protecting proprietary AI model code at top tech companies.",
+   "topic": "Security",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/",
+   "published_at": "2026-12-30T00:48:39+00:00",
+   "sources": [
+    {
+     "id": "721e1da85e2b",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+    },
+    {
+     "id": "4b47b9fd497a",
+     "name": "The Register",
+     "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/pPDCn-hQtSI9kC8urpqYAeRxKF0=/2000x/article-new/2026/04/gemini-for-mac-app-google.jpg",
+   "terms": [
+    {
+     "term": "vulnerability",
+     "meaning": "A weakness in computer security that can let bad actors break into a system."
+    },
+    {
+     "term": "cloud",
+     "meaning": "A network of remote servers hosted on the internet to store, manage, and process information."
+    }
+   ]
+  },
+  {
+   "id": "5fd91c8bcba7",
+   "headline": "Anthropic removes device-scanning code from Claude apps",
+   "summary": "Anthropic has removed an undisclosed fraud detection test from its Claude desktop application after receiving heavy user backlash. Operating under the name Umber Finch, the code collected extensive device data, including hardware serial numbers, CPU details, and computer IDs, from a subset of users between December 15 and December 27.\n\nAnthropic explained that the test was meant to catch individuals bulk-creating fake accounts to resell access in restricted regions. The company apologized for the lack of transparency, confirmed the code was broader than intended, and stated it is deleting all data collected during the test.",
+   "why": "Users lost trust when discovery of the undisclosed data collection sparked intense privacy concerns.",
+   "topic": "Security",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/29/anthropic-removes-claude-spyware/",
+   "published_at": "2026-12-29T19:23:53+00:00",
+   "sources": [
+    {
+     "id": "5fd91c8bcba7",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/29/anthropic-removes-claude-spyware/"
+    },
+    {
+     "id": "23524e4483f1",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+    },
+    {
+     "id": "2f3dff4861db",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/miP5cemYnLJaXuUhVtW0LMDZCJQ=/1782x/article-new/2025/09/anthopic-claude.jpg",
+   "terms": [
+    {
+     "term": "desktop",
+     "meaning": "A personal computer designed for regular use at a single location, such as a desk."
+    },
+    {
+     "term": "CPU",
+     "meaning": "The primary chip inside a computer that carries out instructions and processes information."
+    }
+   ]
+  },
+  {
+   "id": "410813efb31a",
+   "headline": "Sony updates PlayStation privacy policy for AI training",
+   "summary": "Sony updated its user privacy policy to permit the automatic collection of personal data from PlayStation accounts for training artificial intelligence and machine learning models. Although the changes officially went into effect on September 29, users only learned of the policy update via email notifications sent out on December 26.\n\nThe disclosure has raised questions regarding transparency around how gaming data is utilized for corporate AI initiatives.",
+   "why": "Gamers may be surprised to learn their personal account data has been used for AI model training without upfront notice.",
+   "topic": "AI",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+   "published_at": "2026-12-29T13:57:14+00:00",
+   "sources": [
+    {
+     "id": "410813efb31a",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+   "terms": [
+    {
+     "term": "machine learning",
+     "meaning": "A type of computer system that learns and improves from experience without being explicitly programmed."
+    }
+   ]
+  },
+  {
+   "id": "1e753c59111c",
+   "headline": "Leaked audio reveals Meta AI chief calling humans 'stupid'",
+   "summary": "In leaked audio from a private event with startup founders, Meta Chief AI Officer Alexandr Wang expressed a bleak view of human capabilities compared to artificial intelligence. He remarked that humans are stupid and predicted a future society where AI builds businesses better than humans can.\n\nThe comments stand in sharp contrast to the more optimistic, empowering messages about AI shared publicly by Meta leadership, such as CEO Mark Zuckerberg's recent manifestos.",
+   "why": "Leaked remarks from a leading tech executive offer a rare glimpse into the private sentiments behind corporate AI development.",
+   "topic": "AI",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+   "published_at": "2026-12-29T22:44:41+00:00",
+   "sources": [
+    {
+     "id": "1e753c59111c",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+    },
+    {
+     "id": "6786eb116754",
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+    },
+    {
+     "id": "d8b7e341472c",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+   "terms": [
+    {
+     "term": "startup",
+     "meaning": "A newly established business designed to grow rapidly."
+    }
+   ]
+  },
+  {
+   "id": "eaf74871c5d0",
+   "headline": "Critical RCE vulnerability in ByteDance AI agent exploited",
+   "summary": "A critical remote code execution vulnerability, tracked as CVE-2026-81735, in ByteDance's open-source UI-TARS AI agent project is actively being exploited in the wild. Attackers have been leveraging the flaw to execute unauthenticated commands on vulnerable servers.\n\nUsers and system administrators are urged to apply available patches to secure deployments against ongoing attacks targeting the project.",
+   "why": "Active exploits against a prominent AI agent framework present immediate security risks for organizations using open-source tools.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "published_at": "2026-12-29T19:17:32+00:00",
+   "sources": [
+    {
+     "id": "eaf74871c5d0",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/09/hacker-box.jpg",
+   "terms": [
+    {
+     "term": "remote code execution",
+     "meaning": "A security flaw that allows an attacker to run unauthorized commands on a computer from afar."
+    },
+    {
+     "term": "open-source",
+     "meaning": "Software whose design is publicly shared so anyone can inspect, modify, and distribute it."
+    },
+    {
+     "term": "servers",
+     "meaning": "Powerful computers that provide functionality and data to other computers over a network."
+    },
+    {
+     "term": "patches",
+     "meaning": "Software updates meant to fix security flaws or improve performance."
+    }
+   ]
+  },
+  {
+   "id": "4366badecf79",
+   "headline": "PaperCut patches seven flaws linked to zero-day attacks",
+   "summary": "PaperCut has released emergency security patches for its NG and MF print management software to fix seven vulnerabilities. Some of these flaws have been actively exploited in zero-day attacks targeting internet-exposed servers.\n\nAdministrators managing print servers should immediately apply the updates to protect their environments from compromise.",
+   "why": "Active exploitation of print management software puts numerous enterprise servers at immediate risk.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "published_at": "2026-12-29T20:36:45+00:00",
+   "sources": [
+    {
+     "id": "4366badecf79",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/29/papercut.jpg",
+   "terms": [
+    {
+     "term": "patches",
+     "meaning": "Software updates meant to fix security flaws or improve performance."
+    },
+    {
+     "term": "zero-day",
+     "meaning": "A security flaw that is being actively attacked before the maker knows about it or has a fix."
+    },
+    {
+     "term": "vulnerabilities",
+     "meaning": "Weaknesses in computer security that can let bad actors break into a system."
+    },
+    {
+     "term": "servers",
+     "meaning": "Powerful computers that provide functionality and data to other computers over a network."
+    }
+   ]
+  },
+  {
+   "id": "86f0d9a90acb",
+   "headline": "US strikes on Cuba threaten major energy shipping routes",
+   "summary": "Recent military strikes by the US administration against Cuban military facilities have raised concerns over the safety of key oil and gas shipping lanes. Nearly all US liquefied natural gas exports leave the Gulf Coast and travel past Cuba through vital pathways like the Straits of Florida and the Yucatán Channel.\n\nWhile the White House framed the actions as necessary for securing the Western Hemisphere, the safety of these critical energy transportation routes has become an immediate concern.",
+   "why": "Geopolitical military actions can unexpectedly disrupt global energy logistics and fuel markets.",
+   "topic": "Energy",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+   "published_at": "2026-12-29T23:24:45+00:00",
+   "sources": [
+    {
+     "id": "86f0d9a90acb",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs"
+    },
+    {
+     "id": "7ab7da14e1ab",
+     "name": "Wired",
+     "url": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/"
+    },
+    {
+     "id": "6cef348914e2",
+     "name": "Wired",
+     "url": "https://www.wired.com/story/the-truth-about-cubas-dangerous-drone-program/"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0%2C10.774015657569%2C100%2C78.451968684863&w=1200",
+   "terms": []
+  },
+  {
+   "id": "ce969faaa208",
+   "headline": "International conference to parcel out radio spectrum for the moon",
+   "summary": "Representatives from approximately 160 countries are scheduled to meet in Shanghai in late 2027 at the International Telecommunication Union's World Radiocommunication Conference to establish radio frequency bands for lunar operations. As NASA, Intuitive Machines, and Firefly Aerospace plan upcoming lunar missions, delegates will discuss standardized communication protocols like LunaNet to handle anticipated lunar traffic.\n\nThe initiative aims to build a reliable infrastructure backbone for surface and orbital communications on the moon.",
+   "why": "Establishing formal radio spectrum allocations is essential for future commercial and scientific operations on the lunar surface.",
+   "topic": "Science",
+   "source": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/moon-radio-spectrum",
+   "published_at": "2026-12-29T15:00:03+00:00",
+   "sources": [
+    {
+     "id": "ce969faaa208",
+     "name": "IEEE Spectrum",
+     "url": "https://spectrum.ieee.org/moon-radio-spectrum"
+    }
+   ],
+   "image": "https://spectrum.ieee.org/media-library/image.png?id=68942953&width=1200&height=600&coordinates=0%2C403%2C0%2C403",
+   "terms": [
+    {
+     "term": "radio spectrum",
+     "meaning": "The range of invisible electromagnetic frequencies used for wireless communication."
+    },
+    {
+     "term": "orbital",
+     "meaning": "Relating to the curved path of an object revolving around a planet or moon in space."
+    }
+   ]
+  },
+  {
+   "id": "c72f9d0df8ea",
+   "headline": "Hydrogel-soaked sponge protects eggs in 13-meter drop",
+   "summary": "Researchers at Tsinghua University in China have developed a low-cost hydrogel that, when soaked into an ordinary sponge, can protect a dropped egg from a height of 13 meters. Documented in the journal Advanced Functional Materials, the hydrogel acts as a shear-thickening non-Newtonian fluid.\n\nWhen force is applied, the viscosity of the material increases, demonstrating a physical property that could inspire new impact-absorbing designs.",
+   "why": "Unusual material science breakthroughs can lead to novel shock-absorption technologies for everyday applications.",
+   "topic": "Science",
+   "source": "Ars Technica",
+   "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+   "published_at": "2026-12-29T18:10:01+00:00",
+   "sources": [
+    {
+     "id": "c72f9d0df8ea",
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/"
+    }
+   ],
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2025/05/eggdrop1-1152x648-1748090954.jpg",
+   "terms": [
+    {
+     "term": "hydrogel",
+     "meaning": "A network of polymer chains that can absorb and retain a large amount of water."
+    },
+    {
+     "term": "viscosity",
+     "meaning": "The state of being thick, sticky, and semifluid in consistency due to internal friction."
+    }
+   ]
+  },
+  {
+   "id": "b6d56cd2c3f3",
+   "headline": "Scientists turn fish cells into laser-emitting devices",
+   "summary": "Following earlier research using iridescent peacock feathers, scientists have successfully produced laser emissions from the biological cells of neon tetras. Published in APL Photonics, the study demonstrates how structural nanostructures—rather than pigment molecules—interact with light to form natural diffraction gratings.\n\nThis marks another step in exploring biolaser cavities within animal biology.",
+   "why": "Biological lasers bridge the gap between organic materials and photonics research.",
+   "topic": "Science",
+   "source": "Ars Technica",
+   "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+   "published_at": "2026-12-28T19:35:02+00:00",
+   "sources": [
+    {
+     "id": "b6d56cd2c3f3",
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/"
+    }
+   ],
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/fishlasers-1152x648-1797692179.jpg",
+   "terms": [
+    {
+     "term": "photonics",
+     "meaning": "The physical science of generating and harnessing light."
+    },
+    {
+     "term": "nanostructures",
+     "meaning": "Extremely small structures measured on a scale of billionths of a meter."
+    },
+    {
+     "term": "diffraction gratings",
+     "meaning": "Optical components with a periodic structure that split and bend light into several beams."
+    }
+   ]
+  },
+  {
+   "id": "db2e38410652",
+   "headline": "Looking back at fifty years of searching for life on Mars",
+   "summary": "Fifty years after the Viking 1 and Viking 2 landers touched down on Mars to conduct life-detection experiments, the scientific community continues to debate their ambiguous findings. While tagged-release experiments detected radioactive carbon dioxide, other instruments failed to find organic compounds.\n\nIn the decades since, numerous claims of potential biosignatures—from meteorites to atmospheric gases—have surfaced, yet none have provided definitive proof of extraterrestrial life.",
+   "why": "Understanding past Martian exploration milestones helps contextualize modern efforts to find life beyond Earth.",
+   "topic": "Science",
+   "source": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+   "published_at": "2026-12-29T10:00:00+00:00",
+   "sources": [
+    {
+     "id": "db2e38410652",
+     "name": "MIT Technology Review",
+     "url": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/"
+    }
+   ],
+   "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/eso2015f.jpg?resize=1200,600",
+   "terms": [
+    {
+     "term": "organic",
+     "meaning": "Relating to chemical compounds that contain carbon and are associated with living things."
+    },
+    {
+     "term": "biosignatures",
+     "meaning": "Any substance, property, or phenomenon that provides scientific evidence of past or present life."
+    }
+   ]
+  },
+  {
+   "id": "790adafd56fa",
+   "headline": "Apple and Epic ordered to submit internal documents in court battle",
+   "summary": "Apple and Epic Games face a court deadline to submit 50 internal Apple documents for review by a U.S. magistrate judge. The legal dispute revolves around allegations that Apple withheld financial documents concerning App Store profitability while defending its proposed commission fees for web-based purchases.\n\nEpic argues that the documents are essential to determine whether Apple's 15% fee is reasonable, while Apple contends the files were irrelevant to its pricing decisions.",
+   "why": "This high-stakes legal battle could heavily influence app store monetization and developer fee structures.",
+   "topic": "Business",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/29/apple-and-epic-have-until-tomorrow-for-documents/",
+   "published_at": "2026-12-29T11:47:25+00:00",
+   "sources": [
+    {
+     "id": "790adafd56fa",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/29/apple-and-epic-have-until-tomorrow-for-documents/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/-CV6eWobN2rZ-9lCcbnibyTCe2I=/1794x/article-new/2021/05/app-store-blue-banner-epic-1.jpg",
+   "terms": []
+  }
+ ]
+}
