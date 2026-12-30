@@ -25,7 +25,6 @@
     <string name="tab_models">AI Models</string>
     <string name="saved">Saved</string>
     <string name="back">Back</string>
-    <string name="morning_time">Morning edition time</string>
 
     <plurals name="edition_line">
         <item quantity="one">%2$s, %1$d story</item>
@@ -192,13 +191,66 @@
     <string name="see_plans">See free and paid plans</string>
 
     <string name="time_label">Show the news at</string>
-    <string name="notify_title">Notification</string>
-    <string name="notify_on">You\'ll be told when the edition is ready, and on evenings when something big happens.</string>
-    <string name="notify_off">Off. The news still appears in the app.</string>
+    <string name="notify_off_title">Notifications are off</string>
+    <string name="notify_off">The news still appears in the app.</string>
     <string name="exact_title">On-time delivery</string>
     <string name="exact_on">The notification comes at the time you chose.</string>
     <string name="exact_off">It can come up to about an hour late unless you allow alarms.</string>
     <string name="allow">Allow</string>
     <string name="set_time">Set time</string>
     <string name="cancel">Cancel</string>
+
+    <string name="settings">Settings</string>
+    <string name="notifications">Notifications</string>
+    <string name="alert_morning">When the day\'s news is ready</string>
+    <string name="alert_evening">When something big happens during the day</string>
+    <string name="alert_names">When a name you follow is in the morning news</string>
+    <string name="reading">Reading and listening</string>
+    <string name="follow_row">Topics and names you follow</string>
+    <string name="follow_count">%1$s, %2$s</string>
+    <plurals name="names">
+        <item quantity="one">%d name</item>
+        <item quantity="other">%d names</item>
+    </plurals>
+    <plurals name="topics">
+        <item quantity="one">%d topic</item>
+        <item quantity="other">%d topics</item>
+    </plurals>
+    <string name="look">Appearance</string>
+    <string name="look_system">Same as the phone</string>
+    <string name="look_light">Light</string>
+    <string name="look_dark">Dark</string>
+    <string name="listen_speed_row">Listening speed</string>
+    <string name="about">About</string>
+    <string name="version">Version %s</string>
+    <string name="version_latest">This is the newest version.</string>
+    <string name="close">Close</string>
+
+    <string name="account">Account</string>
+    <string name="signed_out_title">Use the app on more than one phone</string>
+    <string name="signed_out_body">Sign in to keep your settings and saved stories the same on each one. Everything else works without an account.</string>
+    <string name="sign_in">Sign in with Google</string>
+    <string name="sign_in_failed">Couldn\'t sign in. Check your connection and try again.</string>
+    <string name="sync">Settings and saved stories</string>
+    <string name="syncing">Syncing</string>
+    <string name="synced">Synced %s</string>
+    <string name="sync_waiting">Not synced yet</string>
+    <string name="sync_failed">Couldn\'t sync. The app tries again when you open it, and every few hours.</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">Your settings and saved stories stay on this phone. Changes you make here will no longer reach your other phones.</string>
+    <string name="signed_out">Signed out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete your account?</string>
+    <string name="delete_body">This removes the settings and saved stories kept online, and it can\'t be undone. This phone keeps its own copy. Google will ask you to confirm that it\'s you.</string>
+    <string name="delete_failed">Couldn\'t delete the account. Check your connection and try again.</string>
+    <string name="deleted">Your account is deleted</string>
+
+    <string name="privacy">Privacy</string>
+    <string name="privacy_short">What\'s kept, and where</string>
+    <string name="privacy_phone">Your settings and saved stories are kept on this phone. The app shows no ads and doesn\'t track what you read.</string>
+    <string name="privacy_account">If you sign in, your name, email address, settings and saved stories are also kept with Firebase, a Google service. Whoever runs this app can see them there. Deleting your account removes them.</string>
+    <string name="privacy_sites">News, voices and updates come from GitHub, and photos from each publisher\'s site. Like any website, they can see your phone\'s internet address.</string>
 </resources>

@@ -76,23 +76,33 @@ private enum class Tab(@StringRes val label: Int, @StringRes val title: Int, @Dr
 }
 
 @Composable
-fun MainScreen(viewModel: MainViewModel) {
+fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel) {
+    val chosen by settings.state.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.couldnt_refresh)
+    val texts = LocalResources.current
+    LaunchedEffect(settings, texts) { settings.messages.collect { snackbar.showSnackbar(texts.getString(it)) } }
     val listenFailed = stringResource(R.string.listen_failed)
     LaunchedEffect(viewModel) { viewModel.listenFailed.collect { snackbar.showSnackbar(listenFailed) } }
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
     LaunchedEffect(state.edition?.edition, state.edition?.evening?.isEmpty()) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
-    MainScreenContent(state, snackbar, viewModel.storyOpened, viewModel::onAction)
+    MainScreenContent(state, chosen, snackbar, viewModel.storyOpened, viewModel::onAction, settings::onAction)
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, storyOpened: Flow<Story>, onAction: (Action) -> Unit) {
+private fun MainScreenContent(
+    state: MainState,
+    chosen: SettingsState,
+    snackbar: SnackbarHostState,
+    storyOpened: Flow<Story>,
+    onAction: (Action) -> Unit,
+    onSettings: (SettingsAction) -> Unit,
+) {
     var tab by rememberSaveable { mutableStateOf(Tab.News) }
     var savedOpen by rememberSaveable { mutableStateOf(false) }
-    var timeOpen by rememberSaveable { mutableStateOf(false) }
+    var settingsOpen by rememberSaveable { mutableStateOf(false) }
     var fieldId by rememberSaveable { mutableStateOf<String?>(null) }
     // The past day being read, or null for the latest edition.
     var day by rememberSaveable { mutableStateOf<String?>(null) }
@@ -134,11 +144,14 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
     }
 
     SharedTransitionLayout {
-        AnimatedContent(openStory ?: WEEK.takeIf { weekOpen && state.week != null } ?: COMPARE.takeIf { pair != null && state.guide != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
+        AnimatedContent(openStory ?: SETTINGS.takeIf { settingsOpen } ?: WEEK.takeIf { weekOpen && state.week != null } ?: COMPARE.takeIf { pair != null && state.guide != null }, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "story") { json ->
             val visibility = this
             val photo: PhotoModifier = { Modifier.sharedElement(rememberSharedContentState(it.id), visibility) }
             val week = state.week
-            if (json == WEEK) {
+            if (json == SETTINGS) {
+                BackHandler { settingsOpen = false }
+                SettingsScreen(state, chosen, snackbar, { topicsOpen = true }, openLink, onAction, onSettings) { settingsOpen = false }
+            } else if (json == WEEK) {
                 BackHandler { weekOpen = false }
                 if (week != null) WeekScreen(week, state.guide, weekList, { openStory = FileJson.encodeToString(it) }, { weekOpen = false; tab = Tab.Models }) { weekOpen = false }
             } else if (json == COMPARE) {
@@ -154,14 +167,13 @@ private fun MainScreenContent(state: MainState, snackbar: SnackbarHostState, sto
             } else {
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,
-                    { openStory = FileJson.encodeToString(it) }, photo, { timeOpen = true }, openLink, onAction,
+                    { openStory = FileJson.encodeToString(it) }, photo, { settingsOpen = true }, openLink, onAction,
                     pastDay, { day = null }, { daysOpen = true }, { topicsOpen = true }, openWeek, { pair = it },
                     query, { query = it; searchList.requestScrollToItem(0) }, searchList,
                 )
             }
         }
     }
-    if (timeOpen) MorningSheet(state.time, onAction) { timeOpen = false }
     if (daysOpen) DaysSheet(state, pastDay, { day = it }, openWeek) { daysOpen = false }
     if (topicsOpen) FollowSheet(state.followed, state.favourites, onAction) {
         topicsOpen = false
@@ -174,6 +186,9 @@ private const val WEEK = "week"
 
 /** The same for two AI models side by side. */
 private const val COMPARE = "compare"
+
+/** The same for the settings. */
+private const val SETTINGS = "settings"
 
 /** The two tabs and the saved list. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -193,7 +208,7 @@ private fun Pages(
     savedList: LazyListState,
     open: (Story) -> Unit,
     photo: PhotoModifier,
-    openTime: () -> Unit,
+    openSettings: () -> Unit,
     openLink: (String) -> Unit,
     onAction: (Action) -> Unit,
     pastDay: Edition?,
@@ -257,7 +272,7 @@ private fun Pages(
                     actions = {
                         if (!covered) {
                             if (tab == Tab.News) IconButton({ setQuery("") }) { Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search)) }
-                            IconButton(openTime) { Icon(painterResource(R.drawable.ic_clock), stringResource(R.string.morning_time)) }
+                            IconButton(openSettings) { Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings)) }
                             IconButton({ setSavedOpen(true) }) { Icon(painterResource(R.drawable.ic_bookmark), stringResource(R.string.saved)) }
                         }
                     },
@@ -299,7 +314,7 @@ private fun Pages(
                     !state.loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     else -> PullToRefreshBox(state.refreshing, { onAction(Action.Refresh(byUser = true)) }, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         when (tab) {
-                            Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openTime, openDays, openTopics, openWeek, openLink, onAction)
+                            Tab.News -> NewsScreen(state, pastDay, newsList, topic, setTopic, open, photo, openSettings, openDays, openTopics, openWeek, openLink, onAction)
                             Tab.Models -> ModelsScreen(state, fieldId, setField, openLink, compare, onAction)
                         }
                     }

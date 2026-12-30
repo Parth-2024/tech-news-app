@@ -12,7 +12,9 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.parth.technews.account.AccountSync
 import com.parth.technews.data.NewsRepository
+import com.parth.technews.data.Settings
 import com.parth.technews.widget.updateWidgets
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -23,6 +25,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.first
 
 /** Downloads the latest files, and tells of an evening update that came with them. With [NOTIFY], also announces today's edition once it is here. */
 @HiltWorker
@@ -31,14 +34,17 @@ class DownloadWorker @AssistedInject constructor(
     @Assisted params: WorkerParameters,
     private val news: NewsRepository,
     private val notifier: Notifier,
+    private val settings: Settings,
+    private val account: AccountSync,
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        account.sync()
         val complete = news.refresh()
         updateWidgets(context)
         if (inputData.getBoolean(NOTIFY, false)) {
             val edition = news.editionAt(ZonedDateTime.now())
             if (edition?.edition == LocalDate.now().toString()) {
-                notifier.announce(edition, news.mentions(edition))
+                notifier.announce(edition, news.mentions(edition), settings.morningAlerts.first())
                 news.markEveningTold(ZonedDateTime.now())
                 return Result.success()
             }

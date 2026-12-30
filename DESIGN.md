@@ -49,6 +49,8 @@ Playing everything: an outlined "Play all 14 stories, 13 minutes" under the date
 
 Weekly recap: "Your week in tech" is a page of its own, numbered because the order means importance, without photos. A card on News offers it until it is opened or put away. After that it is the first row in Past days.
 
+Settings: a gear in the top bar of both tabs opens a full page of plain list rows under headings, with no cards or row icons. A row shows its present value below its name. On or off is a switch, one of a few is a dialog with radio buttons, and only the sign-in is a filled button. Without permission to notify, the switches are greyed out under a row with Allow. Delete account is the only red text.
+
 Search: a magnifier in the News top bar opens a page with the field in the bar. Results are text rows grouped by day, with the matching sentence when the headline lacks the word. Older saved stories come last.
 
 Home screen widget: text only, on the app's ground colour. The app name and date stay at the top, and every headline in the edition scrolls below with its topic. It shows the same edition as the News tab, in the same order, and never before the reader's time. A headline opens its story. Anywhere else opens the app.

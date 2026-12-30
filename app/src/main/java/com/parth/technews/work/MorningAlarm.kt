@@ -53,6 +53,7 @@ class MorningReceiver : BroadcastReceiver() {
     @Inject lateinit var alarm: MorningAlarm
     @Inject lateinit var news: NewsRepository
     @Inject lateinit var notifier: Notifier
+    @Inject lateinit var settings: Settings
 
     override fun onReceive(context: Context, intent: Intent) {
         val rang = intent.action == MorningAlarm.RING
@@ -64,7 +65,7 @@ class MorningReceiver : BroadcastReceiver() {
                 if (rang) {
                     val edition = news.editionAt(ZonedDateTime.now())
                     if (edition?.edition == LocalDate.now().toString()) {
-                        notifier.announce(edition, news.mentions(edition))
+                        notifier.announce(edition, news.mentions(edition), settings.morningAlerts.first())
                         news.markEveningTold(ZonedDateTime.now())
                     } else {
                         DownloadWorker.announceWhenReady(context)

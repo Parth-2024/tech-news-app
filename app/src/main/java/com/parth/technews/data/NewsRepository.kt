@@ -32,6 +32,9 @@ class NewsRepository @Inject constructor(
     val editions: Flow<List<Edition>> = dao.editions().map { rows -> rows.mapNotNull { readEditionOrNull(it.json) } }.flowOn(Dispatchers.Default)
     val saved: Flow<List<Story>> = dao.saved().map { rows -> rows.map { it.story.toStory() } }
 
+    /** When each saved story was saved, by its id. */
+    val savedAt: Flow<Map<String, Long>> = dao.saved().map { rows -> rows.associate { it.story.id to it.savedAt } }
+
     /** A newer version of the app than [installed], or null. */
     fun update(installed: Int = BuildConfig.VERSION_CODE): Flow<AppUpdate?> =
         settings.appFile.map { text -> text?.let(::readUpdate)?.takeIf { it.versionCode > installed } }
@@ -58,6 +61,7 @@ class NewsRepository @Inject constructor(
 
     /** The stories in [edition] that mention a name the reader follows. */
     suspend fun mentions(edition: Edition): List<Mention> {
+        if (!settings.nameAlerts.first()) return emptyList()
         val followed = settings.followed.first()
         return edition.stories.map { Mention(it, it.mentions(followed)) }.filter { it.names.isNotEmpty() }
     }
@@ -81,7 +85,7 @@ class NewsRepository @Inject constructor(
     /** Today's evening update if the reader should hear about it now: it's new to them, and it isn't late at night. */
     suspend fun eveningNews(now: ZonedDateTime): List<Story> {
         val today = now.toLocalDate()
-        if (now.hour !in ALERT_HOURS || settings.eveningTold.first() == today) return emptyList()
+        if (!settings.eveningAlerts.first() || now.hour !in ALERT_HOURS || settings.eveningTold.first() == today) return emptyList()
         return shownOn(now)?.takeIf { it.edition == today.toString() }?.evening.orEmpty()
     }
 
@@ -141,6 +145,11 @@ class NewsRepository @Inject constructor(
     suspend fun save(story: Story, at: Long) {
         dao.save(SavedRow(story.toColumns(), at))
         photos.keep(story)
+    }
+
+    /** Saves a story that came from the reader's account, if its links are safe. */
+    suspend fun saveSynced(story: Story, at: Long) {
+        safe(story)?.let { save(it, at) }
     }
 
     suspend fun unsave(id: String) {

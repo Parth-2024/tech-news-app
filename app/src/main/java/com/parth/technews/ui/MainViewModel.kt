@@ -53,6 +53,8 @@ data class MainState(
     val week: WeekRecap? = null,
     /** The reader hasn't opened or put away [week]. */
     val weekNew: Boolean = false,
+    /** A newer version, also after "Not now". */
+    val newest: AppUpdate? = null,
     /** What is being read aloud, or null. */
     val listening: Listening? = null,
 ) {
@@ -116,8 +118,10 @@ class MainViewModel @Inject constructor(
     private data class Choices(val time: LocalTime, val timeChosen: Boolean, val favourites: Set<String>, val followed: Set<String>, val weekSeen: String?)
 
     private val choices = combine(settings.revealTime, settings.timeChosen, settings.favourites, settings.followed, settings.weekSeen, ::Choices)
-    private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> update.takeIf { putOff != now.toLocalDate() } }
-    private data class Files(val guide: ModelGuide?, val update: AppUpdate?, val editions: List<Edition>, val week: WeekRecap?)
+    private data class Update(val newest: AppUpdate?, val shown: AppUpdate?)
+
+    private val update = combine(news.update(), settings.updatePutOff, clock) { update, putOff, now -> Update(update, update.takeIf { putOff != now.toLocalDate() }) }
+    private data class Files(val guide: ModelGuide?, val update: Update, val editions: List<Edition>, val week: WeekRecap?)
 
     private val files = combine(news.guide, update, news.editions, news.week(clock), ::Files)
 
@@ -136,7 +140,8 @@ class MainViewModel @Inject constructor(
             guide = guide,
             time = time,
             timeChosen = chosen,
-            update = update,
+            update = update.shown,
+            newest = update.newest,
             week = week,
             weekNew = week != null && week.week != weekSeen,
         )

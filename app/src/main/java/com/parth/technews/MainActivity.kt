@@ -2,25 +2,48 @@ package com.parth.technews
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.parth.technews.data.Look
 import com.parth.technews.ui.Action
 import com.parth.technews.ui.MainScreen
 import com.parth.technews.ui.MainViewModel
 import com.parth.technews.ui.NewsTheme
+import com.parth.technews.ui.SettingsAction
+import com.parth.technews.ui.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+    private val settings: SettingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { NewsTheme { MainScreen(viewModel) } }
+        setContent {
+            val chosen by settings.state.collectAsStateWithLifecycle()
+            val dark = when (chosen.look) {
+                Look.System -> isSystemInDarkTheme()
+                Look.Light -> false
+                Look.Dark -> true
+            }
+            // The clock and battery at the top must stay readable when the app's look isn't the phone's.
+            LaunchedEffect(dark) {
+                val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                enableEdgeToEdge(bars, bars)
+            }
+            NewsTheme(dark) { MainScreen(viewModel, settings) }
+        }
         // Turning the phone, or coming back from the recent apps, must not open the story again.
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) openStory(intent)
     }
@@ -38,6 +61,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         viewModel.onAction(Action.Refresh(byUser = false))
+        settings.onAction(SettingsAction.SyncNow)
     }
 
     companion object {

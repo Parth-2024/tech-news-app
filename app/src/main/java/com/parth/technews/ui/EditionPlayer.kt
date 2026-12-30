@@ -43,7 +43,7 @@ import com.parth.technews.audio.Queue
 import com.parth.technews.data.Story
 import java.text.NumberFormat
 
-private val Speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+val Speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
 
 /** Reads every story in [stories] aloud, one after another. While [key] is on, it pauses and resumes. */
 @Composable
@@ -112,5 +112,5 @@ private fun SpeedButton(speed: Float, pick: (Float) -> Unit) {
 }
 
 @Composable
-private fun speedText(speed: Float): String =
+fun speedText(speed: Float): String =
     stringResource(R.string.speed_times, NumberFormat.getInstance(LocalConfiguration.current.locales[0]).format(speed))

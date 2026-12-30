@@ -1,3 +1,4 @@
+import groovy.json.JsonSlurper
 import java.util.Properties
 
 plugins {
@@ -13,6 +14,21 @@ plugins {
 val signingFolder = File(System.getProperty("user.home"), "tech-news-signing")
 val signingFile = File(signingFolder, "signing.properties")
 
+// Which Firebase project keeps the accounts. The file isn't in this repo. Without it, the app builds without accounts.
+val firebaseFile = file("google-services.json")
+val firebase: Map<String, String> = if (!firebaseFile.exists()) emptyMap() else {
+    fun Any?.at(key: String) = (this as Map<*, *>)[key]
+    val all = JsonSlurper().parse(firebaseFile)
+    val client = (all.at("client") as List<*>).first { it.at("client_info").at("android_client_info").at("package_name") == "com.parth.technews" }
+    mapOf(
+        "FIREBASE_PROJECT" to all.at("project_info").at("project_id") as String,
+        "FIREBASE_APP" to client.at("client_info").at("mobilesdk_app_id") as String,
+        "FIREBASE_KEY" to (client.at("api_key") as List<*>).first().at("current_key") as String,
+        // Type 3 is the web client, which Google's sign-in window asks for.
+        "GOOGLE_CLIENT" to (client.at("oauth_client") as List<*>).first { it.at("client_type") == 3 }.at("client_id") as String,
+    )
+}
+
 android {
     namespace = "com.parth.technews"
     compileSdk = 36
@@ -20,8 +36,9 @@ android {
         applicationId = "com.parth.technews"
         minSdk = 26
         targetSdk = 36
-        versionCode = 16
-        versionName = "0.15.0"
+        versionCode = 17
+        versionName = "0.16.0"
+        for (name in listOf("FIREBASE_PROJECT", "FIREBASE_APP", "FIREBASE_KEY", "GOOGLE_CLIENT")) buildConfigField("String", name, "\"${firebase[name].orEmpty()}\"")
         buildConfigField("String", "FILES_URL", "\"https://raw.githubusercontent.com/Parth-2024/tech-news-app/main/public/v1/\"")
         buildConfigField("String", "RELEASES_URL", "\"https://github.com/Parth-2024/tech-news-app/releases/\"")
     }
@@ -77,6 +94,12 @@ dependencies {
     implementation(libs.glance.material3)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.coroutines.play)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.googleid)
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
 }

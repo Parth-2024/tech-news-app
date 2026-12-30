@@ -18,10 +18,12 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 class Notifier @Inject constructor(@ApplicationContext private val context: Context) {
-    /** Says the edition is here, and separately which followed names are in it. */
-    fun announce(edition: Edition, mentions: List<Mention>) {
+    /** Says the edition is here if the reader wants to hear that, and separately which followed names are in it. */
+    fun announce(edition: Edition, mentions: List<Mention>, morning: Boolean) {
         if (!allowed()) return
         val manager = context.getSystemService(NotificationManager::class.java)
+        if (mentions.isNotEmpty()) alert(manager, mentions)
+        if (!morning) return
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
         )
@@ -37,7 +39,6 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
             .setAutoCancel(true)
             .build()
         manager.notify(1, notification)
-        if (mentions.isNotEmpty()) alert(manager, mentions)
     }
 
     /** Says that big news came in after the morning edition. */

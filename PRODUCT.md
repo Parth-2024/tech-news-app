@@ -39,6 +39,8 @@ One finite morning edition at the reader's own time, not an endless feed, plus a
 - The voice is Aiden from Qwen3-TTS, a free open model that runs on GitHub, so it has no daily limit.
 - The AI is a free Gemini model that reads a fixed list of news feeds. It does not search the whole web.
 - Saved stories stay on the phone and work offline.
+- An account is optional. Signing in with Google keeps settings and saved stories the same on every phone. The app does everything else without one. Signing in, signing out or deleting the account never removes what is on the phone.
+- One settings page holds the news time, alerts, follows, appearance, listening speed, account and privacy.
 - Inferred: summaries are original wording. Article text and photos are not copied.
 - Undecided: the app's final name. "Tech News" is the working name.
 

@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Each reader reaches only their own settings and saved stories. Nobody else reaches anything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mine(reader) {
+      return request.auth != null && request.auth.uid == reader;
+    }
+    function small() {
+      return request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 100000;
+    }
+    match /users/{reader} {
+      allow read, delete: if mine(reader);
+      allow create, update: if mine(reader) && small();
+
+      match /stories/{story} {
+        allow read, delete: if mine(reader);
+        allow create, update: if mine(reader) && small();
+      }
+    }
+  }
+}

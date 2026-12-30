@@ -351,16 +351,31 @@ class NewsRepositoryTest {
         val news = repository().apply { refresh() }
         assertEquals(listOf(Source("A", "https://a.com/1")), news.editionAt(morning)!!.stories.first().links)
     }
+
+    @Test fun `alerts that are turned off stay quiet`() = runTest {
+        val settings = settings()
+        val news = repository(settings)
+        files["news.json"] = withEvening("2026-12-29")
+        news.refresh()
+        settings.follow("H")
+        news.markShown(news.editionAt(morning)!!)
+        assertEquals(1, news.mentions(news.editionAt(morning)!!).size)
+        assertEquals(1, news.eveningNews(morning.withHour(20)).size)
+        settings.setNameAlerts(false)
+        settings.setEveningAlerts(false)
+        assertTrue(news.mentions(news.editionAt(morning)!!).isEmpty())
+        assertTrue(news.eveningNews(morning.withHour(20)).isEmpty())
+    }
 }
 
-private class FakePhotos : Photos {
+internal class FakePhotos : Photos {
     val kept = mutableSetOf<String>()
     override suspend fun warm(stories: List<Story>) = Unit
     override suspend fun keep(story: Story) { kept += story.id }
     override suspend fun drop(id: String) { kept -= id }
 }
 
-private class FakeDao : NewsDao {
+internal class FakeDao : NewsDao {
     private val editions = MutableStateFlow(emptyMap<String, EditionRow>())
     private val guide = MutableStateFlow<String?>(null)
     private val saved = MutableStateFlow(emptyMap<String, SavedRow>())
@@ -379,7 +394,7 @@ private class FakeDao : NewsDao {
 }
 
 /** DataStore's real file can't be replaced on Windows while a test holds it. */
-private class MemoryStore : DataStore<Preferences> {
+internal class MemoryStore : DataStore<Preferences> {
     override val data = MutableStateFlow(emptyPreferences())
     override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) = transform(data.value).also { data.value = it }
 }

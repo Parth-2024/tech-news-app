@@ -49,5 +49,5 @@ private val Type = Typography().run {
 }
 
 @Composable
-fun NewsTheme(content: @Composable () -> Unit) =
-    MaterialTheme(if (isSystemInDarkTheme()) Dark else Light, typography = Type, content = content)
+fun NewsTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
+    MaterialTheme(if (dark) Dark else Light, typography = Type, content = content)

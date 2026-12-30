@@ -1,7 +1,9 @@
 package com.parth.technews.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -12,7 +14,26 @@ import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.Serializable
+
+enum class Look { System, Light, Dark }
+
+/** Everything the reader can choose. This is what an account keeps. Null means never changed. */
+@Serializable
+data class Choices(
+    /** The news time, in minutes after midnight. */
+    val minute: Int? = null,
+    val favourites: Set<String> = emptySet(),
+    val followed: Set<String> = emptySet(),
+    val speed: Float? = null,
+    /** The name of a [Look]. */
+    val look: String? = null,
+    val morning: Boolean? = null,
+    val evening: Boolean? = null,
+    val names: Boolean? = null,
+)
 
 @Singleton
 class Settings @Inject constructor(private val store: DataStore<Preferences>) {
@@ -40,6 +61,65 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
 
     /** Companies and products whose stories come first, before favourite topics. */
     val followed: Flow<Set<String>> = store.data.map { it[FOLLOWED].orEmpty() }
+
+    val look: Flow<Look> = store.data.map { now -> Look.entries.find { it.name == now[LOOK] } ?: Look.System }.distinctUntilChanged()
+
+    /** Which alerts the reader wants, as far as the phone allows any. */
+    val morningAlerts: Flow<Boolean> = store.data.map { it[MORNING] ?: true }
+    val eveningAlerts: Flow<Boolean> = store.data.map { it[EVENING] ?: true }
+    val nameAlerts: Flow<Boolean> = store.data.map { it[NAMES] ?: true }
+
+    val choices: Flow<Choices> = store.data.map(::read).distinctUntilChanged()
+
+    /** The record of the last account sync, as JSON. */
+    val lastSync: Flow<String?> = store.data.map { it[LAST_SYNC] }
+
+    /** Puts [new] in place of [old]. Returns false, changing nothing, if the choices are no longer [old]. */
+    suspend fun setChoices(old: Choices, new: Choices): Boolean {
+        var done = false
+        store.edit { now ->
+            done = read(now) == old
+            if (!done) return@edit
+            // A value from another phone must not break this one.
+            new.minute?.takeIf { it in 0 until 24 * 60 }?.let { now[MINUTE] = it }
+            now[FAVOURITES] = new.favourites
+            now[FOLLOWED] = new.followed
+            new.speed?.takeIf { it in 0.5f..3f }?.let { now[SPEED] = it }
+            now.put(LOOK, new.look)
+            now.put(MORNING, new.morning)
+            now.put(EVENING, new.evening)
+            now.put(NAMES, new.names)
+        }
+        return done
+    }
+
+    private fun read(now: Preferences) = Choices(
+        now[MINUTE], now[FAVOURITES].orEmpty(), now[FOLLOWED].orEmpty(), now[SPEED], now[LOOK], now[MORNING], now[EVENING], now[NAMES],
+    )
+
+    private fun <T : Any> MutablePreferences.put(key: Preferences.Key<T>, value: T?) {
+        if (value != null) this[key] = value
+    }
+
+    suspend fun setLastSync(text: String?) {
+        store.edit { if (text == null) it.remove(LAST_SYNC) else it[LAST_SYNC] = text }
+    }
+
+    suspend fun setLook(look: Look) {
+        store.edit { it[LOOK] = look.name }
+    }
+
+    suspend fun setMorningAlerts(on: Boolean) {
+        store.edit { it[MORNING] = on }
+    }
+
+    suspend fun setEveningAlerts(on: Boolean) {
+        store.edit { it[EVENING] = on }
+    }
+
+    suspend fun setNameAlerts(on: Boolean) {
+        store.edit { it[NAMES] = on }
+    }
 
     /** Follows [name] unless it is followed already, however it was typed. */
     suspend fun follow(name: String) {
@@ -95,6 +175,11 @@ class Settings @Inject constructor(private val store: DataStore<Preferences>) {
         val SPEED = floatPreferencesKey("listen_speed")
         val WEEK_SEEN = stringPreferencesKey("week_seen")
         val EVENING_TOLD = stringPreferencesKey("evening_told")
+        val LOOK = stringPreferencesKey("look")
+        val MORNING = booleanPreferencesKey("alert_morning")
+        val EVENING = booleanPreferencesKey("alert_evening")
+        val NAMES = booleanPreferencesKey("alert_names")
+        val LAST_SYNC = stringPreferencesKey("last_sync")
         val LAST_SHOWN = stringPreferencesKey("last_shown")
     }
 }
