@@ -1,6 +1,7 @@
 package com.parth.technews.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -42,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.parth.technews.R
 import com.parth.technews.audio.Listening
 import com.parth.technews.data.Story
+import com.parth.technews.data.Telling
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeParseException
@@ -51,6 +55,7 @@ import java.time.format.DateTimeParseException
 @Composable
 fun StoryScreen(
     story: Story,
+    timeline: List<Telling>,
     saved: Boolean,
     listening: Listening?,
     help: HelpState,
@@ -102,6 +107,7 @@ fun StoryScreen(
                         Text(stringResource(R.string.why_title), Modifier.padding(top = 28.dp, bottom = 4.dp).semantics { heading() }, style = type.titleMedium)
                         Text(story.why, style = type.bodyLarge)
                     }
+                    if (timeline.isNotEmpty()) Timeline(story, timeline) { onAction(Action.OpenTelling(it)) }
                     if (help.available) AskPart(story, help, onHelp)
                     Text(stringResource(R.string.sources_title), Modifier.padding(top = 28.dp, bottom = 8.dp).semantics { heading() }, style = type.titleMedium)
                     story.links.forEachIndexed { index, link ->
@@ -135,6 +141,35 @@ private fun PlainWords(story: Story) {
                     Text(stringResource(R.string.terms_note), style = type.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+        }
+    }
+}
+
+/** What happened before and after [story], oldest first. The others open when tapped. */
+@Composable
+private fun Timeline(story: Story, timeline: List<Telling>, open: (Telling) -> Unit) {
+    val type = MaterialTheme.typography
+    val colors = MaterialTheme.colorScheme
+    Text(stringResource(R.string.timeline_title), Modifier.padding(top = 28.dp, bottom = 4.dp).semantics { heading() }, style = type.titleMedium)
+    timeline.forEachIndexed { index, telling ->
+        val here = telling.id == story.id
+        val dot = if (here) colors.onSurface else colors.outline
+        val line = colors.outlineVariant
+        Column(
+            Modifier.fillMaxWidth()
+                .then(if (here) Modifier.semantics(mergeDescendants = true) { } else Modifier.clickable(onClickLabel = stringResource(R.string.timeline_open)) { open(telling) })
+                .drawBehind {
+                    // The dot sits beside the date. The line joins it to the one before and the one after.
+                    val at = Offset(6.dp.toPx(), 22.dp.toPx())
+                    if (index > 0) drawLine(line, Offset(at.x, 0f), at, 2.dp.toPx())
+                    if (index < timeline.lastIndex) drawLine(line, at, Offset(at.x, size.height), 2.dp.toPx())
+                    drawCircle(dot, (if (here) 6.dp else 4.dp).toPx(), at)
+                }
+                .padding(start = 28.dp, top = 12.dp, bottom = 12.dp),
+        ) {
+            val day = dayText(telling.day)
+            Text(if (here) stringResource(R.string.timeline_here, day) else day, style = type.bodyMedium, color = colors.onSurfaceVariant)
+            Text(telling.headline, style = if (here) type.titleMedium else type.bodyLarge, color = if (here) colors.onSurface else colors.primary)
         }
     }
 }

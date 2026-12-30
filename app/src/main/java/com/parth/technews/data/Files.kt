@@ -52,6 +52,8 @@ data class Story(
     @SerialName("audio_seconds") val audioSeconds: Int? = null,
     /** Technical words in this story and what they mean, in the order they appear. */
     val terms: List<Term> = emptyList(),
+    /** The stories that this one continues, oldest first. */
+    val earlier: List<Telling> = emptyList(),
 ) {
     /** Every article behind this story. Older files name only one. */
     val links: List<Source> get() = sources.ifEmpty { listOf(Source(source, url)) }
@@ -59,6 +61,23 @@ data class Story(
 
 @Serializable
 data class Term(val term: String, val meaning: String)
+
+/** One story in a timeline. [day] is the edition it was in, like 2026-12-29. */
+@Serializable
+data class Telling(val id: String, val day: String, val headline: String)
+
+/**
+ * Every story about the same affair as [story], oldest first, itself included. Empty when there is only this one.
+ * [editions] are those the reader can see, so an old or saved story also shows what came after it.
+ */
+fun timelineOf(story: Story, editions: List<Edition>): List<Telling> {
+    val told = editions.flatMap { edition -> edition.all.map { edition.edition to it } }
+    val (day, here) = told.find { it.second.id == story.id } ?: (story.publishedAt.take(10) to story)
+    val later = told.filter { (_, other) -> other.earlier.any { it.id == story.id } }
+    val all = here.earlier.ifEmpty { story.earlier } + Telling(story.id, day, story.headline) +
+        later.flatMap { (its, other) -> other.earlier + Telling(other.id, its, other.headline) }
+    return all.distinctBy { it.id }.sortedBy { it.day }.takeIf { it.size > 1 }.orEmpty()
+}
 
 @Serializable
 data class Source(val name: String, val url: String)

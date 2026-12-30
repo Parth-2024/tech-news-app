@@ -67,6 +67,7 @@ import com.parth.technews.R
 import com.parth.technews.data.Edition
 import com.parth.technews.data.FileJson
 import com.parth.technews.data.Story
+import com.parth.technews.data.timelineOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -86,6 +87,8 @@ fun MainScreen(viewModel: MainViewModel, settings: SettingsViewModel, help: Help
     LaunchedEffect(settings, texts) { settings.messages.collect { snackbar.showSnackbar(texts.getString(it)) } }
     val listenFailed = stringResource(R.string.listen_failed)
     LaunchedEffect(viewModel) { viewModel.listenFailed.collect { snackbar.showSnackbar(listenFailed) } }
+    val storyFailed = stringResource(R.string.timeline_failed)
+    LaunchedEffect(viewModel) { viewModel.tellingFailed.collect { snackbar.showSnackbar(storyFailed) } }
     LaunchedEffect(viewModel) { viewModel.refreshFailed.collect { snackbar.showSnackbar(refreshFailed) } }
     LaunchedEffect(state.edition?.edition, state.edition?.evening?.isEmpty()) { state.edition?.let { viewModel.onAction(Action.Shown(it)) } }
     MainScreenContent(state, chosen, helping, snackbar, viewModel.storyOpened, help.sent, help.feedbackOpened, viewModel::onAction, settings::onAction, help::onAction)
@@ -121,13 +124,28 @@ private fun MainScreenContent(
     var topic by rememberSaveable((pastDay ?: state.edition)?.edition) { mutableStateOf<String?>(null) }
     // The whole story is kept, so its page survives a new edition or being unsaved.
     var openStory by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(storyOpened) { storyOpened.collect { openStory = FileJson.encodeToString(it) } }
+    // The stories to go back to when this one was opened from another one's page.
+    var trail by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(storyOpened) {
+        storyOpened.collect {
+            val next = FileJson.encodeToString(it)
+            if (next == openStory) return@collect
+            // Going to a story that is already on the way back doesn't make the way longer.
+            trail = (trail + listOfNotNull(openStory)).takeWhile { json -> json != next }
+            openStory = next
+        }
+    }
+    val closeStory = {
+        openStory = trail.lastOrNull()
+        trail = trail.dropLast(1)
+    }
     // Writing feedback: about this story, or about the app when it is empty. Null while the sheet is closed.
     var writing by rememberSaveable { mutableStateOf<String?>(null) }
     var readingFeedback by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(feedbackOpened) {
         feedbackOpened.collect {
             openStory = null
+            trail = emptyList()
             readingFeedback = true
         }
     }
@@ -185,8 +203,9 @@ private fun MainScreenContent(
                 if (shown != null && guide != null) CompareScreen(guide, shown, { pair = it }, openLink) { pair = null }
             } else if (json != null) {
                 val story = remember(json) { FileJson.decodeFromString<Story>(json) }
-                BackHandler { openStory = null }
-                StoryScreen(story, story.id in state.savedIds, state.listening, help, snackbar, photo, openLink, { openStory = null }, { writing = json }, onHelp, onAction)
+                BackHandler { closeStory() }
+                val timeline = remember(story, state.edition, state.past) { timelineOf(story, listOfNotNull(state.edition) + state.past) }
+                StoryScreen(story, timeline, story.id in state.savedIds, state.listening, help, snackbar, photo, openLink, closeStory, { writing = json }, onHelp, onAction)
             } else {
                 Pages(
                     state, snackbar, tab, { tab = it }, savedOpen, { savedOpen = it }, fieldId, { fieldId = it }, topic, { topic = it }, newsList, savedList,

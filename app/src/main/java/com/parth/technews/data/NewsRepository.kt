@@ -75,6 +75,15 @@ class NewsRepository @Inject constructor(
     /** A story in any edition on the phone. */
     suspend fun story(id: String): Story? = editions.first().firstNotNullOfOrNull { edition -> edition.all.find { it.id == id } }
 
+    /** The story that [telling] names, downloaded if its edition is no longer on the phone. Null if that fails. */
+    suspend fun story(telling: Telling): Story? {
+        story(telling.id)?.let { return it }
+        saved.first().find { it.id == telling.id }?.let { return it }
+        var found: Story? = null
+        attempt { found = readEdition(downloads.get("editions/${telling.day}.json")).all.find { it.id == telling.id } }
+        return found
+    }
+
     suspend fun markShown(edition: Edition) {
         val date = LocalDate.parse(edition.edition)
         val last = settings.lastShown.first()
@@ -195,8 +204,14 @@ private val ALERT_HOURS = 17..21
 /** The story with only safe links, or null if its own link isn't. */
 private fun safe(story: Story): Story? = if (!story.url.startsWith("https://")) null else story.copy(
     image = story.image?.takeIf { it.startsWith("https://") }, audio = story.audio?.let(::ownRecording),
-    sources = story.sources.filter { it.url.startsWith("https://") },
+    sources = story.sources.filter { it.url.startsWith("https://") }, earlier = story.earlier.filter { isDay(it.day) },
 )
+
+private fun isDay(text: String) = try {
+    LocalDate.parse(text).toString() == text
+} catch (_: java.time.DateTimeException) {
+    false
+}
 
 fun readWeek(text: String): WeekRecap {
     val week = FileJson.decodeFromString<WeekRecap>(text)
@@ -225,7 +240,7 @@ fun readGuide(text: String): ModelGuide =
     FileJson.decodeFromString<ModelGuide>(text).also { require(it.schema == 1 && it.fields.isNotEmpty()) }
 
 private fun Story.toColumns() =
-    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources), audio, audioSeconds, FileJson.encodeToString(terms))
+    StoryColumns(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.encodeToString(sources), audio, audioSeconds, FileJson.encodeToString(terms), FileJson.encodeToString(earlier))
 
 private fun StoryColumns.toStory() =
-    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources), audio, audioSeconds, FileJson.decodeFromString(terms))
+    Story(id, headline, summary, why, topic, source, url, publishedAt, image, FileJson.decodeFromString(sources), audio, audioSeconds, FileJson.decodeFromString(terms), FileJson.decodeFromString(earlier))

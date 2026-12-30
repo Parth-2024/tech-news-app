@@ -235,6 +235,11 @@
     <string name="crash_title">Send crash reports</string>
     <string name="crash_about">If the app stops working, it reports what went wrong so it can be fixed.</string>
 
+    <string name="timeline_title">The story so far</string>
+    <string name="timeline_here">%s, this story</string>
+    <string name="timeline_open">Open this story</string>
+    <string name="timeline_failed">Couldn\'t open that story. Check your connection and try again.</string>
+
     <string name="ask_title">Ask about this story</string>
     <string name="ask_hint">Your question</string>
     <string name="ask">Ask</string>

@@ -59,6 +59,8 @@ Listen now: a tonal button with a play icon, on the card's bottom row and under 
 
 Explain simply: an outlined button above the story's text opens a panel with up to five technical words and their plain meanings, in the order they appear. It says AI wrote them. A story without technical words has no button.
 
+Story timeline: "The story so far", on the story page after "Why it matters", only when the story continues an earlier one or was continued later. A thin line with a dot for each story, oldest first, with its day and headline. The present story has the larger dot, a bold headline and "this story". The others are blue, open when tapped, and Back returns.
+
 Ask about this story: on the story page after "Why it matters", a text field with Ask inside it, and two ready questions as outlined chips until something has been asked. Answers stay in one panel below, newest first, each under its question in bold, and the panel says AI wrote them and can be wrong. A failed question stays with its reason and, when it helps, Try again.
 
 Feedback: "Report a problem with this story" is a text button at the end of a story, and "Send feedback" is a row in Settings under About. Both open the same sheet with one field and one filled Send button. What was typed stays if sending fails. Only the owner has "Feedback from readers", a plain list with Remove on each.

@@ -10,6 +10,7 @@ import com.parth.technews.data.ModelGuide
 import com.parth.technews.data.NewsRepository
 import com.parth.technews.data.Settings
 import com.parth.technews.data.Story
+import com.parth.technews.data.Telling
 import com.parth.technews.data.WeekRecap
 import com.parth.technews.data.minutes
 import com.parth.technews.work.MorningAlarm
@@ -72,6 +73,9 @@ sealed interface Action {
     data class Follow(val name: String) : Action
     data class Unfollow(val name: String) : Action
     data class OpenStory(val id: String) : Action
+
+    /** Another story in the timeline on a story page. */
+    data class OpenTelling(val telling: Telling) : Action
     /** Plays the story, or pauses or resumes it if it's already on. */
     data class Listen(val story: Story) : Action
     /** The same for only the headlines of [edition]. */
@@ -106,9 +110,14 @@ class MainViewModel @Inject constructor(
 
     val listenFailed = player.failed
 
+    private val lost = Channel<Unit>(Channel.CONFLATED)
+
+    /** One item each time a story in a timeline can't be fetched. */
+    val tellingFailed = lost.receiveAsFlow()
+
     private val opened = Channel<Story>(Channel.CONFLATED)
 
-    /** Stories to open because their headline was tapped in the widget. */
+    /** Stories to open because their headline was tapped in the widget, an alert, the player or a timeline. */
     val storyOpened = opened.receiveAsFlow()
 
     // Ticks on the minute, so an edition appears by itself while the app is open.
@@ -164,6 +173,10 @@ class MainViewModel @Inject constructor(
             is Action.Follow -> viewModelScope.launch { settings.follow(action.name) }
             is Action.Unfollow -> viewModelScope.launch { settings.unfollow(action.name) }
             is Action.OpenStory -> viewModelScope.launch { news.story(action.id)?.let { opened.send(it) } }
+            is Action.OpenTelling -> viewModelScope.launch {
+                val story = news.story(action.telling)
+                if (story == null) lost.send(Unit) else opened.send(story)
+            }
             is Action.Listen -> player.toggle(action.story)
             is Action.ListenToHeadlines -> player.toggle(action.edition)
             is Action.ListenToAll -> viewModelScope.launch { player.toggleAll(action.key, action.stories, settings.speed.first()) }
