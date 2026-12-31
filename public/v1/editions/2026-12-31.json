@@ -472,5 +472,58 @@
    "audio_seconds": 44
   }
  ],
- "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-headlines.mp3"
+ "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-headlines.mp3",
+ "evening": [
+  {
+   "id": "3fee2b816694",
+   "headline": "US warns AI discoveries weaken ECC, DSA and Diffie-Hellman",
+   "summary": "The US government and the NSA have confirmed weaknesses in widely used encryption algorithms, including elliptic curve cryptography (ECC), DSA, and Diffie-Hellman. Officials warned that mathematical discoveries made by artificial intelligence research labs put those protocols at risk, affecting systems that help secure web traffic, software, remote logins, and sensitive digital information. Following a warning issued at the start of December, the US is now listing the most at-risk protocols and urging businesses and government agencies to speed up replacing older encryption systems with quantum-safe encryption.",
+   "why": "These encryption standards underpin everyday security across web traffic, software, and remote logins.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+   "published_at": "2026-12-30T22:47:28+00:00",
+   "sources": [
+    {
+     "id": "3fee2b816694",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+    },
+    {
+     "id": "ee2ffc617a9a",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/us-urges-faster-shift-to-quantum-safe-encryption-after-ai-advances-raise-security-concerns-11798685314298.html"
+    },
+    {
+     "id": "c9d5c6c5c915",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/WeakCrypto01.jpg",
+   "terms": [
+    {
+     "term": "ECC",
+     "meaning": "A way of locking up digital information using math based on curved lines. It keeps data safe while using less computing power than older methods."
+    },
+    {
+     "term": "DSA",
+     "meaning": "A standard method used to attach a digital stamp to a file or message. It proves who sent it and confirms that nobody changed it along the way."
+    },
+    {
+     "term": "Diffie-Hellman",
+     "meaning": "A method that lets two computers agree on a shared secret code over an open connection. Anyone listening in cannot easily figure out the final code."
+    },
+    {
+     "term": "encryption algorithms",
+     "meaning": "Sets of mathematical rules that scramble readable data into secret code. Only someone with the right digital key can turn it back into readable form."
+    },
+    {
+     "term": "quantum-safe encryption",
+     "meaning": "Newer ways of scrambling data built to stay secure against a new class of super-fast future computers that could break many current protections."
+    }
+   ],
+   "earlier": []
+  }
+ ]
 }
