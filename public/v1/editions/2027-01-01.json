@@ -1,0 +1,257 @@
+{
+ "schema": 1,
+ "edition": "2027-01-01",
+ "generated_at": "2026-12-31T20:36:21+00:00",
+ "stories": [
+  {
+   "id": "618540b21fc5",
+   "headline": "NSA and CISA name encryption algorithms weakened by AI",
+   "summary": "The NSA, CISA, NIST, and other agencies have released an announcement specifying which cryptographic algorithms have been threatened by recent AI advancements, urging defenders to transition to post-quantum cryptography on an accelerated timeline. The Digital Signature Algorithm, certain deprecated Diffie-Hellman groups, and elliptic curve pairing-based cryptography were identified as most vulnerable.\n\nNIST also announced it is deprecating elliptic curve cryptography on curves smaller than 384 bits, including P-256, recommending migration away from them immediately. Those curves are planned to be disallowed after December 31, 2027, with other quantum-vulnerable algorithms set to be phased out by the end of 2028 and generally disallowed by the end of 2032.",
+   "why": "Security professionals must accelerate their migration to post-quantum cryptography as key algorithms face heightened risks from AI advances.",
+   "topic": "Security",
+   "source": "The Register",
+   "url": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764",
+   "published_at": "2026-12-31T17:17:01+00:00",
+   "sources": [
+    {
+     "id": "618540b21fc5",
+     "name": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=228607&width=800",
+   "terms": [
+    {
+     "term": "encryption algorithms",
+     "meaning": "Mathematical rules that scramble information so only authorized people can read it."
+    },
+    {
+     "term": "post-quantum cryptography",
+     "meaning": "Methods for scrambling private data designed to stay safe even against future computers far more powerful than today's machines."
+    },
+    {
+     "term": "deprecated",
+     "meaning": "Marked as outdated and no longer recommended for use, even if it still works for now."
+    },
+    {
+     "term": "elliptic curve cryptography",
+     "meaning": "A method for protecting digital information using the math of curved shapes, allowing strong security with shorter secret codes."
+    },
+    {
+     "term": "bits",
+     "meaning": "The basic building blocks of computer data, often counted to measure how long and hard to guess a secret security code is."
+    }
+   ],
+   "earlier": [
+    {
+     "id": "3fee2b816694",
+     "day": "2026-12-31",
+     "headline": "US warns AI discoveries weaken ECC, DSA and Diffie-Hellman"
+    }
+   ]
+  },
+  {
+   "id": "f1e02a4308aa",
+   "headline": "Dutch court rules Apple unlawfully labeled Rave app as malware",
+   "summary": "The Amsterdam District Court has ruled that Apple acted unlawfully when it told Mac users in the Netherlands that co-viewing app Rave contained malware. Apple had removed the app from the App Store and terminated its developer account in late 2025, leading Macs to block the software with malware warnings. The court found that Apple neither claimed nor substantiated that the app actually contained malware, noting the claim was supported only by anonymous reviews and would seriously damage Rave's reputation.\n\nThe court ordered Apple to remove the notifications and email a correction to its Dutch users, backed by daily penalties of up to €500,000 for non-compliance. However, the court declined to rule on Rave's bid to return to the App Store, stating that dispute belongs in Irish courts. Apple rejected the allegations and maintained the app was removed for guideline violations.",
+   "why": "This ruling sets a significant legal precedent regarding the justification and messaging tech giants use when blocking third-party applications.",
+   "topic": "Policy",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/",
+   "published_at": "2026-12-31T13:24:42+00:00",
+   "sources": [
+    {
+     "id": "f1e02a4308aa",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/3NfCaBqJkpXtbQsVK0R82QsTfFE=/1600x/article-new/2026/05/rave-app.jpg",
+   "terms": [
+    {
+     "term": "malware",
+     "meaning": "Harmful software designed to damage, disrupt, or gain unauthorized access to a computer or device."
+    },
+    {
+     "term": "third-party applications",
+     "meaning": "Software created by an outside company rather than the maker of the device or its main system."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "7410e54c17fa",
+   "headline": "Brazil passes new law requiring local content and levies on streaming apps",
+   "summary": "Brazil's government has enacted a law requiring streaming platforms such as Apple TV to host a growing quota of Brazilian shows and films, while contributing a percentage of local revenue to support the national film industry. Starting December 29, 2027, at least 2 percent of on-demand libraries must be Brazilian content, scaling up to 10 percent by 2032. Platforms must also actively promote local content through search, recommendations, and dedicated sections.\n\nAdditionally, services grossing 96 million reais or more annually must pay a 3 percent levy on gross revenue, while services earning between 4.8 million and 96 million reais will pay 1.5 percent. Up to 60 percent of the levy can be offset by licensing independent Brazilian productions. President Luiz Inácio Lula da Silva signed the measure after vetoing exemptions for large catalogs.",
+   "why": "Major streaming services face strict local content quotas and revenue levies in one of their largest international markets.",
+   "topic": "Policy",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/apple-tv-new-local-content-rules/",
+   "published_at": "2026-12-31T11:33:38+00:00",
+   "sources": [
+    {
+     "id": "7410e54c17fa",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/apple-tv-new-local-content-rules/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/jb4VFrAh4bvpJS4f7DXXXCtJRQg=/1600x/article-new/2026/04/New-Apple-TV-Logo.jpeg",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "d27c88682406",
+   "headline": "President Trump signs Death Bets Act banning war and death prediction wagers",
+   "summary": "President Trump has signed the Death Bets Act into law, widening restrictions on event contracts offered by CFTC-registered prediction markets like Kalshi and Polymarket. While the CFTC previously held authority to block wagers deemed against the public interest, the new legislation codifies those rules and prohibits any contract reasonably expected at listing to resolve principally around war, acts of terrorism, assassination, or physical violence.\n\nThe law aims to curb controversial speculative wagers on geopolitical conflicts and human tragedies.",
+   "why": "This legislation places strict legal boundaries on what prediction markets can offer for public speculation.",
+   "topic": "Policy",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
+   "published_at": "2026-12-31T05:06:20+00:00",
+   "sources": [
+    {
+     "id": "d27c88682406",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/"
+    }
+   ],
+   "image": "https://www.engadget.com/img/gallery/trump-signs-bill-banning-prediction-market-bets-on-deaths-and-wars-into-law/l-intro-1798693155.jpg",
+   "terms": [],
+   "earlier": [
+    {
+     "id": "222bf6488e27",
+     "day": "2026-12-31",
+     "headline": "Trump signs law banning war and death prediction market bets"
+    }
+   ]
+  },
+  {
+   "id": "9a947124f6ea",
+   "headline": "WhatsApp tests new media hub to gather shared photos and links",
+   "summary": "WhatsApp is testing a new iOS feature that centralizes recently received photos, videos, and links into a single hub within the app's settings. The upcoming menu displays recent items sent by others, allowing users to find files without remembering which individual chat they appeared in.\n\nThe feature is currently rolling out to select TestFlight beta users on iOS and is also being tested on Android, with a broader public release expected in the coming weeks.",
+   "why": "Users will soon be able to locate shared media and links across all chats from a single dedicated menu.",
+   "topic": "Software",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/whatsapp-make-lost-photos-and-links-easier-to-find/",
+   "published_at": "2026-12-31T16:06:29+00:00",
+   "sources": [
+    {
+     "id": "9a947124f6ea",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/whatsapp-make-lost-photos-and-links-easier-to-find/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/fatOLAKPuPsXdRd44K7MOqusq1A=/2500x/article-new/2026/05/Whatsapp-Feature.jpg",
+   "terms": [
+    {
+     "term": "beta",
+     "meaning": "An early test version of software released to a limited group of people to find problems before it launches to everyone."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "cb03b7107c5d",
+   "headline": "ChatGPT now lets users build and preview iOS apps without a Mac",
+   "summary": "OpenAI has updated ChatGPT to let users turn app descriptions into working prototypes and test them directly in a web browser without needing a Mac. Utilizing Codex Cloud, the feature runs coding tasks on OpenAI's infrastructure and provides a private browser link to preview controls and request changes.\n\nThe capability is available to ChatGPT Plus, Pro, and Business subscribers. OpenAI notes that while browser previews allow for rapid prototyping, developers still require Xcode on a Mac to compile and sign native apps for distribution.",
+   "why": "Developers can now prototype and test iOS application ideas directly inside ChatGPT without needing dedicated hardware.",
+   "topic": "AI",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/",
+   "published_at": "2026-12-31T12:32:10+00:00",
+   "sources": [
+    {
+     "id": "cb03b7107c5d",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/PVVokLITVj83RMsHkxPKOfYtuBY=/2500x/article-new/2026/03/ChatGPT-Feature.jpg",
+   "terms": [
+    {
+     "term": "infrastructure",
+     "meaning": "The underlying computers, networks, and equipment that power and run online services."
+    },
+    {
+     "term": "compile",
+     "meaning": "To translate human-written programming instructions into a form that a computer or phone can directly run."
+    },
+    {
+     "term": "native apps",
+     "meaning": "Programs built specifically to run on a particular type of device or phone, rather than inside a web browser."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "7da43464fa2e",
+   "headline": "Ruby 4.1.0 reduces memory footprint by 16 percent",
+   "summary": "The core maintainers have released Ruby 4.1.0, featuring optimizations designed to lower memory consumption amidst rising hardware costs. In benchmark tests, the new release trimmed footprint requirements by 16 percent compared to Ruby 4.0, utilizing a wider range of object allocation sizes and more granular hash storage.\n\nThe update also includes a second production-ready JIT compiler, a nimbler garbage collector for concurrent models, and preliminary accommodations for post-quantum cryptography.",
+   "why": "Web applications powered by Ruby on Rails can achieve significantly better memory efficiency with the latest language update.",
+   "topic": "Software",
+   "source": "The Register",
+   "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658",
+   "published_at": "2026-12-31T12:30:00+00:00",
+   "sources": [
+    {
+     "id": "7da43464fa2e",
+     "name": "The Register",
+     "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=5318662&width=800",
+   "terms": [
+    {
+     "term": "memory footprint",
+     "meaning": "The amount of temporary working space a program uses inside a device while it is running."
+    },
+    {
+     "term": "benchmark tests",
+     "meaning": "Standardized trials used to measure and compare how fast or efficiently a computer program runs."
+    },
+    {
+     "term": "JIT compiler",
+     "meaning": "A tool that translates program instructions into a form a computer can directly follow right as the program runs, helping it work faster."
+    },
+    {
+     "term": "garbage collector",
+     "meaning": "An automatic system inside a programming tool that finds and clears out unused data to free up space."
+    },
+    {
+     "term": "post-quantum cryptography",
+     "meaning": "Methods for scrambling private data designed to stay safe even against future computers far more powerful than today's machines."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "30dd324a1b79",
+   "headline": "Voyager 1 resumes returning science data after computer reset",
+   "summary": "NASA's Voyager 1 probe has resumed transmitting science data back to Earth following a computer reset performed in December. Controllers discovered incorrect configuration settings in the Flight Data Subsystem after the spacecraft went silent earlier this year, prompting a fix aided by documentation from a similar incident 45 years ago.\n\nWhile the probe is currently transmitting operational telemetry and basic science data, engineers plan to address a minor timing mismatch in the computer command subsystem and fine-tune the spacecraft's antenna aim in the coming weeks.",
+   "why": "The legendary interstellar spacecraft is successfully transmitting scientific data again approaching its 50th launch anniversary.",
+   "topic": "Science",
+   "source": "The Register",
+   "url": "https://www.theregister.com/science/2026/12/31/pushing-50-voyager-1-returns-to-science-operations/5318713",
+   "published_at": "2026-12-31T14:02:31+00:00",
+   "sources": [
+    {
+     "id": "30dd324a1b79",
+     "name": "The Register",
+     "url": "https://www.theregister.com/science/2026/12/31/pushing-50-voyager-1-returns-to-science-operations/5318713"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=249462&width=800",
+   "terms": [
+    {
+     "term": "configuration settings",
+     "meaning": "Saved choices and values that control how a device or computer program behaves."
+    },
+    {
+     "term": "telemetry",
+     "meaning": "Measurements collected by a distant device or spacecraft and sent back automatically for monitoring."
+    }
+   ],
+   "earlier": []
+  }
+ ]
+}

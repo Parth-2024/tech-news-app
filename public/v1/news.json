@@ -1,531 +1,257 @@
 {
  "schema": 1,
- "edition": "2026-12-31",
- "generated_at": "2026-12-30T20:36:16+00:00",
+ "edition": "2027-01-01",
+ "generated_at": "2026-12-31T20:36:21+00:00",
  "stories": [
   {
-   "id": "ba7e50009db0",
-   "headline": "Snap to pay $350M in child safety settlement and limit teen use",
-   "summary": "Snap announced on Wednesday that it has agreed to pay $350 million to 39 US states and territories to settle a nationwide lawsuit accusing social media platforms of being addictive to children by design. The payout could rise to $500 million if additional states join the agreement. The lawsuit also targets Meta's Facebook and Instagram, Google's YouTube, and TikTok. Under the terms of the settlement, Snapchat will introduce a 90-minute daily time limit for teens, nighttime restrictions, new controls over its algorithmic feed, and a default seven-day chat retention period for teen accounts.",
-   "why": "The settlement sets new default restrictions for teen users and raises financial pressure on other social media platforms facing the same lawsuit.",
-   "topic": "Policy",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
-   "published_at": "2026-12-30T15:23:46+00:00",
-   "sources": [
-    {
-     "id": "ba7e50009db0",
-     "name": "The Verge",
-     "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement"
-    },
-    {
-     "id": "03351b2948e9",
-     "name": "Engadget",
-     "url": "https://www.engadget.com/2360127/snap-has-agreed-to-pay-350-million-to-settle-suit-involving-underage-social-media-addiction/"
-    }
-   ],
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/acastro_STK466_01.jpg.webp?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
-   "terms": [
-    {
-     "term": "algorithmic feed",
-     "meaning": "A stream of posts chosen automatically by software based on what it thinks will keep you watching, rather than simply showing the newest ones first."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-ba7e50009db0.mp3",
-   "audio_seconds": 56
-  },
-  {
-   "id": "41bc1f5d69fd",
-   "headline": "Major AI and tech CEOs set to testify before Congress Feb. 9",
-   "summary": "Elon Musk, Mark Zuckerberg, and Sam Altman will testify before Congress about artificial intelligence safety at a hearing scheduled for February 9. Anthropic CEO Dario Amodei and Google CEO Sundar Pichai are also set to attend.",
-   "why": "The hearing puts the leaders of major AI companies before lawmakers to address safety concerns across the industry.",
-   "topic": "Policy",
-   "source": "Engadget",
-   "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-   "published_at": "2026-12-29T18:23:59+00:00",
-   "sources": [
-    {
-     "id": "41bc1f5d69fd",
-     "name": "Engadget",
-     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
-    }
-   ],
-   "image": "https://www.engadget.com/img/gallery/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/l-intro-1798568561.jpg",
-   "terms": [],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-41bc1f5d69fd.mp3",
-   "audio_seconds": 30
-  },
-  {
-   "id": "222bf6488e27",
-   "headline": "Trump signs law banning war and death prediction market bets",
-   "summary": "The White House announced on Tuesday night that President Trump signed new legislation widening restrictions on contracts offered by Commodity Futures Trading Commission (CFTC)-registered prediction markets such as Kalshi and Polymarket. Although the CFTC already had authority to block wagers deemed against the public interest, backers say the Death Bets Act (S.4035) codifies those rules and expands them to prohibit any contract reasonably expected, at the time of listing, to resolve principally based on an individual's death.",
-   "why": "The law formally narrows what wagers major US-regulated prediction markets are legally permitted to list.",
-   "topic": "Policy",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
-   "published_at": "2026-12-30T18:25:25+00:00",
-   "sources": [
-    {
-     "id": "222bf6488e27",
-     "name": "The Verge",
-     "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law"
-    }
-   ],
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA3_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
-   "terms": [
-    {
-     "term": "prediction market",
-     "meaning": "An online market where people place money on whether future events will happen, with prices rising or falling based on how likely they seem."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-222bf6488e27.mp3",
-   "audio_seconds": 49
-  },
-  {
-   "id": "207195024306",
-   "headline": "Wyoming declares state of emergency following cyberattacks",
-   "summary": "The State of Wyoming declared a state of emergency on Monday after experiencing multiple cyberattacks. The most recent incident impacted state government systems this month.",
-   "why": "The emergency declaration highlights how repeated cyberattacks can disrupt state-level government operations.",
+   "id": "618540b21fc5",
+   "headline": "NSA and CISA name encryption algorithms weakened by AI",
+   "summary": "The NSA, CISA, NIST, and other agencies have released an announcement specifying which cryptographic algorithms have been threatened by recent AI advancements, urging defenders to transition to post-quantum cryptography on an accelerated timeline. The Digital Signature Algorithm, certain deprecated Diffie-Hellman groups, and elliptic curve pairing-based cryptography were identified as most vulnerable.\n\nNIST also announced it is deprecating elliptic curve cryptography on curves smaller than 384 bits, including P-256, recommending migration away from them immediately. Those curves are planned to be disallowed after December 31, 2027, with other quantum-vulnerable algorithms set to be phased out by the end of 2028 and generally disallowed by the end of 2032.",
+   "why": "Security professionals must accelerate their migration to post-quantum cryptography as key algorithms face heightened risks from AI advances.",
    "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-   "published_at": "2026-12-29T16:32:43+00:00",
-   "sources": [
-    {
-     "id": "207195024306",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/29/wyoming.jpg",
-   "terms": [],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-207195024306.mp3",
-   "audio_seconds": 23
-  },
-  {
-   "id": "f1b4936fcbba",
-   "headline": "CISA warns SonicWall auth bypass flaw is actively exploited",
-   "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) confirmed that a recently patched authentication bypass vulnerability in SonicWall products is now being exploited in attacks. The agency ordered federal agencies to secure their systems by Thursday.",
-   "why": "Organizations running unpatched SonicWall devices face an active exploitation risk and an urgent federal remediation deadline.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-   "published_at": "2026-12-29T09:16:32+00:00",
-   "sources": [
-    {
-     "id": "f1b4936fcbba",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/18/SonicWall-headpic.jpg",
-   "terms": [
-    {
-     "term": "patched",
-     "meaning": "Updated with a fix released by the maker to close a software flaw or security weakness."
-    },
-    {
-     "term": "authentication bypass",
-     "meaning": "A flaw that lets an attacker skip the normal login or identity check and get straight into a system or account."
-    },
-    {
-     "term": "vulnerability",
-     "meaning": "A mistake or weakness in software or hardware that an attacker can take advantage of to break in or cause damage."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-f1b4936fcbba.mp3",
-   "audio_seconds": 33
-  },
-  {
-   "id": "20029c6d70e0",
-   "headline": "SpaceX files FCC plans for 605-satellite Lunarlink moon network",
-   "summary": "SpaceX has filed an application and waiver request with the US Federal Communications Commission to build Lunarlink, a constellation of 605 satellites meant to provide connectivity in cislunar space, on the lunar surface, and back to Earth. Of those spacecraft, 288 would orbit the Moon at altitudes between 300 and 1,800 km, with up to 10 flying below 300 km for high-resolution imaging, while the rest would consist mainly of relay satellites and 48 cislunar cyclers in a nine-day elliptical Earth-Moon orbit. The planned network is an order of magnitude larger than Intuitive Machines' Altus relay system under contract with NASA, whose first satellite is due to launch next year. SpaceX said Lunarlink satellites would each weigh 2,500 kg with a five-year design life and launch on Starship into low Earth orbit below 300 km, though it provided no timeline. To limit lunar debris, retiring spacecraft would either be sent on a targeted collision course with the Moon, parked in a graveyard orbit, or deorbited into Earth's atmosphere for cislunar cyclers. SpaceX said it will work closely with NASA to align the system with other planned lunar missions.",
-   "why": "A large-scale lunar communications network would reshape infrastructure for future Moon missions and compete with NASA's existing relay plans.",
-   "topic": "Science",
    "source": "The Register",
-   "url": "https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-the-moon/5318627",
-   "published_at": "2026-12-30T15:26:56+00:00",
+   "url": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764",
+   "published_at": "2026-12-31T17:17:01+00:00",
    "sources": [
     {
-     "id": "20029c6d70e0",
+     "id": "618540b21fc5",
      "name": "The Register",
-     "url": "https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-the-moon/5318627"
+     "url": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764"
     }
    ],
-   "image": "https://image.theregister.com/?imageId=234630&width=800",
+   "image": "https://image.theregister.com/?imageId=228607&width=800",
    "terms": [
-    {
-     "term": "cislunar space",
-     "meaning": "The region of space between Earth and the Moon, including the area near both."
-    },
-    {
-     "term": "relay satellites",
-     "meaning": "Spacecraft that pick up radio signals and forward them onward, linking distant points that cannot communicate directly."
-    },
-    {
-     "term": "cislunar cyclers",
-     "meaning": "Spacecraft placed on repeating oval paths that carry them back and forth between Earth and the Moon with minimal fuel."
-    },
-    {
-     "term": "low Earth orbit",
-     "meaning": "A region of space close to Earth where satellites travel quickly and stay just above the planet's atmosphere."
-    },
-    {
-     "term": "graveyard orbit",
-     "meaning": "A distant, unused path in space where retired satellites are parked so they do not collide with active ones."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-20029c6d70e0.mp3",
-   "audio_seconds": 103
-  },
-  {
-   "id": "3adb4cae8fc3",
-   "headline": "26-year-old Linux glibc flaw grants root on most distros",
-   "summary": "A 26-year-old local privilege escalation vulnerability has been identified in the GNU C Library (glibc). The flaw allows unprivileged local attackers to gain root access on default installations of major Linux distributions.",
-   "why": "Because glibc underpins most major Linux distributions, the bug exposes a wide range of servers and workstations to local takeover.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
-   "published_at": "2026-12-30T12:51:52+00:00",
-   "sources": [
-    {
-     "id": "3adb4cae8fc3",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2025/10/31/Linux.jpg",
-   "terms": [
-    {
-     "term": "root",
-     "meaning": "The highest level of control on a computer system, allowing full power to read, change, or delete anything."
-    },
-    {
-     "term": "distros",
-     "meaning": "Different packaged versions of an operating system, each bundled with its own set of software and default settings."
-    },
-    {
-     "term": "local privilege escalation",
-     "meaning": "A flaw that lets someone who already has limited access on a computer promote themselves to much higher control."
-    },
-    {
-     "term": "vulnerability",
-     "meaning": "A weakness or mistake in software that attackers can take advantage of to break in or gain unintended access."
-    },
-    {
-     "term": "unprivileged",
-     "meaning": "Having only basic, limited permissions on a computer system, without the power to change important settings or files."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-3adb4cae8fc3.mp3",
-   "audio_seconds": 29
-  },
-  {
-   "id": "587a6d821979",
-   "headline": "12-year-old Linux kernel flaw lets attackers bypass firewalls",
-   "summary": "A 12-year-old Linux kernel vulnerability dubbed BunkerBuster lets remote attackers bypass host-based IPv6 firewall rules. Exploiting the flaw enables access to internal or restricted network services such as SSH even when firewalls explicitly block external traffic.",
-   "why": "System administrators relying on host-based IPv6 firewalls to protect internal services face an unexpected remote exposure.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-   "published_at": "2026-12-30T08:14:11+00:00",
-   "sources": [
-    {
-     "id": "587a6d821979",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/29/Linux.jpg",
-   "terms": [
-    {
-     "term": "kernel",
-     "meaning": "The core part of an operating system that manages hardware and lets all other programs run safely."
-    },
-    {
-     "term": "firewalls",
-     "meaning": "Security barriers that watch network traffic and block unwanted connections from entering or leaving a computer or network."
-    },
-    {
-     "term": "host-based",
-     "meaning": "Running directly on an individual computer to protect that specific machine, rather than guarding an entire network from the outside."
-    },
-    {
-     "term": "IPv6",
-     "meaning": "The newer numbering system that gives every device connected to the internet a unique address so data can find its way there."
-    },
-    {
-     "term": "SSH",
-     "meaning": "A secure way for administrators to log into and control another computer remotely over a network."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-587a6d821979.mp3",
-   "audio_seconds": 34
-  },
-  {
-   "id": "051b920a557d",
-   "headline": "Apache Software Foundation discloses breach, resets credentials",
-   "summary": "The Apache Software Foundation disclosed a security breach stemming from an early December incident in which attackers gained access to internal systems and backups. The foundation reset credentials following the intrusion.",
-   "why": "ASF maintains widely used open-source software, making any compromise of its internal systems closely watched by developers.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
-   "published_at": "2026-12-30T13:58:29+00:00",
-   "sources": [
-    {
-     "id": "051b920a557d",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Apache-Software-Foundation.jpg",
-   "terms": [
-    {
-     "term": "credentials",
-     "meaning": "Login details used to prove someone's identity and get into a system, such as usernames, passwords, or digital sign-in codes."
-    },
-    {
-     "term": "open-source software",
-     "meaning": "Software whose underlying instructions are shared publicly so anyone can inspect, use, or improve them."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-051b920a557d.mp3",
-   "audio_seconds": 28
-  },
-  {
-   "id": "384c237ec414",
-   "headline": "Red Hat takes Ansible Galaxy offline after security breach",
-   "summary": "Red Hat took its Ansible Galaxy community hub offline while investigating a security breach. Cybersecurity firm Lava reported the incident over the weekend.",
-   "why": "Ansible Galaxy is a central hub for IT automation content, so the outage and investigation affect developers and operations teams.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
-   "published_at": "2026-12-29T12:28:42+00:00",
-   "sources": [
-    {
-     "id": "384c237ec414",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/29/0_Red_Hat_Ansible.jpg",
-   "terms": [
-    {
-     "term": "IT automation",
-     "meaning": "Using software to carry out routine computer and network setup tasks automatically instead of doing them by hand."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-384c237ec414.mp3",
-   "audio_seconds": 26
-  },
-  {
-   "id": "ef82646db6c5",
-   "headline": "India grants satellite internet licenses to Starlink, Jio, OneWeb",
-   "summary": "The Indian government has issued satellite communication licenses to Starlink, Reliance Jio, and OneWeb, clearing a major regulatory step toward launching satellite broadband services in the country. Spectrum approval remains pending.",
-   "why": "The approvals move three major providers closer to delivering satellite internet across one of the world's largest markets.",
-   "topic": "Policy",
-   "source": "Mint",
-   "url": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html",
-   "published_at": "2026-12-30T09:08:35+00:00",
-   "sources": [
-    {
-     "id": "ef82646db6c5",
-     "name": "Mint",
-     "url": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html"
-    }
-   ],
-   "image": "https://www.livemint.com/lm-img/img/2026/12/30/1600x900/logo/a8953384-4d60-4664-9958-9b2bff995e45_1798621609885_eKgc_1798621616926_KaLo_4e5d7f56-0547-40fd-a816-d64c8adc936c_PIsl.png",
-   "terms": [
-    {
-     "term": "satellite broadband",
-     "meaning": "High-speed internet delivered wirelessly from satellites orbiting Earth, rather than through cables in the ground."
-    },
-    {
-     "term": "Spectrum",
-     "meaning": "The range of invisible radio frequencies that carry wireless signals, divided up by governments so services do not interfere with each other."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-ef82646db6c5.mp3",
-   "audio_seconds": 29
-  },
-  {
-   "id": "052b8cb8102d",
-   "headline": "Google updates Android 12 and newer for quantum-era security",
-   "summary": "Google says it is updating devices running Android 12 and newer with security improvements aimed at emerging AI-era threats. The company framed the rollout as part of entering a new quantum era of security.",
-   "why": "Extending the security update back to Android 12 brings protections to a much broader base of older smartphones.",
-   "topic": "Security",
-   "source": "9to5Google",
-   "url": "https://9to5google.com/2026/12/30/android-quantum-era-security-updates/",
-   "published_at": "2026-12-30T15:05:00+00:00",
-   "sources": [
-    {
-     "id": "052b8cb8102d",
-     "name": "9to5Google",
-     "url": "https://9to5google.com/2026/12/30/android-quantum-era-security-updates/"
-    }
-   ],
-   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/03/android-figures-mwc-2026-5.jpg?quality=82&strip=all&resize=1200,628",
-   "terms": [
-    {
-     "term": "quantum-era",
-     "meaning": "Relating to a future time when radically faster, next-generation computers could break the security scrambling used today to keep data private."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-052b8cb8102d.mp3",
-   "audio_seconds": 27
-  },
-  {
-   "id": "ddb1c47640b4",
-   "headline": "Astronauts restore ISS full cooling after three spacewalks",
-   "summary": "The International Space Station is back at full cooling capacity after NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk completed three spacewalks to replace a failed pump on cooling Loop B, which went offline on December 21. During their first spacewalk on December 24, the pair ran into a stuck spool positioning device that blocked disconnection of the fluid lines. Ground engineers devised a workaround, leading to a second spacewalk on December 27 to dismantle a bail handle, remove the failed module, and bolt in a spare. The astronauts reconnected the fluid lines on December 29, and ground controllers confirmed Loop B is operating normally. The Loop B hardware launched in 2002 and entered service in 2006 during STS-116; Loop A's pump was replaced in 2013. Next, controllers will restore power to payloads and non-essential systems shut down during the outage. Although the crew was never in danger, officials noted the repair provides useful lessons for maintaining future Moon bases.",
-   "why": "Restoring cooling redundancy keeps the aging space station safe for ongoing experiments and informs repair work for future lunar missions.",
-   "topic": "Science",
-   "source": "The Register",
-   "url": "https://www.theregister.com/science/2026/12/30/international-space-station-chills-out-during-the-holidays/5318603",
-   "published_at": "2026-12-30T14:36:40+00:00",
-   "sources": [
-    {
-     "id": "ddb1c47640b4",
-     "name": "The Register",
-     "url": "https://www.theregister.com/science/2026/12/30/international-space-station-chills-out-during-the-holidays/5318603"
-    }
-   ],
-   "image": "https://image.theregister.com/?imageId=1589584&width=800",
-   "terms": [
-    {
-     "term": "payloads",
-     "meaning": "The scientific experiments, instruments, or cargo carried by a spacecraft or space station to fulfill its mission."
-    },
-    {
-     "term": "redundancy",
-     "meaning": "Having backup parts or extra systems ready so that if one fails, everything keeps working safely."
-    }
-   ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-ddb1c47640b4.mp3",
-   "audio_seconds": 90
-  },
-  {
-   "id": "d9430d9fe9ea",
-   "headline": "Samsung rolls out FDA-approved hearing aid features on Galaxy Buds",
-   "summary": "Samsung is rolling out an FDA-approved software update that adds hearing aid features to the Galaxy Buds 4 Pro and Galaxy Buds 3 Pro in the United States. The update is designed both to improve users' current hearing and to help protect hearing over time, following Samsung's announcement of FDA approval earlier this year.",
-   "why": "Owners of compatible Galaxy Buds gain medically cleared hearing assistance through a software update rather than buying dedicated devices.",
-   "topic": "Gadgets",
-   "source": "9to5Google",
-   "url": "https://9to5google.com/2026/12/29/samsungs-latest-galaxy-buds-pro-update-introduces-hearing-aid-support/",
-   "published_at": "2026-12-29T17:10:00+00:00",
-   "sources": [
-    {
-     "id": "d9430d9fe9ea",
-     "name": "9to5Google",
-     "url": "https://9to5google.com/2026/12/29/samsungs-latest-galaxy-buds-pro-update-introduces-hearing-aid-support/"
-    },
-    {
-     "id": "0403fbfa8be5",
-     "name": "Engadget",
-     "url": "https://www.engadget.com/2359069/samsung-adds-hearing-aid-features-to-some-galaxy-buds-models-in-the-us/"
-    }
-   ],
-   "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/02/galaxy-buds-4-pro-1.jpg?quality=82&strip=all&resize=1200,628",
-   "terms": [],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-d9430d9fe9ea.mp3",
-   "audio_seconds": 35
-  },
-  {
-   "id": "883136570bdb",
-   "headline": "Google to remove Pixel 10 and 11 Camera Coach AI feature",
-   "summary": "In an email to Pixel owners, Google announced that it will automatically remove the Camera Coach feature from the Camera app on Pixel 10 and Pixel 11 devices on January 31, 2027. Introduced in 2025 with the Pixel 10, Camera Coach was designed to help users take better photos. It is the second AI launch feature from the Pixel 10 to be pulled, following Daily Hub in September, which compiled online content, weather, and calendar events and was withdrawn by Google to enhance its performance.",
-   "why": "The discontinuation means Pixel buyers are losing another headline AI feature shortly after launch.",
-   "topic": "Software",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
-   "published_at": "2026-12-30T11:00:48+00:00",
-   "sources": [
-    {
-     "id": "883136570bdb",
-     "name": "The Verge",
-     "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
-    },
-    {
-     "id": "b54fce985063",
-     "name": "9to5Google",
-     "url": "https://9to5google.com/2026/12/29/pixel-10-11-camera-coach/"
-    }
-   ],
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
-   "terms": [],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-883136570bdb.mp3",
-   "audio_seconds": 44
-  }
- ],
- "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-headlines.mp3",
- "evening": [
-  {
-   "id": "3fee2b816694",
-   "headline": "US warns AI discoveries weaken ECC, DSA and Diffie-Hellman",
-   "summary": "The US government and the NSA have confirmed weaknesses in widely used encryption algorithms, including elliptic curve cryptography (ECC), DSA, and Diffie-Hellman. Officials warned that mathematical discoveries made by artificial intelligence research labs put those protocols at risk, affecting systems that help secure web traffic, software, remote logins, and sensitive digital information. Following a warning issued at the start of December, the US is now listing the most at-risk protocols and urging businesses and government agencies to speed up replacing older encryption systems with quantum-safe encryption.",
-   "why": "These encryption standards underpin everyday security across web traffic, software, and remote logins.",
-   "topic": "Security",
-   "source": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-   "published_at": "2026-12-30T22:47:28+00:00",
-   "sources": [
-    {
-     "id": "3fee2b816694",
-     "name": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
-    },
-    {
-     "id": "ee2ffc617a9a",
-     "name": "Mint",
-     "url": "https://www.livemint.com/technology/us-urges-faster-shift-to-quantum-safe-encryption-after-ai-advances-raise-security-concerns-11798685314298.html"
-    },
-    {
-     "id": "c9d5c6c5c915",
-     "name": "Engadget",
-     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/"
-    }
-   ],
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/WeakCrypto01.jpg",
-   "terms": [
-    {
-     "term": "ECC",
-     "meaning": "A way of locking up digital information using math based on curved lines. It keeps data safe while using less computing power than older methods."
-    },
-    {
-     "term": "DSA",
-     "meaning": "A standard method used to attach a digital stamp to a file or message. It proves who sent it and confirms that nobody changed it along the way."
-    },
-    {
-     "term": "Diffie-Hellman",
-     "meaning": "A method that lets two computers agree on a shared secret code over an open connection. Anyone listening in cannot easily figure out the final code."
-    },
     {
      "term": "encryption algorithms",
-     "meaning": "Sets of mathematical rules that scramble readable data into secret code. Only someone with the right digital key can turn it back into readable form."
+     "meaning": "Mathematical rules that scramble information so only authorized people can read it."
     },
     {
-     "term": "quantum-safe encryption",
-     "meaning": "Newer ways of scrambling data built to stay secure against a new class of super-fast future computers that could break many current protections."
+     "term": "post-quantum cryptography",
+     "meaning": "Methods for scrambling private data designed to stay safe even against future computers far more powerful than today's machines."
+    },
+    {
+     "term": "deprecated",
+     "meaning": "Marked as outdated and no longer recommended for use, even if it still works for now."
+    },
+    {
+     "term": "elliptic curve cryptography",
+     "meaning": "A method for protecting digital information using the math of curved shapes, allowing strong security with shorter secret codes."
+    },
+    {
+     "term": "bits",
+     "meaning": "The basic building blocks of computer data, often counted to measure how long and hard to guess a secret security code is."
     }
    ],
-   "earlier": [],
-   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2026-12-31-3fee2b816694.mp3",
-   "audio_seconds": 60
+   "earlier": [
+    {
+     "id": "3fee2b816694",
+     "day": "2026-12-31",
+     "headline": "US warns AI discoveries weaken ECC, DSA and Diffie-Hellman"
+    }
+   ]
+  },
+  {
+   "id": "f1e02a4308aa",
+   "headline": "Dutch court rules Apple unlawfully labeled Rave app as malware",
+   "summary": "The Amsterdam District Court has ruled that Apple acted unlawfully when it told Mac users in the Netherlands that co-viewing app Rave contained malware. Apple had removed the app from the App Store and terminated its developer account in late 2025, leading Macs to block the software with malware warnings. The court found that Apple neither claimed nor substantiated that the app actually contained malware, noting the claim was supported only by anonymous reviews and would seriously damage Rave's reputation.\n\nThe court ordered Apple to remove the notifications and email a correction to its Dutch users, backed by daily penalties of up to €500,000 for non-compliance. However, the court declined to rule on Rave's bid to return to the App Store, stating that dispute belongs in Irish courts. Apple rejected the allegations and maintained the app was removed for guideline violations.",
+   "why": "This ruling sets a significant legal precedent regarding the justification and messaging tech giants use when blocking third-party applications.",
+   "topic": "Policy",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/",
+   "published_at": "2026-12-31T13:24:42+00:00",
+   "sources": [
+    {
+     "id": "f1e02a4308aa",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/3NfCaBqJkpXtbQsVK0R82QsTfFE=/1600x/article-new/2026/05/rave-app.jpg",
+   "terms": [
+    {
+     "term": "malware",
+     "meaning": "Harmful software designed to damage, disrupt, or gain unauthorized access to a computer or device."
+    },
+    {
+     "term": "third-party applications",
+     "meaning": "Software created by an outside company rather than the maker of the device or its main system."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "7410e54c17fa",
+   "headline": "Brazil passes new law requiring local content and levies on streaming apps",
+   "summary": "Brazil's government has enacted a law requiring streaming platforms such as Apple TV to host a growing quota of Brazilian shows and films, while contributing a percentage of local revenue to support the national film industry. Starting December 29, 2027, at least 2 percent of on-demand libraries must be Brazilian content, scaling up to 10 percent by 2032. Platforms must also actively promote local content through search, recommendations, and dedicated sections.\n\nAdditionally, services grossing 96 million reais or more annually must pay a 3 percent levy on gross revenue, while services earning between 4.8 million and 96 million reais will pay 1.5 percent. Up to 60 percent of the levy can be offset by licensing independent Brazilian productions. President Luiz Inácio Lula da Silva signed the measure after vetoing exemptions for large catalogs.",
+   "why": "Major streaming services face strict local content quotas and revenue levies in one of their largest international markets.",
+   "topic": "Policy",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/apple-tv-new-local-content-rules/",
+   "published_at": "2026-12-31T11:33:38+00:00",
+   "sources": [
+    {
+     "id": "7410e54c17fa",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/apple-tv-new-local-content-rules/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/jb4VFrAh4bvpJS4f7DXXXCtJRQg=/1600x/article-new/2026/04/New-Apple-TV-Logo.jpeg",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "d27c88682406",
+   "headline": "President Trump signs Death Bets Act banning war and death prediction wagers",
+   "summary": "President Trump has signed the Death Bets Act into law, widening restrictions on event contracts offered by CFTC-registered prediction markets like Kalshi and Polymarket. While the CFTC previously held authority to block wagers deemed against the public interest, the new legislation codifies those rules and prohibits any contract reasonably expected at listing to resolve principally around war, acts of terrorism, assassination, or physical violence.\n\nThe law aims to curb controversial speculative wagers on geopolitical conflicts and human tragedies.",
+   "why": "This legislation places strict legal boundaries on what prediction markets can offer for public speculation.",
+   "topic": "Policy",
+   "source": "Engadget",
+   "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
+   "published_at": "2026-12-31T05:06:20+00:00",
+   "sources": [
+    {
+     "id": "d27c88682406",
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/"
+    }
+   ],
+   "image": "https://www.engadget.com/img/gallery/trump-signs-bill-banning-prediction-market-bets-on-deaths-and-wars-into-law/l-intro-1798693155.jpg",
+   "terms": [],
+   "earlier": [
+    {
+     "id": "222bf6488e27",
+     "day": "2026-12-31",
+     "headline": "Trump signs law banning war and death prediction market bets"
+    }
+   ]
+  },
+  {
+   "id": "9a947124f6ea",
+   "headline": "WhatsApp tests new media hub to gather shared photos and links",
+   "summary": "WhatsApp is testing a new iOS feature that centralizes recently received photos, videos, and links into a single hub within the app's settings. The upcoming menu displays recent items sent by others, allowing users to find files without remembering which individual chat they appeared in.\n\nThe feature is currently rolling out to select TestFlight beta users on iOS and is also being tested on Android, with a broader public release expected in the coming weeks.",
+   "why": "Users will soon be able to locate shared media and links across all chats from a single dedicated menu.",
+   "topic": "Software",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/whatsapp-make-lost-photos-and-links-easier-to-find/",
+   "published_at": "2026-12-31T16:06:29+00:00",
+   "sources": [
+    {
+     "id": "9a947124f6ea",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/whatsapp-make-lost-photos-and-links-easier-to-find/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/fatOLAKPuPsXdRd44K7MOqusq1A=/2500x/article-new/2026/05/Whatsapp-Feature.jpg",
+   "terms": [
+    {
+     "term": "beta",
+     "meaning": "An early test version of software released to a limited group of people to find problems before it launches to everyone."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "cb03b7107c5d",
+   "headline": "ChatGPT now lets users build and preview iOS apps without a Mac",
+   "summary": "OpenAI has updated ChatGPT to let users turn app descriptions into working prototypes and test them directly in a web browser without needing a Mac. Utilizing Codex Cloud, the feature runs coding tasks on OpenAI's infrastructure and provides a private browser link to preview controls and request changes.\n\nThe capability is available to ChatGPT Plus, Pro, and Business subscribers. OpenAI notes that while browser previews allow for rapid prototyping, developers still require Xcode on a Mac to compile and sign native apps for distribution.",
+   "why": "Developers can now prototype and test iOS application ideas directly inside ChatGPT without needing dedicated hardware.",
+   "topic": "AI",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/",
+   "published_at": "2026-12-31T12:32:10+00:00",
+   "sources": [
+    {
+     "id": "cb03b7107c5d",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/PVVokLITVj83RMsHkxPKOfYtuBY=/2500x/article-new/2026/03/ChatGPT-Feature.jpg",
+   "terms": [
+    {
+     "term": "infrastructure",
+     "meaning": "The underlying computers, networks, and equipment that power and run online services."
+    },
+    {
+     "term": "compile",
+     "meaning": "To translate human-written programming instructions into a form that a computer or phone can directly run."
+    },
+    {
+     "term": "native apps",
+     "meaning": "Programs built specifically to run on a particular type of device or phone, rather than inside a web browser."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "7da43464fa2e",
+   "headline": "Ruby 4.1.0 reduces memory footprint by 16 percent",
+   "summary": "The core maintainers have released Ruby 4.1.0, featuring optimizations designed to lower memory consumption amidst rising hardware costs. In benchmark tests, the new release trimmed footprint requirements by 16 percent compared to Ruby 4.0, utilizing a wider range of object allocation sizes and more granular hash storage.\n\nThe update also includes a second production-ready JIT compiler, a nimbler garbage collector for concurrent models, and preliminary accommodations for post-quantum cryptography.",
+   "why": "Web applications powered by Ruby on Rails can achieve significantly better memory efficiency with the latest language update.",
+   "topic": "Software",
+   "source": "The Register",
+   "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658",
+   "published_at": "2026-12-31T12:30:00+00:00",
+   "sources": [
+    {
+     "id": "7da43464fa2e",
+     "name": "The Register",
+     "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=5318662&width=800",
+   "terms": [
+    {
+     "term": "memory footprint",
+     "meaning": "The amount of temporary working space a program uses inside a device while it is running."
+    },
+    {
+     "term": "benchmark tests",
+     "meaning": "Standardized trials used to measure and compare how fast or efficiently a computer program runs."
+    },
+    {
+     "term": "JIT compiler",
+     "meaning": "A tool that translates program instructions into a form a computer can directly follow right as the program runs, helping it work faster."
+    },
+    {
+     "term": "garbage collector",
+     "meaning": "An automatic system inside a programming tool that finds and clears out unused data to free up space."
+    },
+    {
+     "term": "post-quantum cryptography",
+     "meaning": "Methods for scrambling private data designed to stay safe even against future computers far more powerful than today's machines."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "30dd324a1b79",
+   "headline": "Voyager 1 resumes returning science data after computer reset",
+   "summary": "NASA's Voyager 1 probe has resumed transmitting science data back to Earth following a computer reset performed in December. Controllers discovered incorrect configuration settings in the Flight Data Subsystem after the spacecraft went silent earlier this year, prompting a fix aided by documentation from a similar incident 45 years ago.\n\nWhile the probe is currently transmitting operational telemetry and basic science data, engineers plan to address a minor timing mismatch in the computer command subsystem and fine-tune the spacecraft's antenna aim in the coming weeks.",
+   "why": "The legendary interstellar spacecraft is successfully transmitting scientific data again approaching its 50th launch anniversary.",
+   "topic": "Science",
+   "source": "The Register",
+   "url": "https://www.theregister.com/science/2026/12/31/pushing-50-voyager-1-returns-to-science-operations/5318713",
+   "published_at": "2026-12-31T14:02:31+00:00",
+   "sources": [
+    {
+     "id": "30dd324a1b79",
+     "name": "The Register",
+     "url": "https://www.theregister.com/science/2026/12/31/pushing-50-voyager-1-returns-to-science-operations/5318713"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=249462&width=800",
+   "terms": [
+    {
+     "term": "configuration settings",
+     "meaning": "Saved choices and values that control how a device or computer program behaves."
+    },
+    {
+     "term": "telemetry",
+     "meaning": "Measurements collected by a distant device or spacecraft and sent back automatically for monitoring."
+    }
+   ],
+   "earlier": []
   }
  ]
 }
