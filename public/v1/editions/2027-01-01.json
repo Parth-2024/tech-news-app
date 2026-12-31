@@ -48,7 +48,9 @@
      "day": "2026-12-31",
      "headline": "US warns AI discoveries weaken ECC, DSA and Diffie-Hellman"
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-618540b21fc5.mp3",
+   "audio_seconds": 73
   },
   {
    "id": "f1e02a4308aa",
@@ -77,7 +79,9 @@
      "meaning": "Software created by an outside company rather than the maker of the device or its main system."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-f1e02a4308aa.mp3",
+   "audio_seconds": 69
   },
   {
    "id": "7410e54c17fa",
@@ -97,7 +101,9 @@
    ],
    "image": "https://images.macrumors.com/t/jb4VFrAh4bvpJS4f7DXXXCtJRQg=/1600x/article-new/2026/04/New-Apple-TV-Logo.jpeg",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-7410e54c17fa.mp3",
+   "audio_seconds": 80
   },
   {
    "id": "d27c88682406",
@@ -123,7 +129,9 @@
      "day": "2026-12-31",
      "headline": "Trump signs law banning war and death prediction market bets"
     }
-   ]
+   ],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-d27c88682406.mp3",
+   "audio_seconds": 50
   },
   {
    "id": "9a947124f6ea",
@@ -148,7 +156,9 @@
      "meaning": "An early test version of software released to a limited group of people to find problems before it launches to everyone."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-9a947124f6ea.mp3",
+   "audio_seconds": 41
   },
   {
    "id": "cb03b7107c5d",
@@ -181,7 +191,9 @@
      "meaning": "Programs built specifically to run on a particular type of device or phone, rather than inside a web browser."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-cb03b7107c5d.mp3",
+   "audio_seconds": 53
   },
   {
    "id": "7da43464fa2e",
@@ -222,7 +234,9 @@
      "meaning": "Methods for scrambling private data designed to stay safe even against future computers far more powerful than today's machines."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-7da43464fa2e.mp3",
+   "audio_seconds": 49
   },
   {
    "id": "30dd324a1b79",
@@ -251,7 +265,10 @@
      "meaning": "Measurements collected by a distant device or spacecraft and sent back automatically for monitoring."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-30dd324a1b79.mp3",
+   "audio_seconds": 52
   }
- ]
+ ],
+ "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-01-headlines.mp3"
 }
