@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "edition": "2027-01-02",
+ "generated_at": "2027-01-01T20:36:06+00:00",
+ "stories": [
+  {
+   "id": "1c565804c86b",
+   "headline": "New d0wnp0ur iOS exploit kit targets unpatched iPhones to steal sessions",
+   "summary": "Security researchers have identified a new iOS exploit package called d0wnp0ur being deployed via compromised websites to target vulnerable iPhones. The exploit combines two recently discovered vulnerabilities to steal session cookies and hijack online accounts without requiring user interaction. Attackers have been rapidly modifying the exploit code on live sites, and mobile security firms estimate that approximately 350 million iPhones remain unpatched and at risk.\n\nApple previously addressed the main Safari flaw in iOS 27.3 and released subsequent fixes in iOS 27.3.1. Security agencies and researchers urge users to update their devices immediately to protect against ongoing attacks.",
+   "why": "Millions of unpatched iPhones are at risk of account hijacking via compromised websites.",
+   "topic": "Security",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/",
+   "published_at": "2026-12-31T17:16:37+00:00",
+   "sources": [
+    {
+     "id": "1c565804c86b",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/"
+    },
+    {
+     "id": "96c37ed15d18",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/DP79CVusAMIqMynljMiYHm13LK8=/2016x/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg",
+   "terms": [
+    {
+     "term": "exploit kit",
+     "meaning": "A bundle of tools attackers use to automatically find and take advantage of flaws in software to break into devices or steal data."
+    },
+    {
+     "term": "unpatched",
+     "meaning": "Still missing software updates that fix known security flaws, leaving a device open to attack."
+    },
+    {
+     "term": "session cookies",
+     "meaning": "Small pieces of data stored by a web browser that keep you logged in to a website as you move between pages."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "f04fa893df3c",
+   "headline": "Connecticut targets August for Apple Wallet digital ID rollout",
+   "summary": "Residents of Connecticut will soon be able to add their driver's licenses and state IDs to the Apple Wallet app on iPhone and Apple Watch, with state officials aiming for an August rollout. The digital IDs can be used as proof of identity at select airports and businesses.\n\nConnecticut is among several states, including North Carolina and Utah, preparing to launch the feature, joining 16 states that already support Apple Wallet IDs. Users will be able to set up the digital identification directly through the Wallet app by following the verification prompts.",
+   "why": "iPhone users in Connecticut gain a convenient digital alternative to physical identification cards.",
+   "topic": "Gadgets",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2027/01/01/apple-wallet-ids-2027-states/",
+   "published_at": "2027-01-01T16:15:18+00:00",
+   "sources": [
+    {
+     "id": "f04fa893df3c",
+     "name": "MacRumors",
+     "url": "https://www.macrumors.com/2027/01/01/apple-wallet-ids-2027-states/"
+    }
+   ],
+   "image": "https://images.macrumors.com/t/IIqUXDGdVJb6LhdWV1RGD_tvuJE=/1698x/article-new/2021/09/apple-wallet-drivers-license-feature.jpg",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "417f191f41c6",
+   "headline": "Agent-first programming language Blood gains rapid popularity on GitHub",
+   "summary": "Developed by Kit Langton at Anomaly, a new programming language called Blood designed specifically for AI agents has drawn significant attention, gathering over 31,000 stars on GitHub shortly after its release. Developers have already used the language to build hundreds of desktop applications without needing to know its underlying syntax.\n\nBlood utilizes the LLVM compiler backend and combines compile-time memory safety with built-in verification features. Although currently in an early pre-alpha stage with limitations regarding encryption and backward compatibility, its terminal engine and fast decoding benchmarks have sparked widespread interest.",
+   "why": "Blood offers a glimpse into how AI agents are changing software development and language design.",
+   "topic": "Software",
+   "source": "The Register",
+   "url": "https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776",
+   "published_at": "2027-01-01T16:30:00+00:00",
+   "sources": [
+    {
+     "id": "417f191f41c6",
+     "name": "The Register",
+     "url": "https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=5318780&width=800",
+   "terms": [
+    {
+     "term": "AI agents",
+     "meaning": "Programs powered by artificial intelligence that can plan and perform multi-step tasks on their own with little human help."
+    },
+    {
+     "term": "syntax",
+     "meaning": "The strict set of spelling and grammar rules for writing instructions in a computer language."
+    },
+    {
+     "term": "compiler backend",
+     "meaning": "The part of a translation tool that turns written instructions into basic steps a specific computer chip can run."
+    },
+    {
+     "term": "compile-time memory safety",
+     "meaning": "Automatic checks run while a program is being built that prevent mistakes in how it stores and reads data."
+    },
+    {
+     "term": "pre-alpha",
+     "meaning": "A very early version of software that is still being built and is not finished or reliable enough for regular use."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "c3c3755beff0",
+   "headline": "India enacts new SIM-binding rules for messaging apps like WhatsApp",
+   "summary": "India's new SIM-binding regulations for popular messaging platforms, including WhatsApp and Telegram, took effect on January 1. The government introduced the measure to combat online fraud, scams, and cybercrime by ensuring that messaging accounts are cryptographically tied to an active SIM card on the device.\n\nThe policy marks a major push toward tightening user accountability and curbing the misuse of digital communication services across the country.",
+   "why": "Users of messaging apps in India face mandatory SIM-binding rules aimed at reducing online scams.",
+   "topic": "Policy",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/will-your-whatsapp-and-telegram-stop-working-starting-today-check-new-sim-binding-rules-from-january-1-2027-11798784507337.html",
+   "published_at": "2027-01-01T06:31:14+00:00",
+   "sources": [
+    {
+     "id": "c3c3755beff0",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/will-your-whatsapp-and-telegram-stop-working-starting-today-check-new-sim-binding-rules-from-january-1-2027-11798784507337.html"
+    },
+    {
+     "id": "6bcf4023d7dd",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/whatsapp-rolls-out-sim-binding-on-android-and-iphone-why-is-india-enforcing-it-and-how-does-it-work-11798807274011.html"
+    }
+   ],
+   "image": "https://www.livemint.com/lm-img/img/2027/01/01/1600x900/logo/pexels-photo-40716171_1798784630741_0Ap0_1798784645613_ZiPn_76eec310-a30e-4141-a4c3-b72b5c8e0e7e_CQkN.jpeg",
+   "terms": [
+    {
+     "term": "SIM-binding",
+     "meaning": "A security method that locks an account to the specific mobile phone card inside a device so it cannot be used elsewhere."
+    },
+    {
+     "term": "cryptographically",
+     "meaning": "In a way that uses mathematical scrambling methods to prove something is genuine and stop tampering."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "218057cd2064",
+   "headline": "Classic horror figures like Dracula and Frankenstein enter public domain",
+   "summary": "The new year marks the entry of several notable 1931 films, books, and artworks into the public domain in the United States, allowing creators to freely reuse and adapt them. Among the most prominent additions are the early cinematic depictions of Dracula, starring Bela Lugosi, and Frankenstein, featuring Boris Karloff, alongside Dr. Jekyll and Mr. Hyde.\n\nCopyright experts note that these classic horror icons can now be repurposed without legal restrictions, opening the door for new creative interpretations.",
+   "why": "Creators can freely use iconic 1931 works like the classic film adaptations of Dracula and Frankenstein.",
+   "topic": "Other",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein",
+   "published_at": "2027-01-01T14:00:00+00:00",
+   "sources": [
+    {
+     "id": "218057cd2064",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-517727286.jpg?quality=90&strip=all&crop=0%2C16.70357013263%2C100%2C66.592859734739&w=1200",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "b7a8ebb1a76e",
+   "headline": "Severe California storms force postponement of historic Rose Parade",
+   "summary": "A relentless series of storms fueled by a record-breaking El Niño event and climate change has battered California with extreme rainfall and life-threatening flash flood warnings. The severe weather prompted organizers to postpone the annual Rose Parade in Pasadena, marking a rare interruption for the tradition that has run nearly every New Year's Day since 1890.\n\nState officials and the National Weather Service continue to monitor coastal southern California as heavy downpours disrupt travel and infrastructure.",
+   "why": "Severe weather disruptions highlight the impact of powerful winter storms in California.",
+   "topic": "Science",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+   "published_at": "2026-12-31T19:24:54+00:00",
+   "sources": [
+    {
+     "id": "b7a8ebb1a76e",
+     "name": "The Verge",
+     "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year"
+    }
+   ],
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311456333.jpg?quality=90&strip=all&crop=0%2C10.736894961026%2C100%2C78.526210077947&w=1200",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "3b2420d0854c",
+   "headline": "New York AI safety law takes effect, requiring rapid incident reports",
+   "summary": "New York's new artificial intelligence safety law has officially taken effect, establishing stricter rules for frontier AI model developers operating in the state. The legislation mandates that companies report critical security incidents and safety failures within 72 hours of discovery.\n\nThe measure is part of a broader wave of state-level technology laws designed to increase transparency, address online mental health hazards, and manage risks associated with advanced AI systems.",
+   "why": "AI developers face strict new reporting requirements under New York's newly enacted safety legislation.",
+   "topic": "Policy",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/new-york-s-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours-11798801320823.html",
+   "published_at": "2027-01-01T11:02:00+00:00",
+   "sources": [
+    {
+     "id": "3b2420d0854c",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/new-york-s-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours-11798801320823.html"
+    }
+   ],
+   "image": "https://www.livemint.com/lm-img/img/2024/12/18/1600x900/logo/tech3_1734536499109_1734536513984.jpg",
+   "terms": [
+    {
+     "term": "frontier AI model",
+     "meaning": "A cutting-edge, large-scale artificial intelligence system that pushes the limits of what current technology can do."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "016367f8df8f",
+   "headline": "Zoho discloses data breach following employee social engineering attack",
+   "summary": "Zoho has confirmed a security breach after hackers compromised the work accounts of two employees using social engineering tactics. The company initiated incident response protocols following the unauthorized access.\n\nZoho has not detailed the full extent of the compromised data or affected systems, but investigations remain ongoing as the company secures its internal infrastructure.",
+   "why": "Zoho users should remain vigilant following an employee-targeted social engineering breach.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "published_at": "2026-12-31T14:45:30+00:00",
+   "sources": [
+    {
+     "id": "016367f8df8f",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/zoho.jpg",
+   "terms": [
+    {
+     "term": "social engineering",
+     "meaning": "Tricking people into giving up private information or access, rather than breaking into systems directly."
+    },
+    {
+     "term": "incident response",
+     "meaning": "A company's planned steps for handling a security problem, limiting the damage, and fixing the cause."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "58bff2b70227",
+   "headline": "Vail Resorts data breach leaks personal info of nearly 9 million guests",
+   "summary": "The Inception extortion gang has published stolen data from Vail Resorts, exposing the email addresses and personal information of approximately 8.9 million guests. The breach highlights ongoing vulnerabilities in large corporate databases targeted by cyber extortion groups.\n\nVail Resorts has faced scrutiny over the incident as security teams assess the full scope of the leaked records and notify affected individuals.",
+   "why": "Millions of resort guests are impacted by a major corporate data leak published by extortionists.",
+   "topic": "Security",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "published_at": "2026-12-31T15:49:47+00:00",
+   "sources": [
+    {
+     "id": "58bff2b70227",
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"
+    }
+   ],
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/ski.jpg",
+   "terms": [],
+   "earlier": []
+  },
+  {
+   "id": "c9ce32ccba69",
+   "headline": "Independent Ladybird web browser releases Windows alpha",
+   "summary": "The independent, non-Chromium Ladybird web browser has launched an alpha version for Windows, joining its existing macOS and Linux counterparts. Built with a custom engine, the browser utilizes Direct3D for rendering and runs web content inside a sandbox on Windows x64 systems.\n\nWhile the developers note that the Windows build is stable in early testing, they explicitly warn that users should not rely on it for security-critical tasks as bug reports are still being gathered.",
+   "why": "Windows users gain a new, independent browser alternative outside the dominant Blink and WebKit ecosystems.",
+   "topic": "Software",
+   "source": "The Register",
+   "url": "https://www.theregister.com/software/2026/12/31/ladybird-browser-flies-onto-windows/5318719",
+   "published_at": "2026-12-31T14:09:47+00:00",
+   "sources": [
+    {
+     "id": "c9ce32ccba69",
+     "name": "The Register",
+     "url": "https://www.theregister.com/software/2026/12/31/ladybird-browser-flies-onto-windows/5318719"
+    }
+   ],
+   "image": "https://image.theregister.com/?imageId=5318735&width=800",
+   "terms": [
+    {
+     "term": "alpha",
+     "meaning": "An early test version of software that is still incomplete and likely to have crashes or errors."
+    },
+    {
+     "term": "custom engine",
+     "meaning": "Core software built from scratch to read web page files and turn them into pages people can view and use."
+    },
+    {
+     "term": "rendering",
+     "meaning": "The process of turning instructions and data into the text, graphics, and layouts you see on a screen."
+    },
+    {
+     "term": "sandbox",
+     "meaning": "An isolated digital space where a program can run safely without being able to affect the rest of a computer."
+    },
+    {
+     "term": "x64",
+     "meaning": "A common type of computer chip design that handles data in larger chunks than older chips."
+    }
+   ],
+   "earlier": []
+  },
+  {
+   "id": "f568a24a2215",
+   "headline": "Dutch central bank warns of rising cyber incidents for banks",
+   "summary": "The Netherlands' central bank has reported a significant increase in cybersecurity incidents targeting Dutch financial institutions. Financial authorities are urging banks to strengthen their digital defenses as threats grow more sophisticated.\n\nThe warning underscores heightened concerns across the European financial sector regarding systemic cyber risks and operational resilience.",
+   "why": "Dutch financial institutions face mounting pressures from escalating cyberattacks.",
+   "topic": "Business",
+   "source": "Mint",
+   "url": "https://www.livemint.com/technology/dutch-banks-face-big-increase-in-cyber-incidents-central-bank-says-11798721539105.html",
+   "published_at": "2026-12-31T12:52:18+00:00",
+   "sources": [
+    {
+     "id": "f568a24a2215",
+     "name": "Mint",
+     "url": "https://www.livemint.com/technology/dutch-banks-face-big-increase-in-cyber-incidents-central-bank-says-11798721539105.html"
+    }
+   ],
+   "image": "https://www.livemint.com/lm-img/img/2024/12/18/1600x900/logo/tech1_1734536428801_1734536438047.jpg",
+   "terms": [],
+   "earlier": []
+  }
+ ]
+}
