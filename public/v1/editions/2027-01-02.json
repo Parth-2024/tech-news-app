@@ -39,7 +39,9 @@
      "meaning": "Small pieces of data stored by a web browser that keep you logged in to a website as you move between pages."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-1c565804c86b.mp3",
+   "audio_seconds": 67
   },
   {
    "id": "f04fa893df3c",
@@ -59,7 +61,9 @@
    ],
    "image": "https://images.macrumors.com/t/IIqUXDGdVJb6LhdWV1RGD_tvuJE=/1698x/article-new/2021/09/apple-wallet-drivers-license-feature.jpg",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-f04fa893df3c.mp3",
+   "audio_seconds": 49
   },
   {
    "id": "417f191f41c6",
@@ -100,7 +104,9 @@
      "meaning": "A very early version of software that is still being built and is not finished or reliable enough for regular use."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-417f191f41c6.mp3",
+   "audio_seconds": 61
   },
   {
    "id": "c3c3755beff0",
@@ -134,7 +140,9 @@
      "meaning": "In a way that uses mathematical scrambling methods to prove something is genuine and stop tampering."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-c3c3755beff0.mp3",
+   "audio_seconds": 44
   },
   {
    "id": "218057cd2064",
@@ -154,7 +162,9 @@
    ],
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-517727286.jpg?quality=90&strip=all&crop=0%2C16.70357013263%2C100%2C66.592859734739&w=1200",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-218057cd2064.mp3",
+   "audio_seconds": 52
   },
   {
    "id": "b7a8ebb1a76e",
@@ -174,7 +184,9 @@
    ],
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311456333.jpg?quality=90&strip=all&crop=0%2C10.736894961026%2C100%2C78.526210077947&w=1200",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-b7a8ebb1a76e.mp3",
+   "audio_seconds": 44
   },
   {
    "id": "3b2420d0854c",
@@ -199,7 +211,9 @@
      "meaning": "A cutting-edge, large-scale artificial intelligence system that pushes the limits of what current technology can do."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-3b2420d0854c.mp3",
+   "audio_seconds": 45
   },
   {
    "id": "016367f8df8f",
@@ -228,7 +242,9 @@
      "meaning": "A company's planned steps for handling a security problem, limiting the damage, and fixing the cause."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-016367f8df8f.mp3",
+   "audio_seconds": 37
   },
   {
    "id": "58bff2b70227",
@@ -248,7 +264,9 @@
    ],
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/ski.jpg",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-58bff2b70227.mp3",
+   "audio_seconds": 39
   },
   {
    "id": "c9ce32ccba69",
@@ -289,7 +307,9 @@
      "meaning": "A common type of computer chip design that handles data in larger chunks than older chips."
     }
    ],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-c9ce32ccba69.mp3",
+   "audio_seconds": 45
   },
   {
    "id": "f568a24a2215",
@@ -309,7 +329,10 @@
    ],
    "image": "https://www.livemint.com/lm-img/img/2024/12/18/1600x900/logo/tech1_1734536428801_1734536438047.jpg",
    "terms": [],
-   "earlier": []
+   "earlier": [],
+   "audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-f568a24a2215.mp3",
+   "audio_seconds": 37
   }
- ]
+ ],
+ "headlines_audio": "https://github.com/Parth-2024/tech-news-app/releases/download/audio/2027-01-02-headlines.mp3"
 }
